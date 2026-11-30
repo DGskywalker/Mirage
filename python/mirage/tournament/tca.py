@@ -12,6 +12,16 @@ arrival mid m_0:
     impact      = s * q_i * (m_i - h_i)        mid displacement caused by us (0 when rho = 0)
     timing      = s * q_i * (h_i - m_0)        market drift that happened anyway
     opportunity = s * (X - Q) * (m_T - m_0)    unexecuted residual valued at the end mid
+
+Perold's opportunity term charges an unfilled residual only the mid move, so an algo that
+simply does not finish looks cheap. Every parent order here must be completed (POV by
+design may not), so the primary metric is
+
+    cost = IS + completion,   completion = R * half_spread + b * R^2   (R = residual in BTC)
+
+the cost of completing the residual immediately at the calibrated temporary-impact slope
+``b`` (USD per BTC per BTC, the Almgren-Chriss eta from the training days) and the mean
+spread. Both ``is_bps`` (Perold) and ``cost_bps`` are reported.
 """
 
 from __future__ import annotations
@@ -21,6 +31,19 @@ from typing import Any
 import numpy as np
 
 from mirage.engine import ExecResult, mid_at
+
+
+def completion_cost(residual_lots: float, tick: float, lot: float) -> float:
+    """Cost (tick*lot units) of completing ``residual_lots`` now; see the module docstring."""
+    from mirage.algos.base import calibration_value
+
+    if residual_lots <= 0:
+        return 0.0
+    mk = calibration_value("market", {})
+    b = float(mk.get("temp_impact_usd_per_btc_per_btc", 0.0))
+    half_spread_usd = 0.5 * float(mk.get("spread_mean_ticks", 1.0)) * tick
+    R = residual_lots * lot
+    return (R * half_spread_usd + b * R * R) / (tick * lot)
 
 
 def historical_mid_at(bbo_ts: np.ndarray, bbo_mid2: np.ndarray, ts: np.ndarray) -> np.ndarray:
@@ -43,10 +66,7 @@ def tca(res: ExecResult, hist_bbo: tuple[np.ndarray, np.ndarray] | None = None) 
     if Q > 0:
         avg = float((p * q).sum() / Q)
         mi = mid_at(res.mids, ts) / 2.0 if res.mids else np.full(q.size, m0)
-        if hist_bbo is not None:
-            hi = historical_mid_at(hist_bbo[0], hist_bbo[1], ts) / 2.0
-        else:
-            hi = mi
+        hi = historical_mid_at(hist_bbo[0], hist_bbo[1], ts) / 2.0 if hist_bbo is not None else mi
         spread = float(s * (q * (p - mi)).sum())
         impact = float(s * (q * (mi - hi)).sum())
         timing = float(s * (q * (hi - m0)).sum())
@@ -72,6 +92,8 @@ def tca(res: ExecResult, hist_bbo: tuple[np.ndarray, np.ndarray] | None = None) 
             "opportunity": opportunity * bps, "fees": fees_ticks * bps}
     out["components_bps"] = comp
     out["is_bps"] = float(sum(comp.values()))
+    out["completion_bps"] = completion_cost(X - Q, res.tick, res.lot) * bps
+    out["cost_bps"] = out["is_bps"] + out["completion_bps"]
     mkt_vwap = res.public_notional / res.public_volume if res.public_volume > 0 else None
     out["market_vwap"] = mkt_vwap
     out["vwap_slippage_bps"] = (float(s * (out["avg_px"] - mkt_vwap) / mkt_vwap * 1e4)

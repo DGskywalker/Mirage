@@ -179,7 +179,7 @@ def volume_curve() -> list[float]:
 ALGOS: dict[str, type[ExecAlgo]] = {"twap": TWAP, "vwap": VWAP, "pov": POV, "almgren_chriss": AlmgrenChriss}
 
 
-def make_algo(name: str, params: dict[str, Any] | None = None) -> ExecAlgo:
+def make_algo(name: str, params: dict[str, Any] | None = None) -> Any:
     if name == "rl":
         from mirage.rl.policy_algo import RLAlgo
 

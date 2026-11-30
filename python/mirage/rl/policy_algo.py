@@ -53,5 +53,7 @@ class RLAlgo:
             return
         obs = observe(st, k, n, self.X, self.side, self.arrival, self.prev_mid2, self.vol_rate, self.rho)
         a = self.net.act(obs, greedy=True)
+        if "log" in self.params:
+            self.params["log"].append((obs, a))
         apply_action(a, st, gw, self.X, n, self.side)
         self.prev_mid2 = st.mid2

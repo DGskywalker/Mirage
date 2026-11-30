@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph PY["Python research layer"]
+    CLI["Typer CLI\nmirage …"] --> CAL["calibrate\nHawkes MLE · propagator · SMM"]
+    CLI --> FID["fidelity\nreport card (gates)"]
+    CLI --> TOUR["tournament\nTCA · bootstrap · mirage gap"]
+    CLI --> RL["PPO policy\nGymnasium env"]
+  end
+  subgraph CORE["C++20 core (pybind11)"]
+    K["event kernel\nmin-heap · (ts, seq)"] --> BUS["message bus"]
+    FEED["replay feed\nhistorical L1 + trades + L2 snapshots"] --> K
+    AG["agents\nA-S makers · Hawkes momentum · noise"] --> K
+    BUS --> BOOK["L3 book\nflat levels · intrusive FIFO · O(1) cancel"]
+    BOOK --> MATCH["matching\nlimit · market · IOC · FOK · post-only · STP"]
+    MATCH --> BUS
+    MOD["models\nlatency · fees · propagator · depletion"] --> MATCH
+    RISK["risk engine\nreason codes · kill switch"] --> MATCH
+    BUS --> REC["recorder\nBLAKE3 event-log hashes"]
+  end
+  TOUR --> CORE
+  RL --> CORE
+  CAL --> CORE
+  FID --> CORE
+  DATA[("Binance archive\nParquet, ns schema")] --> FEED

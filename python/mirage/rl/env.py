@@ -16,8 +16,9 @@ positive is adverse), public volume vs expectation, working quantity, the queue 
 our working orders (quantity ahead / touch size), and rho.
 
 Reward: minus the step's implementation-shortfall contribution in bps of the arrival
-notional (fills vs arrival mid, plus fees); the episode return is therefore -IS (with the
-forced completion included).
+notional (fills vs arrival mid, plus fees). At the end, any residual the forced sweep could
+not fill is charged its end-mid move plus the completion cost (``tca.completion_cost``), so
+the episode return is minus the tournament's primary metric ``cost_bps``.
 """
 
 from __future__ import annotations
@@ -29,7 +30,8 @@ import numpy as np
 
 from mirage.calibrate.common import NS
 from mirage.data.l2approx import day_start_ns
-from mirage.engine import BUY, SELL, ExecSpec, ExecutionSession, MarketState, sweep_limit
+from mirage.engine import BUY, SELL, ExecResult, ExecSpec, ExecutionSession, MarketState, sweep_limit
+from mirage.tournament.tca import completion_cost
 
 N_ACTIONS = 7
 OBS_DIM = 11
@@ -109,8 +111,8 @@ class ExecEnv(gym.Env):
         self.observation_space = gym.spaces.Box(-10, 10, shape=(OBS_DIM,), dtype=np.float32)
         self.action_space = gym.spaces.Discrete(N_ACTIONS)
         self._rng = np.random.default_rng(seed)
-        self.result = None
-        self.ses: ExecutionSession | None = None
+        self.result: ExecResult | None = None
+        self.ses: ExecutionSession
 
     def _sample_spec(self) -> ExecSpec:
         r = self._rng
@@ -124,10 +126,16 @@ class ExecEnv(gym.Env):
     def reset(self, *, seed: int | None = None, options: dict[str, Any] | None = None):
         if seed is not None:
             self._rng = np.random.default_rng(seed)
-        spec = options["spec"] if options and "spec" in options else self._sample_spec()
-        self.spec = spec
-        self.ses = ExecutionSession(self.prof, spec, record=False)
-        self.arrival = self.ses.begin()
+        fixed = options["spec"] if options and "spec" in options else None
+        for _ in range(20):  # resample start times that have no valid quote
+            spec = fixed or self._sample_spec()
+            self.xspec = spec
+            self.ses = ExecutionSession(self.prof, spec, record=False)
+            self.arrival = self.ses.begin()
+            if self.arrival > 0 or fixed is not None:
+                break
+        if self.arrival <= 0:
+            raise RuntimeError(f"no valid quote at episode start {self.xspec}")
         self.k = 0
         self.prev_mid2: int | None = None
         self.cost_seen = 0.0
@@ -135,22 +143,22 @@ class ExecEnv(gym.Env):
         return self._obs(), {}
 
     def _obs(self) -> np.ndarray:
-        return observe(self.st, self.k, self.ses.n_steps, self.spec.qty, self.spec.side, self.arrival, self.prev_mid2,
-                       self.vol_rate, self.spec.rho)
+        return observe(self.st, self.k, self.ses.n_steps, self.xspec.qty, self.xspec.side, self.arrival, self.prev_mid2,
+                       self.vol_rate, self.xspec.rho)
 
     def _cost_bps(self) -> float:
         """Cumulative IS of fills so far (bps of arrival notional), incl. fees."""
         fills = self.ses.fills
         if not fills:
             return 0.0
-        s = 1.0 if self.spec.side == BUY else -1.0
+        s = 1.0 if self.xspec.side == BUY else -1.0
         m0 = self.arrival / 2.0
         tot = 0.0
         tick, lot = float(self.prof["instrument"]["tick_size"]), float(self.prof["instrument"]["lot_size"])
         for f in fills:
             q = f["qty"].astype(np.float64)
             tot += s * float((q * (f["px"] - m0)).sum()) + float(f["fee"].sum()) / (tick * lot)
-        return tot / (self.spec.qty * m0) * 1e4
+        return tot / (self.xspec.qty * m0) * 1e4
 
     def step(self, action: int):
         ses, n = self.ses, self.ses.n_steps
@@ -158,20 +166,22 @@ class ExecEnv(gym.Env):
             ses.gw.cancel_all()
         else:
             if self.k == n - 1:
-                force_complete(self.st, ses.gw, self.spec.side)
+                force_complete(self.st, ses.gw, self.xspec.side)
             else:
-                apply_action(int(action), self.st, ses.gw, self.spec.qty, n, self.spec.side)
+                apply_action(int(action), self.st, ses.gw, self.xspec.qty, n, self.xspec.side)
         self.prev_mid2 = self.st.mid2
         self.k += 1
         terminated = self.k >= n
         if terminated:
             res = ses.finish()
             self.result = res
-            unfilled = max(0, self.spec.qty - int(res.fills["qty"].sum()))
+            unfilled = max(0, self.xspec.qty - int(res.fills["qty"].sum()))
             cost = self._cost_bps()
-            if unfilled > 0:  # cannot normally happen (forced completion); charge the end mid move
-                s = 1.0 if self.spec.side == BUY else -1.0
-                cost += s * unfilled * (res.end_mid2 / 2.0 - self.arrival / 2.0) / (self.spec.qty * self.arrival / 2.0) * 1e4
+            if unfilled > 0:  # the final sweep ran out of book: opportunity + completion cost
+                s = 1.0 if self.xspec.side == BUY else -1.0
+                den = self.xspec.qty * self.arrival / 2.0
+                cost += s * unfilled * (res.end_mid2 / 2.0 - self.arrival / 2.0) / den * 1e4
+                cost += completion_cost(unfilled, res.tick, res.lot) / den * 1e4
         else:
             self.st = ses.state(self.k)
             cost = self._cost_bps()

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 import torch
@@ -56,7 +57,7 @@ class PPOConfig:
 
 def train(env_fn: Callable[[], Any], cfg: PPOConfig, seed: int, log: Callable[[str], None] = print) -> tuple[ActorCritic, list[dict[str, float]]]:
     torch.manual_seed(seed)
-    np.random.seed(seed)
+    np.random.seed(seed)  # noqa: NPY002 - seeds any third-party code using the legacy global RNG
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
     env = env_fn()

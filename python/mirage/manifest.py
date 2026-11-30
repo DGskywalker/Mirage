@@ -4,12 +4,23 @@ and `mirage replay`: re-run a recorded run and check its event-log hashes bit fo
 from __future__ import annotations
 
 from dataclasses import asdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from mirage import _core as C
 from mirage.engine import ExecSpec, calibrated_sim_section, run_execution
 from mirage.util import artifacts_dir, git_sha, hash_files, hash_obj, read_json, write_json
+
+
+@lru_cache(maxsize=1)
+def code_hash() -> str:
+    """BLAKE3 of the Python package sources and the compiled core, so a cache key changes
+    with uncommitted code changes too (the git SHA alone does not)."""
+    pkg = Path(__file__).parent
+    files = sorted(pkg.rglob("*.py")) + sorted(pkg.rglob("*.j2"))
+    files.append(Path(C.__file__))
+    return hash_files(files)
 
 
 def calibration_hash() -> str:
@@ -35,7 +46,7 @@ def build_manifest(prof: dict[str, Any], spec: ExecSpec, algo: str, algo_params:
         "spec": {k: (list(v) if isinstance(v, tuple) else v) for k, v in asdict(spec).items()},
         "seed": spec.seed, "config_hash": hash_obj({"sim": sim, "instrument": prof["instrument"]}),
         "calibration_hash": calibration_hash(), "policy_hash": policy_hash() if algo == "rl" else None,
-        "data_hash": data_hash, "git_sha": git_sha(), "compiler": info["compiler"], "build_type": info["build_type"],
+        "data_hash": data_hash, "git_sha": git_sha(), "code_hash": code_hash(), "compiler": info["compiler"], "build_type": info["build_type"],
     }
 
 
@@ -50,6 +61,21 @@ def write_manifest(manifest: dict[str, Any], hashes: dict[str, str]) -> Path:
     p = artifacts_dir() / "manifests" / f"{key}.json"
     write_json(p, {**manifest, "run_id": key, **hashes})
     return p
+
+
+def verify_sample(n: int = 10, seed: int = 0) -> dict[str, Any]:
+    """Replay ``n`` sampled tournament runs and record whether their hashes match."""
+    import numpy as np
+
+    d = artifacts_dir() / "manifests"
+    ids = sorted(p.stem for p in d.glob("*.json"))
+    rng = np.random.default_rng(seed)
+    pick = [ids[i] for i in sorted(rng.choice(len(ids), size=min(n, len(ids)), replace=False))] if ids else []
+    rows = [replay(i) for i in pick]
+    out = {"checked": len(rows), "matched": sum(r["match"] for r in rows), "runs": rows,
+           "status": "ok" if rows and all(r["match"] for r in rows) else ("none" if not rows else "mismatch")}
+    write_json(artifacts_dir() / "determinism.json", out)
+    return out
 
 
 def replay(run_id: str, prof: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -70,7 +96,7 @@ def replay(run_id: str, prof: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = ExecSpec(**sp)
     warnings = []
     cur = build_manifest(prof, spec, m["algo"], m.get("algo_params"), m["data_hash"])
-    for k in ("config_hash", "calibration_hash", "git_sha", "compiler", "policy_hash"):
+    for k in ("config_hash", "calibration_hash", "git_sha", "code_hash", "compiler", "policy_hash"):
         if cur.get(k) != m.get(k):
             warnings.append(f"{k} differs: recorded {m.get(k)} now {cur.get(k)}")
     algo = make_algo(m["algo"], m.get("algo_params")) if m["algo"] != "none" else None

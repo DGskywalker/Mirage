@@ -110,7 +110,7 @@ def fit_delta(eps: np.ndarray, v: np.ndarray, mid: np.ndarray, bins: int = 12) -
     if len(xs) < 3:
         return {"delta": float("nan"), "bins": []}
     slope, _ = np.polyfit(np.log(xs), np.log(ys), 1)
-    return {"delta": float(slope), "bins": [{"v": x, "impact": y, "n": n} for x, y, n in zip(xs, ys, ns)]}
+    return {"delta": float(slope), "bins": [{"v": x, "impact": y, "n": n} for x, y, n in zip(xs, ys, ns, strict=False)]}
 
 
 def calibrate(series: list[dict[str, np.ndarray]], L: int = 800, seconds: float = 0.0) -> dict[str, Any]:
@@ -123,8 +123,8 @@ def calibrate(series: list[dict[str, np.ndarray]], L: int = 800, seconds: float 
         Rs.append(response(s["eps"], s["mid"], L))
         ws.append(s["eps"].size)
     w = np.asarray(ws, dtype=np.float64) / np.sum(ws)
-    C = np.sum([wi * c for wi, c in zip(w, Cs)], axis=0)
-    R = np.sum([wi * r for wi, r in zip(w, Rs)], axis=0)
+    C = np.sum([wi * c for wi, c in zip(w, Cs, strict=False)], axis=0)
+    R = np.sum([wi * r for wi, r in zip(w, Rs, strict=False)], axis=0)
     G = solve_kernel(R, C)
     pw = fit_power(G)
     gamma = fit_gamma(C)

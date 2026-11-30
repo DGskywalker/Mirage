@@ -89,7 +89,8 @@ def run_task(task: dict[str, Any]) -> dict[str, Any]:
     tc = tca(res, _hist_mid(prof["instrument"]["symbol"], task["date"]))
     write_manifest(man, {"full_hash": res.full_hash, "market_hash": res.market_hash})
     comp = tc["components_bps"]
-    row = {**task, "run_id": key, "is_bps": tc["is_bps"], "spread_bps": comp["spread"], "impact_bps": comp["impact"],
+    row = {**task, "run_id": key, "cost_bps": tc["cost_bps"], "completion_bps": tc["completion_bps"],
+           "is_bps": tc["is_bps"], "spread_bps": comp["spread"], "impact_bps": comp["impact"],
            "timing_bps": comp["timing"], "opportunity_bps": comp["opportunity"], "fees_bps": comp["fees"],
            "fill_rate": tc["fill_rate"], "passive_fill_ratio": tc["passive_fill_ratio"],
            "participation": tc["participation"], "vwap_slippage_bps": tc["vwap_slippage_bps"],

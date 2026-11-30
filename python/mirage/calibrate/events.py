@@ -26,7 +26,7 @@ def touch_events(bbo: pl.DataFrame, takers: pl.DataFrame) -> pl.DataFrame:
     hitting that side in the same millisecond) events at the touch, both sides merged."""
     hit = takers.select("ts", "aggressor")
     out = []
-    for side, px, q, hit_by in (("bid", "bid", "bid_qty", 1), ("ask", "ask", "ask_qty", 0)):
+    for _side, px, q, hit_by in (("bid", "bid", "bid_qty", 1), ("ask", "ask", "ask_qty", 0)):
         b = bbo.select("ts", px, q).with_columns(
             dp=pl.col(px).diff(), dq=pl.col(q).diff()).filter(pl.col("dp") == 0)
         hits = hit.filter(pl.col("aggressor") == hit_by).select("ts").unique().with_columns(hit=pl.lit(True))

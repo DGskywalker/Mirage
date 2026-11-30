@@ -86,7 +86,7 @@ def resilience(bbo: pl.DataFrame, takers: pl.DataFrame, cap_s: float = 30.0, max
     buy = tk["aggressor"].to_numpy() == 0
     q = tk["qty"].to_numpy()
     i = asof_before(bbo, ts)
-    times = []
+    times: list[float] = []
     cap = int(cap_s * NS)
     for n in range(ts.size):
         if len(times) >= max_events:

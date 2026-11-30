@@ -20,7 +20,7 @@ from mirage.calibrate import hawkes as H
 from mirage.calibrate import market as M
 from mirage.calibrate import propagator as P
 from mirage.calibrate import sizes as S
-from mirage.calibrate.common import NS, busy_windows, train_days
+from mirage.calibrate.common import busy_windows, train_days
 from mirage.calibrate.smm import params_to_sim, run_smm
 from mirage.config import deep_merge
 from mirage.data.load import data_hash, day_table

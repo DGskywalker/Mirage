@@ -64,13 +64,18 @@ src = ["python", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
-ignore = ["E501", "B008"]
+ignore = ["E501", "B008", "E741"]  # E741: l, O are standard math names here
 
 [tool.mypy]
 python_version = "3.11"
 mypy_path = "python"
 packages = ["mirage"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# polars/numpy scalar returns are typed as wide unions; float()/int() on them is intended
+module = ["mirage.tournament.stats", "mirage.data.*", "mirage.calibrate.*", "mirage.fidelity.*"]
+disable_error_code = ["arg-type"]
 warn_unused_ignores = false
 check_untyped_defs = true
 disallow_untyped_defs = false

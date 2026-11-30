@@ -199,6 +199,8 @@ class ExecutionSession:
         self.sim.start(self.t_first)
         self.sim.run_until(self.spec.t_start)
         bid, _, ask, _ = self.sim.strategy_l1()
+        if bid is None or ask is None:
+            bid, _, ask, _ = self.sim.market_l1()
         self.arrival = (bid + ask) if bid is not None and ask is not None else 0
         self.vol0 = self.sim.public_volume
         self.notional0 = self.sim.public_notional

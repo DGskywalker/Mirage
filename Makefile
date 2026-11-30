@@ -1,0 +1,80 @@
+# Mirage pipeline. `make all PROFILE=small` runs everything from a clean clone.
+PROFILE ?= small
+PY      ?= python
+MIRAGE  ?= $(PY) -m mirage.cli
+JOBS    ?= $(shell (nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4))
+FORCE   ?=
+
+.PHONY: all build pyinstall cpp test test-cpp test-py sanitize fuzz data calibrate fidelity train-rl \
+        tournament determinism bench figures dashboard-data readme dashboard lint clean help
+
+all: build data calibrate fidelity train-rl tournament determinism bench dashboard-data figures readme  ## full pipeline
+
+help:
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
+
+build: cpp pyinstall  ## C++ release build + Python extension
+
+cpp:
+	cmake --preset release
+	cmake --build build/release -j $(JOBS)
+
+pyinstall:
+	$(PY) -m pip install --no-build-isolation -e ".[dev]" -q || uv pip install --no-build-isolation -e ".[dev]"
+
+test: test-cpp test-py  ## all unit tests
+
+test-cpp:
+	ctest --test-dir build/release --output-on-failure -j $(JOBS)
+
+test-py:
+	$(PY) -m pytest -q
+
+sanitize:  ## ASan+UBSan and TSan builds + tests
+	cmake --preset asan && cmake --build build/asan -j $(JOBS) && ./build/asan/mirage_tests
+	cmake --preset tsan && cmake --build build/tsan -j $(JOBS) && ./build/tsan/mirage_tests
+
+fuzz:  ## libFuzzer run (Linux/clang; FUZZ_SECONDS=600)
+	cmake --preset fuzz && cmake --build build/fuzz -j $(JOBS)
+	./build/fuzz/mirage_fuzz_matching -max_total_time=$${FUZZ_SECONDS:-600}
+
+data:  ## download + normalise + integrity checks
+	$(MIRAGE) data fetch --profile $(PROFILE)
+
+calibrate:
+	$(MIRAGE) calibrate --profile $(PROFILE)
+
+fidelity:
+	$(MIRAGE) fidelity --profile $(PROFILE) || [ -n "$(FORCE)" ]
+
+train-rl:
+	$(MIRAGE) train-rl --profile $(PROFILE)
+
+tournament:
+	$(MIRAGE) tournament --profile $(PROFILE) $(if $(FORCE),--force,)
+
+determinism:
+	$(MIRAGE) verify-determinism --n 10
+
+bench:
+	$(MIRAGE) bench --profile $(PROFILE)
+
+figures:
+	$(MIRAGE) figures --profile $(PROFILE)
+
+dashboard-data:
+	$(MIRAGE) export-dashboard --profile $(PROFILE)
+
+readme:
+	$(MIRAGE) readme --profile $(PROFILE)
+
+dashboard: dashboard-data  ## build the static dashboard
+	cd dashboard && npm ci && npm run build
+
+lint:
+	ruff check python tests
+	mypy python/mirage
+	clang-format --dry-run -Werror core/src/*.cpp core/include/mirage/*.hpp
+
+clean:
+	rm -rf build artifacts/cache

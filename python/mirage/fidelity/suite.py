@@ -240,7 +240,7 @@ def metaorder_impact(prof: dict[str, Any], days: list[str], adv_lots: float, log
     ok = ys > 0
     exp = float(np.polyfit(np.log(xs[ok]), np.log(ys[ok]), 1)[0]) if ok.sum() >= 3 else float("nan")
     return {"exponent": exp, "points": [{"pct_adv": float(x), "impact_bps": float(y), "se": float(e), "n": len(pts[x])}
-                                        for x, y, e in zip(xs, ys, ses)], "horizon_s": horizon}
+                                        for x, y, e in zip(xs, ys, ses, strict=False)], "horizon_s": horizon}
 
 
 def real_records(sym: str, segs: list[tuple[str, int, int]]) -> list[FS.MarketRecord]:

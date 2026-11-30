@@ -82,8 +82,10 @@ tournament:
 
 rl:
   seed: 5
-  total_steps: 60000
+  total_steps: 400000
   seeds: [5, 6, 7]
+  eval_seeds: 3
+  val_hours_utc: [5, 12, 19]
   episode_minutes: 30
   decision_s: 10
   size_pct_adv: 0.5

@@ -19,6 +19,6 @@ tournament:
   bootstrap: 1000
 
 rl:
-  total_steps: 40000
+  total_steps: 120000
   seeds: [5, 6]
   episode_minutes: 30

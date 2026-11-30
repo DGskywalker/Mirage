@@ -6,7 +6,8 @@ complete by decision step ``k``. The shared executor turns that schedule into ch
 * the next slice is posted passively at our own touch (joining the queue),
 * if we fall behind the schedule by more than ``catchup`` slices, the deficit is crossed
   with a marketable IOC limited ``slip_ticks`` through the opposite touch,
-* on the final step everything left is crossed (``force_complete``), except for POV, whose
+* on the final step everything left is swept up to 100 bps through the opposite touch
+  (``force_complete``), except for POV, whose
   residual is left unexecuted and charged as opportunity cost.
 """
 
@@ -18,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from mirage.engine import BUY, ExecContext, Gateway, MarketState
+from mirage.engine import BUY, ExecContext, Gateway, MarketState, sweep_limit
 from mirage.util import artifacts_dir, read_json
 
 
@@ -55,7 +56,7 @@ class ExecAlgo:
         if k == n - 1 and self.force_complete:
             gw.cancel_all()
             if st.remaining > 0:
-                gw.ioc(opp_touch + sgn * max(self.slip_ticks, 50), st.remaining)
+                gw.ioc(sweep_limit(opp_touch, self.side), st.remaining)
             return
         sched_now = min(self.X, self.target(k, st) * self.X)
         sched_next = min(self.X, self.target(k + 1, st) * self.X)

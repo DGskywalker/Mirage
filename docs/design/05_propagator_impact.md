@@ -26,7 +26,12 @@ In trade time (one step per aggressive trade, from aggTrades):
   `R(ℓ) = Σ_{0≤n<ℓ} G(ℓ−n) C(n) + Σ_{n>0} [G(ℓ+n) − G(n)] C(n)`
   is solved for `G(1..L)` by non-negative least squares on lags `1..L`, then the power law
   is fitted to `G`.
-* Volume exponent `δ`: slope of `log E[|Δm| | v]` vs `log v` for single trades.
+* Volume exponent `δ`: slope of `log E[ε·Δm | v]` vs `log v` for single trades (next-trade
+  horizon). Signed rather than `|Δm|`: the absolute move has a size-independent noise floor
+  that biases the slope towards 0.
+* The empirical `G` rises for a few trades before decaying (the quote re-centres over
+  several prints), so the power law is fitted from the peak lag on; the peak lag is reported.
+  `L = 800` trades (~1 min) so the decay is visible.
 
 The trade-time kernel is converted to physical time using the mean trade rate of the
 training days (`τ0_seconds = τ0_trades / rate`). The theory predicts `β ≈ (1 − γ)/2` for

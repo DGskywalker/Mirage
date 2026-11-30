@@ -74,8 +74,12 @@ class MarketMaker final : public Agent {
     Qty dummy = 0;
     const Px ob = b.best_excluding_owner(Side::Buy, owner_, &dummy);
     const Px oa = b.best_excluding_owner(Side::Sell, owner_, &dummy);
-    double fair;
-    if (ob != kNoPx && oa != kNoPx) {
+    double fair = sim_.fundamental(sim_.now());
+    const bool informed = std::isfinite(fair);
+    if (informed) {
+      // synthetic mode: quote around the latent fundamental; stale quotes of others that
+      // the new quote crosses are taken (plain limit orders, no clamping).
+    } else if (ob != kNoPx && oa != kNoPx) {
       fair = 0.5 * static_cast<double>(ob + oa);
     } else {
       fair = 0.5 * static_cast<double>(sim_.ref_mid2());
@@ -88,17 +92,18 @@ class MarketMaker final : public Agent {
     half = std::max(half, c_.min_half_spread_ticks) * (1.0 + c_.tox_sensitivity * tox_);
     Px nb = static_cast<Px>(std::floor(r - half));
     Px na = static_cast<Px>(std::ceil(r + half));
-    if (oa != kNoPx && nb >= oa) nb = oa - 1;
-    if (ob != kNoPx && na <= ob) na = ob + 1;
+    if (!informed && oa != kNoPx && nb >= oa) nb = oa - 1;
+    if (!informed && ob != kNoPx && na <= ob) na = ob + 1;
     if (na <= nb) na = nb + 1;
     const Qty size = std::max<Qty>(1, static_cast<Qty>(std::llround(static_cast<double>(c_.quote_lots) * sim_.agent_scale())));
     const bool want_bid = inv_ < c_.max_inventory_lots;
     const bool want_ask = inv_ > -c_.max_inventory_lots;
-    update(Side::Buy, bid_id_, bid_px_, want_bid, nb, size);
-    update(Side::Sell, ask_id_, ask_px_, want_ask, na, size);
+    const OrdType t = informed ? OrdType::Limit : OrdType::PostOnly;
+    update(Side::Buy, bid_id_, bid_px_, want_bid, nb, size, t);
+    update(Side::Sell, ask_id_, ask_px_, want_ask, na, size, t);
   }
 
-  void update(Side s, OrderId& id, Px& px, bool want, Px target, Qty size) {
+  void update(Side s, OrderId& id, Px& px, bool want, Px target, Qty size, OrdType type) {
     if (id != 0) {
       const OrderNode* n = sim_.book().find(id);
       if (!n) {
@@ -111,7 +116,7 @@ class MarketMaker final : public Agent {
       }
     }
     if (!want || target <= 0) return;
-    id = sim_.agent_submit(owner_, s, OrdType::PostOnly, target, size);
+    id = sim_.agent_submit(owner_, s, type, target, size);
     px = target;
   }
 

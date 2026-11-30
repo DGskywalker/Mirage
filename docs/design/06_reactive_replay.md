@@ -24,3 +24,22 @@ with no strategy at all. `core/tests/test_replay.cpp` and `tests/test_determinis
 * `hybrid` (default): historical replay plus the reactive layer, as above.
 * `synthetic`: no replay. Agents generate the entire market (noise flow at the calibrated
   Hawkes baseline rates). Used to report how good the agent model is on its own.
+
+## Addendum (session 2): agent intensities and the synthetic fundamental
+
+* **Hybrid mode.** Agents act *on top of* the replayed historical flow, so their activity
+  is a fixed share (`calibration.hybrid_agent_share`, default 0.1) of the calibrated
+  synthetic ecosystem (noise rates, momentum baseline, market-maker quote size), and is then
+  scaled by ρ inside the simulator. Running them at full historical rates would double the
+  traded volume.
+* **Synthetic mode.** Market makers quote around a latent *fundamental* price, a
+  jump-diffusion whose total variance is the empirical `σ²` (USD/√s converted to ticks)
+  and whose jump share and rate are found by SMM. Without it nothing in the agent model
+  discovers prices: makers centre on a book they define themselves and the mid never moves.
+  Informed makers send plain limit orders, so a new quote that crosses a stale quote of
+  another participant trades against it (no clamping). The fundamental is advanced lazily
+  from its own RNG stream (`"fundamental"`), so runs stay deterministic. It is off in
+  hybrid mode, where the replayed book provides price discovery.
+* Known limitation, reported in `artifacts/calibration/smm.json`: with several makers and
+  a continuous fundamental, stale-quote pick-offs inflate the taker rate and the spread
+  relative to the data. The synthetic card is informational and does not gate anything.

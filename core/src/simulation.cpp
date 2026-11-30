@@ -29,7 +29,8 @@ Simulation::Simulation(const SimConfig& cfg)
       impact_(cfg.impact),
       ledger_(cfg.react.resilience_s),
       risk_(cfg.risk),
-      queue_rng_(derive_rng(cfg.seed, "queue")) {
+      queue_rng_(derive_rng(cfg.seed, "queue")),
+      fund_rng_(derive_rng(cfg.seed, "fundamental")) {
   comp_ = kernel_.add_component(this);
   if (cfg_.mode == 0) {
     feed_ = std::make_unique<HistoricalFeed>(*this, derive_rng(cfg_.seed, "replay"));
@@ -87,6 +88,30 @@ std::int64_t Simulation::ref_mid2() const {
   if (m.bid != kNoPx) return 2 * m.bid + 1;
   if (m.ask != kNoPx) return 2 * m.ask - 1;
   return 2 * cfg_.synthetic_mid;
+}
+
+double Simulation::fundamental(Ts t) {
+  if (cfg_.mode != 1 || cfg_.fundamental_sigma_ticks <= 0.0) return std::nan("");
+  const double s2 = cfg_.fundamental_sigma_ticks * cfg_.fundamental_sigma_ticks;
+  const double js = std::clamp(cfg_.fundamental_jump_share, 0.0, 0.99);
+  const double lam = std::max(cfg_.fundamental_jump_rate, 1e-9);
+  const double jump_sd = std::sqrt(s2 * js / lam);
+  if (!fund_init_) {
+    fund_init_ = true;
+    fund_ = static_cast<double>(cfg_.synthetic_mid);
+    fund_t_ = t;
+    fund_next_jump_ = t + static_cast<Ts>(fund_rng_.exponential(lam) * 1e9);
+    return fund_;
+  }
+  if (t <= fund_t_) return fund_;
+  while (js > 0.0 && fund_next_jump_ <= t) {
+    fund_ += jump_sd * fund_rng_.normal();
+    fund_next_jump_ += std::max<Ts>(1, static_cast<Ts>(fund_rng_.exponential(lam) * 1e9));
+  }
+  const double dt = static_cast<double>(t - fund_t_) * 1e-9;
+  fund_ += std::sqrt(s2 * (1.0 - js) * dt) * fund_rng_.normal();
+  fund_t_ = t;
+  return fund_;
 }
 
 void Simulation::touch() {

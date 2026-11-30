@@ -48,9 +48,11 @@ calibration:
     window_minutes: 20
     starts: 4
   smm:
-    trials: 40
+    trials: 300
+    windows: 4                 # uniformly sampled (not busy) training windows
     window_minutes: 30
     seed: 11
+  hybrid_agent_share: 0.1      # agents' activity in hybrid mode, as a share of the synthetic ecosystem
 
 fidelity:
   windows: 4

@@ -80,6 +80,11 @@ struct SimConfig {
   MomentumConfig mom;
   NoiseConfig noise;
   Px synthetic_mid = 0;  // initial mid (ticks) for synthetic mode
+  // Synthetic mode only: latent fundamental price that market makers quote around
+  // (jump-diffusion; total variance sigma^2 per second, a share of it from jumps).
+  double fundamental_sigma_ticks = 0.0;  // 0 = off (makers centre on the book)
+  double fundamental_jump_share = 0.0;   // share of variance from jumps
+  double fundamental_jump_rate = 0.05;   // jumps per second
   bool record_mids = true;
   bool record_prints = true;
   unsigned book_log2 = 17;
@@ -277,6 +282,8 @@ class Simulation : public Component {
   // mid (half ticks) of the market excluding own orders; falls back to the last valid mid,
   // then to the configured synthetic mid.
   std::int64_t ref_mid2() const;
+  // Latent fundamental (ticks) at time t; NaN when disabled. Advanced lazily, monotone in t.
+  double fundamental(Ts t);
 
   // --- analytics
   const std::vector<PrintRec>& prints() const { return prints_; }
@@ -324,6 +331,11 @@ class Simulation : public Component {
   DepletionLedger ledger_;
   RiskEngine risk_;
   Pcg64 queue_rng_;
+  Pcg64 fund_rng_;
+  double fund_ = 0.0;
+  Ts fund_t_ = 0;
+  Ts fund_next_jump_ = 0;
+  bool fund_init_ = false;
   HistData hist_;
   std::unique_ptr<HistoricalFeed> feed_;
   std::vector<std::unique_ptr<Agent>> agents_;

@@ -32,8 +32,9 @@ def calibrated_sim_section(prof: dict[str, Any]) -> dict[str, Any]:
 
 
 def make_sim(prof: dict[str, Any], *, seed: int, rho: float, mode: str = "hybrid", window: Window | None = None,
-             sim_override: dict[str, Any] | None = None, record: bool = True) -> C.Simulation:
-    sim_sec = calibrated_sim_section(prof)
+             sim_override: dict[str, Any] | None = None, record: bool = True,
+             calibrated: bool = True) -> C.Simulation:
+    sim_sec = calibrated_sim_section(prof) if calibrated else prof["sim"]
     if sim_override:
         sim_sec = deep_merge(sim_sec, sim_override)
     if not record:

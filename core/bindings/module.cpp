@@ -118,7 +118,7 @@ PYBIND11_MODULE(_core, m) {
   py::class_<SimConfig>(m, "SimConfig")
       .def(py::init<>()) RW(SimConfig, seed) RW(SimConfig, rho) RW(SimConfig, mode) RW(SimConfig, inst) RW(SimConfig, stp)
           RW(SimConfig, latency) RW(SimConfig, fees) RW(SimConfig, impact) RW(SimConfig, queue) RW(SimConfig, react)
-              RW(SimConfig, risk) RW(SimConfig, mm) RW(SimConfig, mom) RW(SimConfig, noise) RW(SimConfig, synthetic_mid)
+              RW(SimConfig, risk) RW(SimConfig, mm) RW(SimConfig, mom) RW(SimConfig, noise) RW(SimConfig, synthetic_mid) RW(SimConfig, fundamental_sigma_ticks) RW(SimConfig, fundamental_jump_share) RW(SimConfig, fundamental_jump_rate)
                   RW(SimConfig, record_mids) RW(SimConfig, record_prints) RW(SimConfig, book_log2);
 #undef RW
 

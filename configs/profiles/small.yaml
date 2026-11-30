@@ -6,7 +6,7 @@ data:
 
 calibration:
   hawkes: {windows: 4, window_minutes: 15, starts: 3}
-  smm: {trials: 24, window_minutes: 20}
+  smm: {trials: 120, window_minutes: 20, seeds_per_trial: 1}
 
 fidelity:
   windows: 3

@@ -102,4 +102,6 @@ def build_sim_config(sim: dict[str, Any], instrument: dict[str, Any], *, seed: i
     c.record_prints = bool(sim.get("record_prints", True))
     if "synthetic_mid" in sim:
         c.synthetic_mid = int(sim["synthetic_mid"])
+    for k, v in sim.get("fundamental", {}).items():
+        setattr(c, f"fundamental_{k}", float(v))
     return c

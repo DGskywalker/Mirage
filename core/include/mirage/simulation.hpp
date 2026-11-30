@@ -280,6 +280,9 @@ class Simulation : public Component {
 
   // --- analytics
   const std::vector<PrintRec>& prints() const { return prints_; }
+  // cumulative public traded volume (lots) and notional (ticks*lots), excluding our own fills
+  Qty public_volume() const { return public_volume_; }
+  double public_notional() const { return public_notional_; }
   const std::vector<MidRec>& mids() const { return mids_; }
   std::string full_hash() { return recorder_.full_hash(); }
   std::string market_hash() { return recorder_.market_hash(); }
@@ -339,6 +342,8 @@ class Simulation : public Component {
   bool started_ = false;
   OrderId agent_ids_ = 0;
   Qty own_hist_fills_ = 0;
+  Qty public_volume_ = 0;
+  double public_notional_ = 0.0;
   std::int64_t last_valid_mid2_ = 0;
   std::vector<std::size_t> scratch_idx_;
 

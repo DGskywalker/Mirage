@@ -331,6 +331,10 @@ void Simulation::on_fill(const Fill& f) {
   if (cfg_.record_prints && !(naive_ && f.taker_cls == OwnerClass::Hist))
     prints_.push_back(PrintRec{f.ts, f.px, f.qty, f.taker_side, f.taker_cls, f.maker_cls});
   bus_.trades.publish(TradeMsg{f});
+  if (!(naive_ && f.taker_cls == OwnerClass::Hist) && f.taker_cls != OwnerClass::Own && f.maker_cls != OwnerClass::Own) {
+    public_volume_ += f.qty;
+    public_notional_ += static_cast<double>(f.px) * static_cast<double>(f.qty);
+  }
   if (f.maker_cls == OwnerClass::Own) {
     const auto i = own_index(f.maker_id);
     if (i < own_.size()) own_fill(own_[i], f.ts, f.px, f.qty, true, false, &f);
@@ -363,6 +367,8 @@ void Simulation::on_maker_removed(const OrderNode& n, Reject why) {
 }
 
 void Simulation::note_hist_print(Ts ts, Px px, Qty qty, Side aggressor) {
+  public_volume_ += qty;
+  public_notional_ += static_cast<double>(px) * static_cast<double>(qty);
   if (cfg_.record_prints) prints_.push_back(PrintRec{ts, px, qty, aggressor, OwnerClass::Hist, OwnerClass::Hist});
 }
 

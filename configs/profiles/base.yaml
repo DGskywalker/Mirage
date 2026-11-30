@@ -1,0 +1,86 @@
+# Defaults shared by every profile. Profiles override keys by deep merge.
+instrument:
+  symbol: BTCUSDT
+  market: futures/um          # data.binance.vision path segment
+  tick_size: 0.1
+  lot_size: 0.001
+
+data:
+  # bookTicker for USD-M futures is published only up to 2024-03-30 (see docs/design/07).
+  start: "2024-03-26"
+  end: "2024-03-30"
+  datasets: [bookTicker, bookDepth, aggTrades]
+  gap_threshold_s: 5.0
+  trade_outside_tolerance_ticks: 10
+  l2:
+    levels: 100                # synthesised levels per side behind the touch
+    near_touch_levels: 10      # empirical profile from touch transitions
+  train_days: 3                # first N days train; the rest are held out
+
+sim:
+  stp: cancel_taker
+  latency: {model: lognormal, submit_us: 2000, cancel_us: 2000, md_us: 1000, sigma: 0.35}
+  fees:
+    volume_30d: 0
+    tiers:                     # Binance USD-M futures regular-user schedule (bps)
+      - {min_volume: 0, maker_bps: 2.0, taker_bps: 5.0}
+      - {min_volume: 15000000, maker_bps: 1.6, taker_bps: 4.0}
+      - {min_volume: 50000000, maker_bps: 1.4, taker_bps: 3.5}
+  queue: {model: pro_rata, bias: 0.5}
+  react: {resilience_s: 5.0, p_reroute: 0.5, p_delay: 0.3, p_cancel: 0.2, reroute_ticks: 5, delay_mean_ms: 200}
+  risk:
+    max_order_qty: 2000000     # lots (2000 BTC)
+    max_notional: 200000000    # USDT per order
+    max_position: 100000000    # lots
+    price_band_bps: 200
+    max_msgs: 50
+    msg_window_s: 1.0
+  impact: {enabled: true, tick_ms: 100, horizon_s: 1800}
+  agents:
+    market_maker: {count: 3, refresh_ms: 250}
+    momentum: {count: 2}
+    noise: {count: 2}
+
+calibration:
+  seed: 7
+  hawkes:
+    windows: 6                 # busy windows sampled from the training days
+    window_minutes: 20
+    starts: 4
+  smm:
+    trials: 40
+    window_minutes: 30
+    seed: 11
+
+fidelity:
+  windows: 4
+  window_minutes: 60
+  seed: 3
+  metaorder:
+    sizes_pct_adv: [0.02, 0.05, 0.1, 0.2, 0.4]
+    horizon_minutes: 10
+    seeds: 3
+
+tournament:
+  horizon_minutes: 60
+  decision_s: 10
+  markout_s: [1, 10, 60, 300]
+  sizes_pct_adv: [0.5, 1, 2, 5]
+  sides: [buy, sell]
+  start_hours_utc: [2, 9, 14, 20]
+  rhos: [0.0, 0.5, 1.0]
+  seeds: 20
+  algos: [twap, vwap, pov, almgren_chriss, rl]
+  pov_rate: 0.15
+  ac_risk_aversion: 1.0e-6
+  bootstrap: 2000
+
+rl:
+  seed: 5
+  total_steps: 60000
+  seeds: [5, 6, 7]
+  episode_minutes: 30
+  decision_s: 10
+  size_pct_adv: 0.5
+  hidden: 64
+  lr: 0.0003

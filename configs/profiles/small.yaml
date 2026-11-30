@@ -1,0 +1,26 @@
+# Small profile: 1 instrument, 3 days, reduced grid. Target: `make all` < ~45 min on a laptop.
+data:
+  start: "2024-03-27"
+  end: "2024-03-29"
+  train_days: 2
+
+calibration:
+  hawkes: {windows: 4, window_minutes: 15, starts: 3}
+  smm: {trials: 24, window_minutes: 20}
+
+fidelity:
+  windows: 3
+  window_minutes: 45
+  metaorder: {sizes_pct_adv: [0.02, 0.05, 0.1, 0.2, 0.4], horizon_minutes: 10, seeds: 2}
+
+tournament:
+  horizon_minutes: 30
+  sizes_pct_adv: [0.5, 2]
+  start_hours_utc: [9, 15]
+  seeds: 8
+  bootstrap: 1000
+
+rl:
+  total_steps: 40000
+  seeds: [5, 6]
+  episode_minutes: 30

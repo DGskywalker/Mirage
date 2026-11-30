@@ -55,12 +55,15 @@ calibration:
   hybrid_agent_share: 0.1      # agents' activity in hybrid mode, as a share of the synthetic ecosystem
 
 fidelity:
-  windows: 4
-  window_minutes: 60
+  # The held-out days are replayed as contiguous segments (vol clustering needs lags up to
+  # 100 min and seasonality needs whole days).
+  segment_hours: 24
+  synthetic_segments: 2
   seed: 3
   metaorder:
     sizes_pct_adv: [0.02, 0.05, 0.1, 0.2, 0.4]
     horizon_minutes: 10
+    start_hours_utc: [3, 8, 13, 18]
     seeds: 3
 
 tournament:

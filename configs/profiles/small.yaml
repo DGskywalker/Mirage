@@ -9,8 +9,6 @@ calibration:
   smm: {trials: 120, window_minutes: 20, seeds_per_trial: 1}
 
 fidelity:
-  windows: 3
-  window_minutes: 45
   metaorder: {sizes_pct_adv: [0.02, 0.05, 0.1, 0.2, 0.4], horizon_minutes: 10, seeds: 2}
 
 tournament:

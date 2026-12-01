@@ -14,7 +14,7 @@
 
 **Mirage** is a reactive, deterministic limit-order-book simulator for execution research. It
 replays real Binance USD-M futures data through a C++20 matching engine, and lets the market
-*react* to your orders: synthetic market makers, momentum and noise traders, a propagator
+*react* to your orders: market makers and momentum traders, a propagator
 impact model and liquidity depletion, blended in with a single reactivity knob ρ.
 Inspired by the architecture of NautilusTrader; not a clone.
 
@@ -37,10 +37,15 @@ Mirage gap (cost at ρ = {{ rho_hi }} minus ρ = {{ tour.rhos|min }}, paired ove
 {{ tour.n_runs }} runs, held-out day(s) {{ tour.held_out_days|join(", ") }}, results stamped **{{ tour.stamp }}**):
 {% for g in gap_sorted %}{{ g.algo|label }} **{{ g.gap_bps|f(2, True) }} bps** [{{ g.lo|f }}, {{ g.hi|f }}]{% if not loop.last %} · {% endif %}{% endfor %}.
 
-POV is the odd one out by construction: at a {{ (tour.grid.pov_rate * 100)|f(0) }}% participation rate it cannot finish the
-larger parents within the horizon, so its cost is dominated by the completion charge on the residual, and the
-reactive market (more volume to participate in) shrinks that residual. Read its gap as "POV finishes more
-of the order when the market reacts", not as a cheaper market.
+**Read these numbers with three caveats** (details in [Limitations](#limitations)):
+1. Propagator impact is driven only by our *aggressive* child orders; passive fills move no
+   price. The RL policy posts almost everything passively, so its small (negative) gap says
+   more about that modelling choice than about a genuine immunity to market reaction.
+2. At ρ = 0 passive orders fill through a shadow-queue model; at ρ > 0 they are matched in the
+   book. Part of the ρ = 1 − ρ = 0 difference therefore comes from the fill model rather than
+   from the market reacting. A ρ = 0⁺ arm that separates the two is on the roadmap.
+3. POV at a fixed {{ (tour.grid.pov_rate * 100)|f(0) }}% rate cannot finish the larger parents within the horizon, so its
+   cost is dominated by the completion charge on the residual.
 {% else %}
 _No tournament artifacts yet: run `make all PROFILE=small`._
 {% endif %}
@@ -188,14 +193,14 @@ historical vs counterfactual with our VWAP order:
 ## Quickstart
 
 ```bash
-docker build -t mirage . && docker run --rm -v "$PWD/data:/app/data" -v "$PWD/artifacts:/app/artifacts" mirage make all PROFILE=small
+docker build --target runtime -t mirage . && docker run --rm -e PROFILE=small -v "$PWD/data:/app/data" -v "$PWD/artifacts:/app/artifacts" mirage
 ```
 
 Native (macOS/Linux, CMake ≥ 3.25, Ninja, a C++20 compiler, Python 3.11):
 
 ```bash
 python3.11 -m venv .venv && . .venv/bin/activate
-cmake --preset release && make all PROFILE=small
+make all PROFILE=small
 ```
 
 `make all PROFILE=small` downloads three days of BTCUSDT data (checksum-verified), calibrates,
@@ -233,6 +238,16 @@ Microbenchmarks use SYNTHETIC order flow. <img src="docs/images/benchmarks.png" 
   architectures (`std::exp`/`std::log` may differ in the last ulp); PyTorch training is seeded
   and deterministic on CPU, but not across PyTorch versions.
 
+## Quality gates
+
+{% if cov %}* **Coverage:** Python {{ cov.python_percent|f(1) }}% (gate 85%), C++ lines {{ cov.cpp_line_percent|f(1) }}% (gate 80%), `make coverage`.
+{% endif %}{% if fuzz %}* **Fuzzing:** {{ fuzz.seconds }} s libFuzzer run of the matching engine with ASan + UBSan in a Linux
+  container (`make fuzz-docker`): {{ fuzz.runs }} executions, {{ "a crash" if fuzz.crashed else "no invariant violations or crashes" }}.
+{% endif %}* **Sanitizers:** the C++ suite runs under ASan + UBSan and TSan (`make sanitize`, and in CI on GCC and Clang).
+{% if lighthouse %}* **Dashboard Lighthouse** ({{ lighthouse.tool }}): minimum across the eight pages:
+  performance {{ lighthouse.mins.performance }}, accessibility {{ lighthouse.mins.accessibility }},
+  best practices {{ lighthouse.mins["best-practices"] }}, SEO {{ lighthouse.mins.seo }}.
+{% endif %}
 ## Dashboard
 
 `dashboard/` is a Next.js 14 static export (App Router, TypeScript, Tailwind, ECharts, a canvas
@@ -287,8 +302,12 @@ tests/           pytest suite (runs on a generated SYNTHETIC market)
 
 ## Roadmap
 
-Multi-venue replay; full-depth (L3) data sources; latency-race modelling for market makers;
-learned agent policies; GPU-batched RL rollouts.
+* A ρ = 0⁺ tournament arm (matching on, reaction off) to split the gap into fill-model and
+  reaction parts.
+* Propagator impact from passive fills (order-flow imbalance), so passive strategies pay for
+  the information they leak.
+* Multi-venue replay; full-depth (L3) data sources; latency-race modelling for market makers;
+  GPU-batched RL rollouts.
 
 ## License and acknowledgements
 

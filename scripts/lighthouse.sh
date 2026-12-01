@@ -31,7 +31,7 @@ for f in sorted(tmp.glob("*.json")):
     print(f"{f.stem:14s}", out[f.stem])
 low = {p: {k: v for k, v in s.items() if v < mn} for p, s in out.items()}
 low = {p: s for p, s in low.items() if s}
-json.dump({"min_required": mn, "pages": out, "below_min": low, "tool": "lighthouse 12.2.1 (desktop defaults, headless)"},
+json.dump({"min_required": mn, "pages": out, "below_min": low, "tool": "lighthouse 12.2.1, default mobile emulation, headless"},
           open("artifacts/lighthouse.json", "w"), indent=2)
 sys.exit(1 if low else 0)
 PY

@@ -2,7 +2,7 @@
 <p align="center"><img src="output/figures/banner.svg" alt="Mirage" width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/<owner>/mirage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/<owner>/mirage/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/DGskywalker/Mirage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DGskywalker/Mirage/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="sanitizers" src="https://img.shields.io/badge/sanitizers-ASan%20%7C%20UBSan%20%7C%20TSan-22d3ee">
 <img alt="coverage" src="https://img.shields.io/badge/coverage-py%2090%25%20%7C%20C%2B%2B%2091%25-22d3ee">
 <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-22d3ee">

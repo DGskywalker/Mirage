@@ -50,7 +50,7 @@ def context(prof: dict[str, Any] | None = None) -> dict[str, Any]:
         "det": _ld(A / "determinism.json"), "hawkes": _ld(A / "calibration" / "hawkes.json"),
         "cov": _ld(A / "coverage.json"), "fuzz": _ld(A / "fuzz" / "summary.json"),
         "lighthouse": _lighthouse(A),
-        "repo": os.environ.get("MIRAGE_REPO_SLUG") or "<owner>/mirage", "algo_label": ALGO_LABEL,
+        "repo": os.environ.get("MIRAGE_REPO_SLUG") or "DGskywalker/Mirage", "algo_label": ALGO_LABEL,
         "profile": (prof or {}).get("profile", "small"),
     }
     t = ctx["tour"]

@@ -1,7 +1,7 @@
 """Dashboard screenshots (1440x900) and the Order Book Theatre GIF.
 
 Serves the static export (dashboard/out) locally, drives it with Playwright (Chromium),
-writes docs/images/dashboard_<page>.png and docs/images/theatre.gif (frames -> ffmpeg).
+writes output/dashboard/<page>.png and output/dashboard/theatre.gif (frames -> ffmpeg).
 Run after `npm run build` in dashboard/."""
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dashboard" / "out"
-IMG = ROOT / "docs" / "images"
+IMG = ROOT / "output" / "dashboard"
 PAGES = {"overview": "/", "theatre": "/theatre/", "fidelity": "/fidelity/", "tournament": "/tournament/",
          "rl": "/rl/", "calibration": "/calibration/", "performance": "/performance/", "data_quality": "/data-quality/"}
 
@@ -44,12 +44,17 @@ def main() -> None:
     try:
         with sync_playwright() as p:
             br = p.chromium.launch()
-            pg = br.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+            # 1440x900 viewport at 2x pixel density (crisp in the README); plus a full-page capture
+            pg = br.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=2)
+            (IMG / "full").mkdir(exist_ok=True)
             for name, path in PAGES.items():
                 pg.goto(base + path, wait_until="networkidle")
-                pg.wait_for_timeout(2500 if name == "theatre" else 1200)
-                pg.screenshot(path=str(IMG / f"dashboard_{name}.png"))
-                print(f"[screenshots] dashboard_{name}.png")
+                pg.wait_for_timeout(2500 if name == "theatre" else 1500)
+                pg.screenshot(path=str(IMG / f"{name}.png"))
+                pg.screenshot(path=str(IMG / "full" / f"{name}.png"), full_page=True, scale="css")
+                print(f"[screenshots] {name}.png (+ full page)")
+            pg.close()
+            pg = br.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
             # Theatre GIF: play the 10-minute window at 60x and capture frames
             pg.goto(base + "/theatre/", wait_until="networkidle")
             pg.wait_for_selector("canvas")

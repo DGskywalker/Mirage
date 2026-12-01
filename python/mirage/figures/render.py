@@ -1,4 +1,4 @@
-"""`mirage figures`: README figures (docs/images/) in one consistent dark style, plus the
+"""`mirage figures`: README figures (output/figures/) in one consistent dark style, plus the
 programmatic hero banner. Every figure is drawn from artifacts of real runs."""
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from cycler import cycler  # noqa: E402
 
 from mirage.util import REPO_ROOT, artifacts_dir, read_json  # noqa: E402
 
-IMG = REPO_ROOT / "docs" / "images"
+IMG = REPO_ROOT / "output" / "figures"
 BG, PANEL, GRID, FG, MUTED = "#0d1117", "#11161d", "#222a35", "#d6dde6", "#7d8794"
 CYAN = "#22d3ee"
 SERIES = ["#22d3ee", "#a78bfa", "#f59e0b", "#34d399", "#f472b6", "#94a3b8"]

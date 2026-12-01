@@ -1,9 +1,9 @@
-import { cn } from "@/lib/utils";
+import { cn, keepRho } from "@/lib/utils";
 
 export function Kpi({ label, value, sub, tone }: { label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: "up" | "down" | "accent" }) {
   return (
     <div className="rounded-lg border border-line bg-panel px-4 py-3">
-      <div className="text-[11px] font-medium uppercase tracking-wider text-muted">{label}</div>
+      <div className="text-[11px] font-medium uppercase tracking-wider text-muted">{keepRho(label)}</div>
       <div className={cn("mt-1 font-mono text-xl font-semibold tabular-nums text-fg", tone === "up" && "text-up", tone === "down" && "text-down", tone === "accent" && "text-accent")}>
         {value}
       </div>

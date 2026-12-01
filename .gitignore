@@ -24,5 +24,4 @@ dashboard/.next/
 dashboard/out/
 dashboard/public/data/
 .DS_Store
-.vercel
 .claude/

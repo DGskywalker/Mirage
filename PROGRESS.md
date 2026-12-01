@@ -20,7 +20,7 @@ rendered from the same artifacts.
 | 13 | Tournament, TCA, paired bootstrap, mirage gap | done | 960 runs in 117 s, stamp CERTIFIED |
 | 14 | Manifests, `mirage replay`, determinism | done | 10/10 sampled runs bit-for-bit |
 | 15 | Dashboard (Next.js 14, 8 pages, canvas theatre) | done | static build; Lighthouse ≥ 95 perf, 100 a11y, 96 best practices, 100 SEO on every page |
-| 16 | Figures, screenshots, Theatre GIF, architecture.png | done | `docs/images/` |
+| 16 | Figures, screenshots, Theatre GIF, architecture.png | done | `output/figures/`, `output/dashboard/` |
 | 17 | README rendered from artifacts | done | `mirage readme` |
 | 18 | Quality gates | done | Python coverage 90.1%, C++ line coverage 91.2%, 10-min libFuzzer (Linux, ASan+UBSan): 837,442 execs, 0 crashes; ruff, mypy, clang-format, eslint, tsc clean |
 
@@ -73,9 +73,9 @@ tournament 0.52 M events/s per core including the Python algo layer.
    too high (SMM distance 6.20). It never gates anything and is labelled SYNTHETIC.
 7. **Hot path is not allocation-free:** 5.7e-6 allocations per event in steady state.
 8. **Full profile** (`PROFILE=full`) is configured but was not run this session.
-9. **Not deployed.** Run `vercel login` yourself, then `scripts/deploy_dashboard.sh`; set
-   `MIRAGE_DASHBOARD_URL` and `MIRAGE_REPO_SLUG` in `.env` and run `make readme` to replace
-   the README placeholders.
+9. **No hosted dashboard.** Deployment was cancelled by request (Vercel scripts removed). The
+   dashboard runs locally (`make dashboard && make dashboard-serve`); every result, figure and
+   screenshot is collected in `output/` (`make output`, index in `output/README.md`).
 
 ## Notes
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { J } from "@/lib/data";
 import { compact, num, short } from "@/lib/format";
+import { keepRho } from "@/lib/utils";
 
 type Frame = { b: [number, number][]; a: [number, number][] } | null;
 type Run = { px0: number; frames: Frame[]; mid: (number | null)[]; bid: (number | null)[]; ask: (number | null)[]; trades: number[][]; fills: J[]; filled_lots: number; market_hash: string };
@@ -127,7 +128,7 @@ function Panel({ title, run, heat, pLo, pHi, t, stepS, tick, showFills, badge }:
   return (
     <div className="rounded-lg border border-line bg-panel">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
-        <h2 className="text-[13px] font-semibold uppercase tracking-wider">{title}</h2>
+        <h2 className="text-[13px] font-semibold uppercase tracking-wider">{keepRho(title)}</h2>
         {badge}
       </div>
       <div className="flex flex-col gap-3 p-3 md:flex-row">

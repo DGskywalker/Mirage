@@ -1,0 +1,471 @@
+{
+  "availability": {
+    "datasets": {
+      "aggTrades": {
+        "first": "2019-12-31",
+        "last": "2026-11-30",
+        "n_dates": 2527,
+        "requested_available": [
+          "2024-03-27",
+          "2024-03-28",
+          "2024-03-29"
+        ],
+        "requested_missing": []
+      },
+      "bookDepth": {
+        "first": "2023-01-01",
+        "last": "2026-11-30",
+        "n_dates": 1426,
+        "requested_available": [
+          "2024-03-27",
+          "2024-03-28",
+          "2024-03-29"
+        ],
+        "requested_missing": []
+      },
+      "bookTicker": {
+        "first": "2023-05-16",
+        "last": "2024-03-30",
+        "n_dates": 320,
+        "requested_available": [
+          "2024-03-27",
+          "2024-03-28",
+          "2024-03-29"
+        ],
+        "requested_missing": []
+      }
+    },
+    "days": [
+      "2024-03-27",
+      "2024-03-28",
+      "2024-03-29"
+    ],
+    "market": "futures/um",
+    "symbol": "BTCUSDT"
+  },
+  "days": [
+    "2024-03-27",
+    "2024-03-28",
+    "2024-03-29"
+  ],
+  "files": [
+    {
+      "available": true,
+      "bytes": 178538478,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookTicker/csv/BTCUSDT-bookTicker-2024-03-27.csv",
+      "dataset": "bookTicker",
+      "date": "2024-03-27",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookTicker/BTCUSDT-bookTicker-2024-03-27.zip",
+      "sha256": "d6f48d95a1bc4142e810a31283c807abd54da479a1ca90616aaaa4dbf2b75b63",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-03-27.zip"
+    },
+    {
+      "available": true,
+      "bytes": 479920,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookDepth/csv/BTCUSDT-bookDepth-2024-03-27.csv",
+      "dataset": "bookDepth",
+      "date": "2024-03-27",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookDepth/BTCUSDT-bookDepth-2024-03-27.zip",
+      "sha256": "65220fb5f1461fcfa806b5103fe1444760bd9ef6d5c2bca504d3afa65d901185",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2024-03-27.zip"
+    },
+    {
+      "available": true,
+      "bytes": 28702385,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/aggTrades/csv/BTCUSDT-aggTrades-2024-03-27.csv",
+      "dataset": "aggTrades",
+      "date": "2024-03-27",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/aggTrades/BTCUSDT-aggTrades-2024-03-27.zip",
+      "sha256": "2b4a8cc8269b679a1636305a498420b524f17ca297288b220e45bf860389b122",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-27.zip"
+    },
+    {
+      "available": true,
+      "bytes": 153226495,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookTicker/csv/BTCUSDT-bookTicker-2024-03-28.csv",
+      "dataset": "bookTicker",
+      "date": "2024-03-28",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookTicker/BTCUSDT-bookTicker-2024-03-28.zip",
+      "sha256": "3f8cda051e6b9e3ae1b41ec8e0d3ec9344674883ec6b6990dadcac7bd64b23ea",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-03-28.zip"
+    },
+    {
+      "available": true,
+      "bytes": 476877,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookDepth/csv/BTCUSDT-bookDepth-2024-03-28.csv",
+      "dataset": "bookDepth",
+      "date": "2024-03-28",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookDepth/BTCUSDT-bookDepth-2024-03-28.zip",
+      "sha256": "1f25d700f85976dcf3949b8e1d1e9cd08025e9658dce203567f8e9ab94d9534d",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2024-03-28.zip"
+    },
+    {
+      "available": true,
+      "bytes": 18956342,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/aggTrades/csv/BTCUSDT-aggTrades-2024-03-28.csv",
+      "dataset": "aggTrades",
+      "date": "2024-03-28",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/aggTrades/BTCUSDT-aggTrades-2024-03-28.zip",
+      "sha256": "6469e0ae6a6a302d131d53584ba1c02cbbfd65393a15b1a89418bcdfca5f7b95",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-28.zip"
+    },
+    {
+      "available": true,
+      "bytes": 119997573,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookTicker/csv/BTCUSDT-bookTicker-2024-03-29.csv",
+      "dataset": "bookTicker",
+      "date": "2024-03-29",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookTicker/BTCUSDT-bookTicker-2024-03-29.zip",
+      "sha256": "c95c1d9afe1dc8b60a4be37f4af84078cd32b6bf6bce8e58ed01595b4b26e9c7",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-03-29.zip"
+    },
+    {
+      "available": true,
+      "bytes": 476898,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/bookDepth/csv/BTCUSDT-bookDepth-2024-03-29.csv",
+      "dataset": "bookDepth",
+      "date": "2024-03-29",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/bookDepth/BTCUSDT-bookDepth-2024-03-29.zip",
+      "sha256": "56661c1182fe82cd5b8b71938abce932935c720c89e6fac21dcb01e48b517ba4",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2024-03-29.zip"
+    },
+    {
+      "available": true,
+      "bytes": 14299933,
+      "checksum_ok": true,
+      "csv": "data/raw/futures_um/BTCUSDT/aggTrades/csv/BTCUSDT-aggTrades-2024-03-29.csv",
+      "dataset": "aggTrades",
+      "date": "2024-03-29",
+      "error": null,
+      "path": "data/raw/futures_um/BTCUSDT/aggTrades/BTCUSDT-aggTrades-2024-03-29.zip",
+      "sha256": "3fca8b67a0a72fd1640d1479dc64e0355fe858a5938bb08128ee62d7edb94171",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-29.zip"
+    }
+  ],
+  "l2_approximation": "L2-APPROX: touch exact from bookTicker; 1..K ticks behind the touch from the empirical touch-retreat profile; deeper levels from a power law fitted to bookDepth +-1%/2% bands; re-synthesised every bookDepth snapshot (~30 s). See docs/design/07_l2_approximation.md.",
+  "market": "futures/um",
+  "ok": true,
+  "per_day": {
+    "2024-03-27": {
+      "aggTrades": {
+        "before_first_quote_quarantined": 0,
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 2253431,
+        "rows_in": 2253431,
+        "through_touch_kept": 1397810,
+        "tolerance_ticks": 10,
+        "wrong_side_quarantined": 5471
+      },
+      "bookTicker": {
+        "gaps": {
+          "count": 0,
+          "largest": [],
+          "max_s": 0.0,
+          "threshold_s": 5.0,
+          "total_s": 0.0
+        },
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 15814430,
+        "rows_in": 15814430
+      },
+      "coverage": {
+        "events": 18488446,
+        "events_by_kind": {
+          "0": 16237606,
+          "1": 2247960,
+          "2": 2880
+        },
+        "first_ns": 1711497600006000000,
+        "hours_with_quotes": 24,
+        "last_ns": 1711583999888000000,
+        "trade_volume_lots": 405779973,
+        "trades": 2247960
+      },
+      "date": "2024-03-27",
+      "l2": {
+        "bookDepth_available": true,
+        "far_field_exponent_mean": 0.2968140456831972,
+        "levels_per_side": 100,
+        "method": "touch exact (bookTicker) + empirical near-touch profile + bookDepth power-law far field",
+        "near_touch_profile_lots": {
+          "ask": [
+            93.149,
+            39.475,
+            35.188,
+            22.441,
+            23.535,
+            21.244,
+            23.992,
+            23.608,
+            28.229,
+            27.316
+          ],
+          "bid": [
+            91.955,
+            44.84,
+            33.694,
+            25.352,
+            25.421,
+            23.315,
+            25.108,
+            26.072,
+            22.202,
+            33.062
+          ]
+        },
+        "occupancy": {
+          "ask": [
+            0.163787,
+            0.102374,
+            0.093703,
+            0.091621,
+            0.093721,
+            0.091861,
+            0.087862,
+            0.085734,
+            0.085889,
+            0.104279
+          ],
+          "bid": [
+            0.171801,
+            0.103633,
+            0.09382,
+            0.093192,
+            0.095424,
+            0.093135,
+            0.085704,
+            0.086226,
+            0.085964,
+            0.109407
+          ]
+        },
+        "snapshots": 2880
+      },
+      "symbol": "BTCUSDT"
+    },
+    "2024-03-28": {
+      "aggTrades": {
+        "before_first_quote_quarantined": 0,
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 1473346,
+        "rows_in": 1473346,
+        "through_touch_kept": 821566,
+        "tolerance_ticks": 10,
+        "wrong_side_quarantined": 3115
+      },
+      "bookTicker": {
+        "gaps": {
+          "count": 0,
+          "largest": [],
+          "max_s": 0.0,
+          "threshold_s": 5.0,
+          "total_s": 0.0
+        },
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 13562777,
+        "rows_in": 13562777
+      },
+      "coverage": {
+        "events": 15337738,
+        "events_by_kind": {
+          "0": 13864627,
+          "1": 1470231,
+          "2": 2880
+        },
+        "first_ns": 1711584000006000000,
+        "hours_with_quotes": 24,
+        "last_ns": 1711670399886000000,
+        "trade_volume_lots": 240776686,
+        "trades": 1470231
+      },
+      "date": "2024-03-28",
+      "l2": {
+        "bookDepth_available": true,
+        "far_field_exponent_mean": 0.15531219752639028,
+        "levels_per_side": 100,
+        "method": "touch exact (bookTicker) + empirical near-touch profile + bookDepth power-law far field",
+        "near_touch_profile_lots": {
+          "ask": [
+            97.179,
+            29.232,
+            21.764,
+            29.217,
+            24.369,
+            21.655,
+            21.652,
+            18.79,
+            26.022,
+            41.621
+          ],
+          "bid": [
+            71.951,
+            30.848,
+            24.322,
+            25.242,
+            21.388,
+            19.75,
+            19.138,
+            19.981,
+            25.993,
+            32.664
+          ]
+        },
+        "occupancy": {
+          "ask": [
+            0.17907,
+            0.112251,
+            0.101737,
+            0.1024,
+            0.106396,
+            0.10589,
+            0.097204,
+            0.098777,
+            0.097536,
+            0.12611
+          ],
+          "bid": [
+            0.18306,
+            0.113761,
+            0.103368,
+            0.102486,
+            0.105646,
+            0.10406,
+            0.094895,
+            0.09521,
+            0.097142,
+            0.123557
+          ]
+        },
+        "snapshots": 2880
+      },
+      "symbol": "BTCUSDT"
+    },
+    "2024-03-29": {
+      "aggTrades": {
+        "before_first_quote_quarantined": 0,
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 1104680,
+        "rows_in": 1104680,
+        "through_touch_kept": 575448,
+        "tolerance_ticks": 10,
+        "wrong_side_quarantined": 2072
+      },
+      "bookTicker": {
+        "gaps": {
+          "count": 0,
+          "largest": [],
+          "max_s": 0.0,
+          "threshold_s": 5.0,
+          "total_s": 0.0
+        },
+        "out_of_order": 0,
+        "quarantined": {},
+        "rows_clean": 10315657,
+        "rows_in": 10315657
+      },
+      "coverage": {
+        "events": 11612317,
+        "events_by_kind": {
+          "0": 10506829,
+          "1": 1102608,
+          "2": 2880
+        },
+        "first_ns": 1711670400005000000,
+        "hours_with_quotes": 24,
+        "last_ns": 1711756799985000000,
+        "trade_volume_lots": 187043180,
+        "trades": 1102608
+      },
+      "date": "2024-03-29",
+      "l2": {
+        "bookDepth_available": true,
+        "far_field_exponent_mean": 0.22553553476649235,
+        "levels_per_side": 100,
+        "method": "touch exact (bookTicker) + empirical near-touch profile + bookDepth power-law far field",
+        "near_touch_profile_lots": {
+          "ask": [
+            109.814,
+            36.388,
+            29.374,
+            34.417,
+            26.081,
+            41.375,
+            33.696,
+            22.172,
+            35.587,
+            55.939
+          ],
+          "bid": [
+            103.017,
+            36.693,
+            28.679,
+            25.471,
+            26.499,
+            24.396,
+            26.216,
+            29.155,
+            21.65,
+            33.135
+          ]
+        },
+        "occupancy": {
+          "ask": [
+            0.20538,
+            0.119638,
+            0.106279,
+            0.105642,
+            0.104902,
+            0.101128,
+            0.095847,
+            0.09616,
+            0.091593,
+            0.106639
+          ],
+          "bid": [
+            0.201394,
+            0.117084,
+            0.107101,
+            0.107511,
+            0.105033,
+            0.100818,
+            0.093372,
+            0.097209,
+            0.093725,
+            0.107345
+          ]
+        },
+        "snapshots": 2880
+      },
+      "symbol": "BTCUSDT"
+    }
+  },
+  "symbol": "BTCUSDT",
+  "totals": {
+    "aggTrades:BEFORE_FIRST_QUOTE": 0,
+    "aggTrades:TRADE_WRONG_SIDE_OF_QUOTE": 10658,
+    "aggTrades:out_of_order_sorted": 0,
+    "bookTicker:gaps_over_threshold": 0,
+    "bookTicker:out_of_order_sorted": 0
+  }
+}

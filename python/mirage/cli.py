@@ -157,10 +157,19 @@ def export_dashboard(profile: str = ProfileOpt) -> None:
 
 @app.command()
 def figures(profile: str = ProfileOpt) -> None:
-    """Render the README figures to docs/images/."""
+    """Render the README figures to output/figures/."""
     from mirage.figures.render import render_all
 
     render_all(load_profile(profile))
+
+
+@app.command("collect-output")
+def collect_output() -> None:
+    """Gather all results, figures and screenshots into output/ with an index."""
+    from mirage.report.collect import collect
+
+    files = collect()
+    typer.echo(f"[collect] {len(files)} result files -> output/")
 
 
 @app.command()

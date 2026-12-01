@@ -1,0 +1,111 @@
+{
+  "build": {
+    "build_type": "Release",
+    "compiler": "clang 21.0.0 (clang-2100.4.1.1)",
+    "cxx_standard": 202002
+  },
+  "cpp": {
+    "benchmarks": [
+      {
+        "cpu_time": 22.548175819433006,
+        "items_per_second": 88698971.30553293,
+        "iterations": 33614737,
+        "name": "BM_BookAddCancel",
+        "real_time": 22.554656139704328,
+        "time_unit": "ns"
+      },
+      {
+        "cpu_time": 54.88582586083286,
+        "items_per_second": 18219640.213405464,
+        "iterations": 12232630,
+        "name": "BM_MatchAggressive",
+        "real_time": 54.917857676110465,
+        "time_unit": "ns"
+      },
+      {
+        "cpu_time": 64.90169999999998,
+        "events_per_sec": 3607054.9769882774,
+        "iterations": 10,
+        "name": "BM_ReplayPure/200000",
+        "real_time": 64.9145582690835,
+        "time_unit": "ms"
+      },
+      {
+        "cpu_time": 88.68387499999992,
+        "events_per_sec": 3259758.3269788367,
+        "iterations": 8,
+        "name": "BM_ReplayReactive/200000",
+        "real_time": 88.71197409462184,
+        "time_unit": "ms"
+      },
+      {
+        "allocs_per_event": 5.6982167430702565e-06,
+        "cpu_time": 131.78099999999927,
+        "iterations": 1,
+        "name": "BM_HotPathAllocations/iterations:1",
+        "real_time": 131.80433306843042,
+        "steady_allocs": 2.0,
+        "steady_events": 350987.0,
+        "time_unit": "ms"
+      }
+    ],
+    "context": {
+      "caches": [
+        {
+          "level": 1,
+          "num_sharing": 0,
+          "size": 65536,
+          "type": "Data"
+        },
+        {
+          "level": 1,
+          "num_sharing": 0,
+          "size": 131072,
+          "type": "Instruction"
+        },
+        {
+          "level": 2,
+          "num_sharing": 1,
+          "size": 6291456,
+          "type": "Unified"
+        }
+      ],
+      "cpu_scaling_enabled": false,
+      "date": "2026-12-01T12:54:20+05:30",
+      "json_schema_version": 1,
+      "library_build_type": "release",
+      "library_version": "v1.9.1",
+      "load_avg": [
+        17.9038,
+        11.4619,
+        9.38232
+      ],
+      "mhz_per_cpu": 24,
+      "num_cpus": 10
+    },
+    "label": "SYNTHETIC inputs (generated order flow)"
+  },
+  "git_sha": "e0f4b34977e02881f5342b9126eaa9268b1165ce-dirty",
+  "machine": {
+    "cpu": "Apple M5",
+    "cpu_count": 10,
+    "machine": "arm64",
+    "memory_gb": 24.0,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.15"
+  },
+  "replay_real_data": {
+    "date": "2024-03-29",
+    "note": "real data; wall time includes window loading and Python-side setup",
+    "rho_0.0": {
+      "events": 512465,
+      "events_per_s": 3291297.2902148995,
+      "wall_s": 0.15570304193533957
+    },
+    "rho_1.0": {
+      "events": 695497,
+      "events_per_s": 3279779.2209859183,
+      "wall_s": 0.2120560419280082
+    }
+  }
+}

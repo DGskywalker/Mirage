@@ -6,9 +6,9 @@ JOBS    ?= $(shell (nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4
 FORCE   ?=
 
 .PHONY: all build pyinstall cpp test test-cpp test-py sanitize fuzz data calibrate fidelity train-rl \
-        tournament determinism bench figures dashboard-data readme dashboard lint clean help coverage fuzz-docker screenshots
+        tournament determinism bench figures dashboard-data readme output dashboard dashboard-serve lint clean help coverage fuzz-docker screenshots
 
-all: build data calibrate fidelity train-rl tournament determinism bench dashboard-data figures readme  ## full pipeline
+all: build data calibrate fidelity train-rl tournament determinism bench dashboard-data figures readme output  ## full pipeline
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -46,7 +46,7 @@ coverage:  ## Python (>=85%) and C++ (>=80%) coverage -> artifacts/coverage.json
 	./scripts/cpp_coverage.sh
 	$(PY) -c "import json;p=json.load(open('artifacts/coverage_py.json'))['totals']['percent_covered'];c=json.load(open('artifacts/coverage_cpp.json'))['line_percent'];json.dump({'python_percent':p,'cpp_line_percent':c},open('artifacts/coverage.json','w'),indent=2)"
 
-screenshots:  ## dashboard screenshots + Theatre GIF (Playwright + ffmpeg)
+screenshots:  ## dashboard screenshots + Theatre GIF into output/dashboard (Playwright + ffmpeg)
 	$(PY) scripts/screenshots.py
 
 data:  ## download + normalise + integrity checks
@@ -79,8 +79,14 @@ dashboard-data:
 readme:
 	$(MIRAGE) readme --profile $(PROFILE)
 
-dashboard: dashboard-data  ## build the static dashboard
+output:  ## gather results, figures and screenshots into output/
+	$(MIRAGE) collect-output
+
+dashboard: dashboard-data  ## build the static dashboard (dashboard/out)
 	cd dashboard && npm ci && npm run build
+
+dashboard-serve:  ## serve the built dashboard locally on http://localhost:3000
+	cd dashboard && npx --yes serve@14.2.4 out
 
 lint:
 	ruff check python tests

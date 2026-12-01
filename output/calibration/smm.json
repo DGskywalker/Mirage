@@ -1,0 +1,2432 @@
+{
+  "best_distance": 6.200196366659821,
+  "best_moments": {
+    "absacf_10s_lag1": 0.06435516792449897,
+    "kurt_10s": 3.218685504628767,
+    "log_depth_mean": 6.85705787786737,
+    "log_taker_size": 4.551476051686628,
+    "spread_mean": 3.1566666666666667,
+    "taker_rate": 55.215833333333336,
+    "vol_1s_bps": 0.8925008406686302,
+    "vol_60s_bps": 6.082416107173085
+  },
+  "best_params": {
+    "fundamental.jump_rate": 0.07123419110805815,
+    "fundamental.jump_share": 0.8924463133521252,
+    "market_maker.gamma": 6.966391005217214e-07,
+    "market_maker.horizon_s": 0.19866768539861474,
+    "market_maker.inventory_unit_lots": 602.3956496428987,
+    "market_maker.k": 5.7427621428524995,
+    "market_maker.quote_lots": 1037.0936747482644,
+    "market_maker.refresh_ms": 87.63437897954095,
+    "market_maker.tox_sensitivity": 0.006017706710458212,
+    "momentum.alpha": 0.7938088509184754,
+    "noise.cancel_rate": 55.49503832019431,
+    "noise.depth_p": 0.20119357014066078,
+    "noise.limit_rate": 0.22126474009126432
+  },
+  "best_parts": {
+    "absacf_10s_lag1": 0.0014276198354145505,
+    "kurt_10s": 0.05234405551581821,
+    "log_depth_mean": 1.0576902993109192,
+    "log_taker_size": 0.40148773098336954,
+    "spread_mean": 2.5747614241630337,
+    "taker_rate": 2.0,
+    "vol_1s_bps": 0.07160441638584138,
+    "vol_60s_bps": 0.04088082046542462
+  },
+  "history": [
+    {
+      "number": 0,
+      "params": {
+        "fundamental.jump_rate": 0.4805211534116763,
+        "fundamental.jump_share": 0.09786246468207745,
+        "market_maker.gamma": 1.2067522945231817e-06,
+        "market_maker.horizon_s": 1.4042630145831358,
+        "market_maker.inventory_unit_lots": 1429.7210086272407,
+        "market_maker.k": 0.218766328716224,
+        "market_maker.quote_lots": 4656.876449772782,
+        "market_maker.refresh_ms": 10.987408723080371,
+        "market_maker.tox_sensitivity": 0.00011249241966274831,
+        "momentum.alpha": 0.6569680231987367,
+        "noise.cancel_rate": 20.83158368918488,
+        "noise.depth_p": 0.46426586622189087,
+        "noise.limit_rate": 39.71580645781822
+      },
+      "value": 11.91917939448817
+    },
+    {
+      "number": 1,
+      "params": {
+        "fundamental.jump_rate": 0.001785909428013807,
+        "fundamental.jump_share": 0.10049510879519434,
+        "market_maker.gamma": 0.013897141593890812,
+        "market_maker.horizon_s": 3.684410622322816,
+        "market_maker.inventory_unit_lots": 444.70492499101306,
+        "market_maker.k": 0.4277630137349725,
+        "market_maker.quote_lots": 111.46368774053248,
+        "market_maker.refresh_ms": 1.946132340367221,
+        "market_maker.tox_sensitivity": 0.0004282025277716455,
+        "momentum.alpha": 0.2869189171761903,
+        "noise.cancel_rate": 0.5756139013718022,
+        "noise.depth_p": 0.6951326499364295,
+        "noise.limit_rate": 16.54200471869302
+      },
+      "value": 19.059174630244243
+    },
+    {
+      "number": 2,
+      "params": {
+        "fundamental.jump_rate": 0.005243533381415152,
+        "fundamental.jump_share": 0.304248644684575,
+        "market_maker.gamma": 0.001889537929562369,
+        "market_maker.horizon_s": 0.1373758697487845,
+        "market_maker.inventory_unit_lots": 17494.720036708495,
+        "market_maker.k": 3.1631281575325683,
+        "market_maker.quote_lots": 1270.6558402780288,
+        "market_maker.refresh_ms": 9.885561623135835,
+        "market_maker.tox_sensitivity": 0.07436981777548793,
+        "momentum.alpha": 0.8880059973226218,
+        "noise.cancel_rate": 41.824264079542914,
+        "noise.depth_p": 0.5617544435615008,
+        "noise.limit_rate": 2.5110762943388742
+      },
+      "value": 11.635944915007629
+    },
+    {
+      "number": 3,
+      "params": {
+        "fundamental.jump_rate": 0.01214648523563855,
+        "fundamental.jump_share": 0.5544165465653863,
+        "market_maker.gamma": 0.006006403775470901,
+        "market_maker.horizon_s": 0.8001974426219234,
+        "market_maker.inventory_unit_lots": 81.30510025311108,
+        "market_maker.k": 0.26816547092466353,
+        "market_maker.quote_lots": 144.91874661566962,
+        "market_maker.refresh_ms": 6.181765624658494,
+        "market_maker.tox_sensitivity": 0.0014489542349294979,
+        "momentum.alpha": 0.5056368391303906,
+        "noise.cancel_rate": 13.790973008967379,
+        "noise.depth_p": 0.721585954918721,
+        "noise.limit_rate": 30.680447672197605
+      },
+      "value": 14.31956760329315
+    },
+    {
+      "number": 4,
+      "params": {
+        "fundamental.jump_rate": 0.26284539507056626,
+        "fundamental.jump_share": 0.32259413551334065,
+        "market_maker.gamma": 1.0301578861106477e-06,
+        "market_maker.horizon_s": 6.535776864082786,
+        "market_maker.inventory_unit_lots": 10247.41214381944,
+        "market_maker.k": 1.4911174855963918,
+        "market_maker.quote_lots": 139.54243877850936,
+        "market_maker.refresh_ms": 1.1255326627373916,
+        "market_maker.tox_sensitivity": 0.001584192809445833,
+        "momentum.alpha": 0.3602955896296276,
+        "noise.cancel_rate": 37.28657020357504,
+        "noise.depth_p": 0.6459896337869894,
+        "noise.limit_rate": 9.14418644742917
+      },
+      "value": 13.304895939318826
+    },
+    {
+      "number": 5,
+      "params": {
+        "fundamental.jump_rate": 0.0016788271318996905,
+        "fundamental.jump_share": 0.41538626224857045,
+        "market_maker.gamma": 0.003863194546040283,
+        "market_maker.horizon_s": 10.206163873149043,
+        "market_maker.inventory_unit_lots": 501.872349114799,
+        "market_maker.k": 4.03886628780734,
+        "market_maker.quote_lots": 3004.3854746599104,
+        "market_maker.refresh_ms": 235.3450203115307,
+        "market_maker.tox_sensitivity": 0.0897450474245273,
+        "momentum.alpha": 0.3291031508194378,
+        "noise.cancel_rate": 3.822044842630665,
+        "noise.depth_p": 0.857358309876604,
+        "noise.limit_rate": 0.535226782477683
+      },
+      "value": 17.29515824339309
+    },
+    {
+      "number": 6,
+      "params": {
+        "fundamental.jump_rate": 0.08793653034159071,
+        "fundamental.jump_share": 0.7877651220213147,
+        "market_maker.gamma": 1.3063518775309103e-07,
+        "market_maker.horizon_s": 1.322937568497925,
+        "market_maker.inventory_unit_lots": 901.4887157608727,
+        "market_maker.k": 6.611940408825886,
+        "market_maker.quote_lots": 2711.188626322409,
+        "market_maker.refresh_ms": 68.06904102645454,
+        "market_maker.tox_sensitivity": 0.00295440820160399,
+        "momentum.alpha": 0.6607916885748177,
+        "noise.cancel_rate": 18.367209095507974,
+        "noise.depth_p": 0.19367448900213952,
+        "noise.limit_rate": 13.913840821798292
+      },
+      "value": 9.672508934682382
+    },
+    {
+      "number": 7,
+      "params": {
+        "fundamental.jump_rate": 0.008062951795369365,
+        "fundamental.jump_share": 0.7604446777849582,
+        "market_maker.gamma": 0.001501056531663968,
+        "market_maker.horizon_s": 7.971097567136983,
+        "market_maker.inventory_unit_lots": 452.46055471093007,
+        "market_maker.k": 0.48648130587780924,
+        "market_maker.quote_lots": 587.1306613153162,
+        "market_maker.refresh_ms": 12.158445657574887,
+        "market_maker.tox_sensitivity": 0.018756796893279727,
+        "momentum.alpha": 0.19620303774346795,
+        "noise.cancel_rate": 0.4772281407088735,
+        "noise.depth_p": 0.6098884987181252,
+        "noise.limit_rate": 2.959504944932554
+      },
+      "value": 18.364366463116177
+    },
+    {
+      "number": 8,
+      "params": {
+        "fundamental.jump_rate": 0.7010309895098263,
+        "fundamental.jump_share": 0.6642662109224544,
+        "market_maker.gamma": 1.581368375945226e-05,
+        "market_maker.horizon_s": 0.1752750044277821,
+        "market_maker.inventory_unit_lots": 126.84920034809203,
+        "market_maker.k": 6.693783139355043,
+        "market_maker.quote_lots": 8235.316781798798,
+        "market_maker.refresh_ms": 32.58270962522937,
+        "market_maker.tox_sensitivity": 0.030273486787053976,
+        "momentum.alpha": 0.34326874383850925,
+        "noise.cancel_rate": 30.11263065318023,
+        "noise.depth_p": 0.1413288734456393,
+        "noise.limit_rate": 28.25193748777559
+      },
+      "value": 12.609214913935162
+    },
+    {
+      "number": 9,
+      "params": {
+        "fundamental.jump_rate": 0.011063681909728996,
+        "fundamental.jump_share": 0.8161877966389267,
+        "market_maker.gamma": 3.6003971196285607e-07,
+        "market_maker.horizon_s": 1.5303009365655202,
+        "market_maker.inventory_unit_lots": 1024.1176455260252,
+        "market_maker.k": 8.47091060177912,
+        "market_maker.quote_lots": 1726.7171009797012,
+        "market_maker.refresh_ms": 164.1895753015186,
+        "market_maker.tox_sensitivity": 0.0026744941182018766,
+        "momentum.alpha": 0.7090828468010537,
+        "noise.cancel_rate": 41.272700615664405,
+        "noise.depth_p": 0.25142090260327143,
+        "noise.limit_rate": 0.5767329221991154
+      },
+      "value": 8.690635044610843
+    },
+    {
+      "number": 10,
+      "params": {
+        "fundamental.jump_rate": 0.0014580476503307557,
+        "fundamental.jump_share": 0.8417156728138568,
+        "market_maker.gamma": 3.456828540495686e-06,
+        "market_maker.horizon_s": 0.46758380300039337,
+        "market_maker.inventory_unit_lots": 26327.69757731937,
+        "market_maker.k": 0.6717493283529313,
+        "market_maker.quote_lots": 8603.822498330901,
+        "market_maker.refresh_ms": 2.462711376366989,
+        "market_maker.tox_sensitivity": 0.0009103444821945267,
+        "momentum.alpha": 0.8897557729152258,
+        "noise.cancel_rate": 39.893105689126514,
+        "noise.depth_p": 0.3016404348165111,
+        "noise.limit_rate": 0.18364188397824024
+      },
+      "value": 12.16366706562949
+    },
+    {
+      "number": 11,
+      "params": {
+        "fundamental.jump_rate": 0.06512279995476151,
+        "fundamental.jump_share": 0.7683239315365074,
+        "market_maker.gamma": 2.5974937500830436e-06,
+        "market_maker.horizon_s": 0.2361695828618975,
+        "market_maker.inventory_unit_lots": 124.13804336541514,
+        "market_maker.k": 4.13729826231213,
+        "market_maker.quote_lots": 2813.95778610796,
+        "market_maker.refresh_ms": 166.46019914305916,
+        "market_maker.tox_sensitivity": 0.0008207656688802923,
+        "momentum.alpha": 0.7278681727327219,
+        "noise.cancel_rate": 33.40292130676443,
+        "noise.depth_p": 0.24000694947150816,
+        "noise.limit_rate": 0.3940480266000368
+      },
+      "value": 7.828354962423319
+    },
+    {
+      "number": 12,
+      "params": {
+        "fundamental.jump_rate": 0.06554474422657157,
+        "fundamental.jump_share": 0.6344173342395536,
+        "market_maker.gamma": 1.6925493572095645e-06,
+        "market_maker.horizon_s": 0.3536317893021441,
+        "market_maker.inventory_unit_lots": 132.43414124813026,
+        "market_maker.k": 10.835218442358144,
+        "market_maker.quote_lots": 756.384743531894,
+        "market_maker.refresh_ms": 125.05604407110373,
+        "market_maker.tox_sensitivity": 0.0017972330279251044,
+        "momentum.alpha": 0.8140400906922094,
+        "noise.cancel_rate": 10.75585887469078,
+        "noise.depth_p": 0.27428914595907794,
+        "noise.limit_rate": 0.2632111422587814
+      },
+      "value": 9.510216118651355
+    },
+    {
+      "number": 13,
+      "params": {
+        "fundamental.jump_rate": 0.02029960805657525,
+        "fundamental.jump_share": 0.878563572490997,
+        "market_maker.gamma": 2.8050422924960072e-05,
+        "market_maker.horizon_s": 1.5186658978342031,
+        "market_maker.inventory_unit_lots": 660.2129541056548,
+        "market_maker.k": 4.741878373670064,
+        "market_maker.quote_lots": 958.1498606963822,
+        "market_maker.refresh_ms": 215.51175999492972,
+        "market_maker.tox_sensitivity": 0.0026051847022506075,
+        "momentum.alpha": 0.5204611234015352,
+        "noise.cancel_rate": 57.08298836918195,
+        "noise.depth_p": 0.1833776000253266,
+        "noise.limit_rate": 0.7237786152998767
+      },
+      "value": 7.44213859308968
+    },
+    {
+      "number": 14,
+      "params": {
+        "fundamental.jump_rate": 0.0503050629969222,
+        "fundamental.jump_share": 0.7386525165542954,
+        "market_maker.gamma": 6.373330626560979e-06,
+        "market_maker.horizon_s": 0.7683472296907318,
+        "market_maker.inventory_unit_lots": 546.0836186167659,
+        "market_maker.k": 4.142197868484269,
+        "market_maker.quote_lots": 1749.3936228505963,
+        "market_maker.refresh_ms": 206.09168703273986,
+        "market_maker.tox_sensitivity": 0.008065190427491712,
+        "momentum.alpha": 0.34348027385495417,
+        "noise.cancel_rate": 30.71655111107514,
+        "noise.depth_p": 0.15323143724729854,
+        "noise.limit_rate": 0.4705641759301575
+      },
+      "value": 7.873659315996637
+    },
+    {
+      "number": 15,
+      "params": {
+        "fundamental.jump_rate": 0.03604204648060928,
+        "fundamental.jump_share": 0.8214824933271392,
+        "market_maker.gamma": 2.2431969125222545e-05,
+        "market_maker.horizon_s": 0.3459989691950299,
+        "market_maker.inventory_unit_lots": 684.612821523295,
+        "market_maker.k": 8.693886707623108,
+        "market_maker.quote_lots": 5893.951675800604,
+        "market_maker.refresh_ms": 17.806242514090748,
+        "market_maker.tox_sensitivity": 0.00028230039139507735,
+        "momentum.alpha": 0.6226928295429768,
+        "noise.cancel_rate": 37.54304294499089,
+        "noise.depth_p": 0.3701589710225568,
+        "noise.limit_rate": 0.27639844618677756
+      },
+      "value": 9.802263768824544
+    },
+    {
+      "number": 16,
+      "params": {
+        "fundamental.jump_rate": 0.1496869878198366,
+        "fundamental.jump_share": 0.6410211588130076,
+        "market_maker.gamma": 1.0402184648446133e-05,
+        "market_maker.horizon_s": 0.15624805285630786,
+        "market_maker.inventory_unit_lots": 1095.0266892948707,
+        "market_maker.k": 1.5949202128196291,
+        "market_maker.quote_lots": 2818.7116505384524,
+        "market_maker.refresh_ms": 173.531224937523,
+        "market_maker.tox_sensitivity": 0.0008612372288017185,
+        "momentum.alpha": 0.7479216659068713,
+        "noise.cancel_rate": 57.26440954060368,
+        "noise.depth_p": 0.1969707399816235,
+        "noise.limit_rate": 0.09081286512681994
+      },
+      "value": 8.674087233450424
+    },
+    {
+      "number": 17,
+      "params": {
+        "fundamental.jump_rate": 0.00721694157790524,
+        "fundamental.jump_share": 0.8117118363726679,
+        "market_maker.gamma": 5.299066304201056e-06,
+        "market_maker.horizon_s": 0.32468662374916923,
+        "market_maker.inventory_unit_lots": 502.06701252175276,
+        "market_maker.k": 3.643292629052081,
+        "market_maker.quote_lots": 1773.9691433410458,
+        "market_maker.refresh_ms": 249.74494037505568,
+        "market_maker.tox_sensitivity": 0.0013276206340076843,
+        "momentum.alpha": 0.4812246396756211,
+        "noise.cancel_rate": 14.304539792856373,
+        "noise.depth_p": 0.08635922265209184,
+        "noise.limit_rate": 0.1494860840429839
+      },
+      "value": 9.205705769599572
+    },
+    {
+      "number": 18,
+      "params": {
+        "fundamental.jump_rate": 0.1305373744625872,
+        "fundamental.jump_share": 0.4700525855493913,
+        "market_maker.gamma": 1.1457381752551402e-05,
+        "market_maker.horizon_s": 0.49078584507192563,
+        "market_maker.inventory_unit_lots": 131.12506090730028,
+        "market_maker.k": 16.003785089726072,
+        "market_maker.quote_lots": 2309.963861145586,
+        "market_maker.refresh_ms": 113.36601834517553,
+        "market_maker.tox_sensitivity": 0.0035236946162830844,
+        "momentum.alpha": 0.7805155885412927,
+        "noise.cancel_rate": 10.526827161246281,
+        "noise.depth_p": 0.1298188699675066,
+        "noise.limit_rate": 1.3412898993132023
+      },
+      "value": 11.408798378432666
+    },
+    {
+      "number": 19,
+      "params": {
+        "fundamental.jump_rate": 0.22587451741397307,
+        "fundamental.jump_share": 0.5584436608059747,
+        "market_maker.gamma": 5.579733412350136e-07,
+        "market_maker.horizon_s": 0.504197349249274,
+        "market_maker.inventory_unit_lots": 128.54187409399387,
+        "market_maker.k": 5.534749616742093,
+        "market_maker.quote_lots": 4165.534294200546,
+        "market_maker.refresh_ms": 96.56219851609454,
+        "market_maker.tox_sensitivity": 0.0036400328216674585,
+        "momentum.alpha": 0.8418095201968882,
+        "noise.cancel_rate": 47.44381764489121,
+        "noise.depth_p": 0.438947610369831,
+        "noise.limit_rate": 1.3194500214115454
+      },
+      "value": 11.366851148144566
+    },
+    {
+      "number": 20,
+      "params": {
+        "fundamental.jump_rate": 0.04485656684005742,
+        "fundamental.jump_share": 0.8350945350104375,
+        "market_maker.gamma": 0.00017252785948468965,
+        "market_maker.horizon_s": 2.3961710794089335,
+        "market_maker.inventory_unit_lots": 589.1054087329587,
+        "market_maker.k": 17.346884122133538,
+        "market_maker.quote_lots": 285.50461498374796,
+        "market_maker.refresh_ms": 281.8457906283724,
+        "market_maker.tox_sensitivity": 0.0010439605908042562,
+        "momentum.alpha": 0.323898254774334,
+        "noise.cancel_rate": 18.75490641509693,
+        "noise.depth_p": 0.14984396148317394,
+        "noise.limit_rate": 0.6406618708220863
+      },
+      "value": 11.836208446764164
+    },
+    {
+      "number": 21,
+      "params": {
+        "fundamental.jump_rate": 0.09384566030201767,
+        "fundamental.jump_share": 0.8772939557279291,
+        "market_maker.gamma": 4.159742754330735e-06,
+        "market_maker.horizon_s": 0.20661523289260464,
+        "market_maker.inventory_unit_lots": 53.03670292655107,
+        "market_maker.k": 4.723205326923121,
+        "market_maker.quote_lots": 1404.22330464821,
+        "market_maker.refresh_ms": 151.19452390568796,
+        "market_maker.tox_sensitivity": 0.01979610574646993,
+        "momentum.alpha": 0.7792953755382349,
+        "noise.cancel_rate": 29.366249896164927,
+        "noise.depth_p": 0.24444839938185606,
+        "noise.limit_rate": 0.34150600410433274
+      },
+      "value": 6.235052569398437
+    },
+    {
+      "number": 22,
+      "params": {
+        "fundamental.jump_rate": 0.08130211084329576,
+        "fundamental.jump_share": 0.8461192369439501,
+        "market_maker.gamma": 1.5290823181510986e-07,
+        "market_maker.horizon_s": 0.11497799215877143,
+        "market_maker.inventory_unit_lots": 83.88457720356628,
+        "market_maker.k": 2.8392489742518996,
+        "market_maker.quote_lots": 3952.223954843608,
+        "market_maker.refresh_ms": 79.03074934346378,
+        "market_maker.tox_sensitivity": 0.004906470665127594,
+        "momentum.alpha": 0.6888069943666991,
+        "noise.cancel_rate": 34.36116886197654,
+        "noise.depth_p": 0.3083514253583444,
+        "noise.limit_rate": 0.7417346113992059
+      },
+      "value": 8.798025882340843
+    },
+    {
+      "number": 23,
+      "params": {
+        "fundamental.jump_rate": 0.17240215424546917,
+        "fundamental.jump_share": 0.7960857243734184,
+        "market_maker.gamma": 0.00014986020315386543,
+        "market_maker.horizon_s": 0.12825777487094364,
+        "market_maker.inventory_unit_lots": 53.001411236197825,
+        "market_maker.k": 6.39790092413979,
+        "market_maker.quote_lots": 501.73499750147346,
+        "market_maker.refresh_ms": 216.71446312339532,
+        "market_maker.tox_sensitivity": 0.04169234764989301,
+        "momentum.alpha": 0.8137939358361566,
+        "noise.cancel_rate": 19.586594394214615,
+        "noise.depth_p": 0.09349754215468639,
+        "noise.limit_rate": 0.586141042496273
+      },
+      "value": 11.616049004915602
+    },
+    {
+      "number": 24,
+      "params": {
+        "fundamental.jump_rate": 0.17465226549990825,
+        "fundamental.jump_share": 0.7322841587328921,
+        "market_maker.gamma": 5.401296863442709e-06,
+        "market_maker.horizon_s": 0.11937634017303415,
+        "market_maker.inventory_unit_lots": 107.3216387552432,
+        "market_maker.k": 4.772818525228453,
+        "market_maker.quote_lots": 2217.460409563103,
+        "market_maker.refresh_ms": 62.59919524790374,
+        "market_maker.tox_sensitivity": 0.0005071213704524863,
+        "momentum.alpha": 0.5194883888966642,
+        "noise.cancel_rate": 13.379579555263174,
+        "noise.depth_p": 0.2955214681314533,
+        "noise.limit_rate": 0.25823732161452695
+      },
+      "value": 6.859613674113402
+    },
+    {
+      "number": 25,
+      "params": {
+        "fundamental.jump_rate": 0.09197175815190971,
+        "fundamental.jump_share": 0.5488925555013047,
+        "market_maker.gamma": 2.6109235045204293e-06,
+        "market_maker.horizon_s": 0.2237535520952241,
+        "market_maker.inventory_unit_lots": 164.17417536697067,
+        "market_maker.k": 7.056840986058165,
+        "market_maker.quote_lots": 877.0567590096958,
+        "market_maker.refresh_ms": 78.69681410719532,
+        "market_maker.tox_sensitivity": 0.007840309321753393,
+        "momentum.alpha": 0.673026217500565,
+        "noise.cancel_rate": 35.10562486432014,
+        "noise.depth_p": 0.33220602157526324,
+        "noise.limit_rate": 0.7897766202168452
+      },
+      "value": 10.520834867656173
+    },
+    {
+      "number": 26,
+      "params": {
+        "fundamental.jump_rate": 0.0890000338049876,
+        "fundamental.jump_share": 0.8644258890913507,
+        "market_maker.gamma": 3.0069185675616567e-07,
+        "market_maker.horizon_s": 0.6231069361151549,
+        "market_maker.inventory_unit_lots": 76.46249913376268,
+        "market_maker.k": 2.7362141378505873,
+        "market_maker.quote_lots": 937.5245373591652,
+        "market_maker.refresh_ms": 107.13919590098251,
+        "market_maker.tox_sensitivity": 0.08448293040865153,
+        "momentum.alpha": 0.737000103593325,
+        "noise.cancel_rate": 38.17206453965793,
+        "noise.depth_p": 0.18827971310250555,
+        "noise.limit_rate": 0.27184929474714026
+      },
+      "value": 8.569217103684275
+    },
+    {
+      "number": 27,
+      "params": {
+        "fundamental.jump_rate": 0.020630046405000078,
+        "fundamental.jump_share": 0.8403760352246622,
+        "market_maker.gamma": 6.655479039680368e-05,
+        "market_maker.horizon_s": 0.5162890958421662,
+        "market_maker.inventory_unit_lots": 354.45262475850666,
+        "market_maker.k": 14.073379644050785,
+        "market_maker.quote_lots": 759.9201032292298,
+        "market_maker.refresh_ms": 89.11864949285794,
+        "market_maker.tox_sensitivity": 0.0006848227197533349,
+        "momentum.alpha": 0.5020809749901985,
+        "noise.cancel_rate": 44.157023963899846,
+        "noise.depth_p": 0.35026038481343275,
+        "noise.limit_rate": 0.5984816497431552
+      },
+      "value": 8.144601167530391
+    },
+    {
+      "number": 28,
+      "params": {
+        "fundamental.jump_rate": 0.08538047297587155,
+        "fundamental.jump_share": 0.7178974042886103,
+        "market_maker.gamma": 6.4912872062359965e-06,
+        "market_maker.horizon_s": 0.15332679221531628,
+        "market_maker.inventory_unit_lots": 188.10812099177247,
+        "market_maker.k": 2.9344154111617655,
+        "market_maker.quote_lots": 1008.2676212019851,
+        "market_maker.refresh_ms": 30.0142087872232,
+        "market_maker.tox_sensitivity": 0.00041743294556569266,
+        "momentum.alpha": 0.5228540810387602,
+        "noise.cancel_rate": 6.679219575925837,
+        "noise.depth_p": 0.27851735665692906,
+        "noise.limit_rate": 0.22646564139246353
+      },
+      "value": 7.3405877191334294
+    },
+    {
+      "number": 29,
+      "params": {
+        "fundamental.jump_rate": 0.16552707054627472,
+        "fundamental.jump_share": 0.8260786510538203,
+        "market_maker.gamma": 1.4995246362024498e-05,
+        "market_maker.horizon_s": 0.21589748682677454,
+        "market_maker.inventory_unit_lots": 63.20208302053104,
+        "market_maker.k": 9.256200070422992,
+        "market_maker.quote_lots": 3186.6422766535798,
+        "market_maker.refresh_ms": 136.12115005899793,
+        "market_maker.tox_sensitivity": 0.00024162432664132666,
+        "momentum.alpha": 0.6292113233320372,
+        "noise.cancel_rate": 22.251385378115746,
+        "noise.depth_p": 0.39924493929808236,
+        "noise.limit_rate": 0.18207802525380182
+      },
+      "value": 8.268387743846056
+    },
+    {
+      "number": 30,
+      "params": {
+        "fundamental.jump_rate": 0.37739660378367856,
+        "fundamental.jump_share": 0.5611334539440612,
+        "market_maker.gamma": 3.3534352517683873e-07,
+        "market_maker.horizon_s": 0.19088165010079955,
+        "market_maker.inventory_unit_lots": 152.02676171632623,
+        "market_maker.k": 6.876219721720567,
+        "market_maker.quote_lots": 1256.1739278801597,
+        "market_maker.refresh_ms": 95.48061946229913,
+        "market_maker.tox_sensitivity": 0.00020406817232053714,
+        "momentum.alpha": 0.6918577518989394,
+        "noise.cancel_rate": 9.65384801587427,
+        "noise.depth_p": 0.1847702106870323,
+        "noise.limit_rate": 0.13964109106228068
+      },
+      "value": 8.99485682426588
+    },
+    {
+      "number": 31,
+      "params": {
+        "fundamental.jump_rate": 0.02099813707356104,
+        "fundamental.jump_share": 0.8855399127469009,
+        "market_maker.gamma": 4.393474567250902e-06,
+        "market_maker.horizon_s": 0.8667353257510152,
+        "market_maker.inventory_unit_lots": 110.31369390601984,
+        "market_maker.k": 2.8747342746036506,
+        "market_maker.quote_lots": 1719.2510340158387,
+        "market_maker.refresh_ms": 241.37339965633322,
+        "market_maker.tox_sensitivity": 0.010021821561860187,
+        "momentum.alpha": 0.7856260330068439,
+        "noise.cancel_rate": 47.42539838088682,
+        "noise.depth_p": 0.15380232337473138,
+        "noise.limit_rate": 0.6257460421998512
+      },
+      "value": 8.194149673146025
+    },
+    {
+      "number": 32,
+      "params": {
+        "fundamental.jump_rate": 0.05530837839538971,
+        "fundamental.jump_share": 0.7702499179659168,
+        "market_maker.gamma": 6.7817839495088e-05,
+        "market_maker.horizon_s": 0.2786358169447896,
+        "market_maker.inventory_unit_lots": 130.34656964292037,
+        "market_maker.k": 5.069888104842076,
+        "market_maker.quote_lots": 1890.8049012661213,
+        "market_maker.refresh_ms": 155.10412183674777,
+        "market_maker.tox_sensitivity": 0.0007569814027339679,
+        "momentum.alpha": 0.5805610652554278,
+        "noise.cancel_rate": 22.733058338397715,
+        "noise.depth_p": 0.2511082885503479,
+        "noise.limit_rate": 0.3490202908152217
+      },
+      "value": 7.978652592056379
+    },
+    {
+      "number": 33,
+      "params": {
+        "fundamental.jump_rate": 0.09949718938078035,
+        "fundamental.jump_share": 0.6445188716605865,
+        "market_maker.gamma": 1.2945186195380183e-06,
+        "market_maker.horizon_s": 0.1692405659379568,
+        "market_maker.inventory_unit_lots": 88.7568261287114,
+        "market_maker.k": 7.719589799290892,
+        "market_maker.quote_lots": 1465.751973088225,
+        "market_maker.refresh_ms": 31.004748683973922,
+        "market_maker.tox_sensitivity": 0.00036696998727067675,
+        "momentum.alpha": 0.4292437451207108,
+        "noise.cancel_rate": 2.376907361320728,
+        "noise.depth_p": 0.19353375368529607,
+        "noise.limit_rate": 0.21699386938320753
+      },
+      "value": 7.649473073812462
+    },
+    {
+      "number": 34,
+      "params": {
+        "fundamental.jump_rate": 0.26971780058272543,
+        "fundamental.jump_share": 0.7018639077168602,
+        "market_maker.gamma": 2.0685749535473257e-06,
+        "market_maker.horizon_s": 0.2758493163961808,
+        "market_maker.inventory_unit_lots": 127.26242708974756,
+        "market_maker.k": 5.704994719669798,
+        "market_maker.quote_lots": 639.5394228524152,
+        "market_maker.refresh_ms": 46.01885385622795,
+        "market_maker.tox_sensitivity": 0.0002964143802936058,
+        "momentum.alpha": 0.3026634683482061,
+        "noise.cancel_rate": 14.213536587161553,
+        "noise.depth_p": 0.2975351495977878,
+        "noise.limit_rate": 0.20424703698560517
+      },
+      "value": 9.375616838608432
+    },
+    {
+      "number": 35,
+      "params": {
+        "fundamental.jump_rate": 0.05587302625251591,
+        "fundamental.jump_share": 0.848558378652911,
+        "market_maker.gamma": 1.466020158381981e-06,
+        "market_maker.horizon_s": 0.19206604836170785,
+        "market_maker.inventory_unit_lots": 56.125497432785814,
+        "market_maker.k": 2.877487224868811,
+        "market_maker.quote_lots": 1023.5912102784795,
+        "market_maker.refresh_ms": 251.0840581680194,
+        "market_maker.tox_sensitivity": 0.03782583887903356,
+        "momentum.alpha": 0.8108988911747849,
+        "noise.cancel_rate": 33.502111244958385,
+        "noise.depth_p": 0.421240320714933,
+        "noise.limit_rate": 0.4027104445086278
+      },
+      "value": 8.682751251764595
+    },
+    {
+      "number": 36,
+      "params": {
+        "fundamental.jump_rate": 0.2670218006695384,
+        "fundamental.jump_share": 0.5674999511612331,
+        "market_maker.gamma": 1.5162076022426416e-05,
+        "market_maker.horizon_s": 0.37522037730400354,
+        "market_maker.inventory_unit_lots": 142.23038511032541,
+        "market_maker.k": 12.675248050110861,
+        "market_maker.quote_lots": 1567.2966513742695,
+        "market_maker.refresh_ms": 64.58302003990613,
+        "market_maker.tox_sensitivity": 0.0010361175269060928,
+        "momentum.alpha": 0.5537524425127812,
+        "noise.cancel_rate": 41.55334138030832,
+        "noise.depth_p": 0.33588992218453595,
+        "noise.limit_rate": 0.21220495069184345
+      },
+      "value": 8.816773724368513
+    },
+    {
+      "number": 37,
+      "params": {
+        "fundamental.jump_rate": 0.36303406474925654,
+        "fundamental.jump_share": 0.8845069957940255,
+        "market_maker.gamma": 1.0922142993317118e-05,
+        "market_maker.horizon_s": 0.10662672736019628,
+        "market_maker.inventory_unit_lots": 220.43144369768572,
+        "market_maker.k": 3.7650000353126636,
+        "market_maker.quote_lots": 709.7294375421442,
+        "market_maker.refresh_ms": 106.28205622621208,
+        "market_maker.tox_sensitivity": 0.0020102271370754593,
+        "momentum.alpha": 0.512019078510159,
+        "noise.cancel_rate": 18.20429750732699,
+        "noise.depth_p": 0.28197487697585955,
+        "noise.limit_rate": 0.07316122751485568
+      },
+      "value": 8.659079462407451
+    },
+    {
+      "number": 38,
+      "params": {
+        "fundamental.jump_rate": 0.08812940403847158,
+        "fundamental.jump_share": 0.7722457269714291,
+        "market_maker.gamma": 3.0981643569172055e-06,
+        "market_maker.horizon_s": 0.5492961099052346,
+        "market_maker.inventory_unit_lots": 142.35192898821504,
+        "market_maker.k": 5.654221355742338,
+        "market_maker.quote_lots": 1373.4515613262727,
+        "market_maker.refresh_ms": 180.13461633593354,
+        "market_maker.tox_sensitivity": 0.0015737012810535147,
+        "momentum.alpha": 0.665901607616977,
+        "noise.cancel_rate": 19.034136671344296,
+        "noise.depth_p": 0.21220624418632594,
+        "noise.limit_rate": 1.2246703216025256
+      },
+      "value": 9.588806159135261
+    },
+    {
+      "number": 39,
+      "params": {
+        "fundamental.jump_rate": 0.19215499375340656,
+        "fundamental.jump_share": 0.7008538211594095,
+        "market_maker.gamma": 1.9811478832675783e-06,
+        "market_maker.horizon_s": 0.10099450919205992,
+        "market_maker.inventory_unit_lots": 435.82243499246266,
+        "market_maker.k": 4.596401114035231,
+        "market_maker.quote_lots": 619.5640698867882,
+        "market_maker.refresh_ms": 98.74914897412894,
+        "market_maker.tox_sensitivity": 0.0005636607906958436,
+        "momentum.alpha": 0.6449852984012031,
+        "noise.cancel_rate": 14.233334602084684,
+        "noise.depth_p": 0.22790743475544362,
+        "noise.limit_rate": 0.8668751466780333
+      },
+      "value": 10.538573001434626
+    },
+    {
+      "number": 40,
+      "params": {
+        "fundamental.jump_rate": 0.2708084043473969,
+        "fundamental.jump_share": 0.7756843945741432,
+        "market_maker.gamma": 9.41796677496861e-06,
+        "market_maker.horizon_s": 0.4671204732506406,
+        "market_maker.inventory_unit_lots": 99.50663566401415,
+        "market_maker.k": 3.413934689461554,
+        "market_maker.quote_lots": 3794.587333441384,
+        "market_maker.refresh_ms": 34.16016195251711,
+        "market_maker.tox_sensitivity": 0.0010178122752098114,
+        "momentum.alpha": 0.5010317779476554,
+        "noise.cancel_rate": 17.406883984643144,
+        "noise.depth_p": 0.4025538478889837,
+        "noise.limit_rate": 0.09953189984414608
+      },
+      "value": 7.511022916381407
+    },
+    {
+      "number": 41,
+      "params": {
+        "fundamental.jump_rate": 0.3438860508230371,
+        "fundamental.jump_share": 0.6585841450184603,
+        "market_maker.gamma": 4.579303199171242e-06,
+        "market_maker.horizon_s": 0.1216915428951279,
+        "market_maker.inventory_unit_lots": 227.9380796264418,
+        "market_maker.k": 1.645428212375803,
+        "market_maker.quote_lots": 3157.753964001749,
+        "market_maker.refresh_ms": 41.35660091697302,
+        "market_maker.tox_sensitivity": 0.00024047108940580114,
+        "momentum.alpha": 0.41055281102065816,
+        "noise.cancel_rate": 23.950781173493173,
+        "noise.depth_p": 0.3513126131345523,
+        "noise.limit_rate": 0.3514922796680493
+      },
+      "value": 10.698874943375447
+    },
+    {
+      "number": 42,
+      "params": {
+        "fundamental.jump_rate": 0.24353300657213117,
+        "fundamental.jump_share": 0.8658886484115307,
+        "market_maker.gamma": 1.0321039113682733e-05,
+        "market_maker.horizon_s": 0.9092511116973653,
+        "market_maker.inventory_unit_lots": 142.48789632800452,
+        "market_maker.k": 1.3161340823008094,
+        "market_maker.quote_lots": 3938.063017923788,
+        "market_maker.refresh_ms": 25.11185499873696,
+        "market_maker.tox_sensitivity": 0.0005157907927730845,
+        "momentum.alpha": 0.47939827225523524,
+        "noise.cancel_rate": 31.545697892022456,
+        "noise.depth_p": 0.2962588740549887,
+        "noise.limit_rate": 0.09881305814356287
+      },
+      "value": 9.480437306946147
+    },
+    {
+      "number": 43,
+      "params": {
+        "fundamental.jump_rate": 0.1300329061990449,
+        "fundamental.jump_share": 0.7384487907100945,
+        "market_maker.gamma": 1.9227730937575993e-05,
+        "market_maker.horizon_s": 0.2018626185169785,
+        "market_maker.inventory_unit_lots": 126.89103335419449,
+        "market_maker.k": 3.6915935383159533,
+        "market_maker.quote_lots": 1420.0997016431013,
+        "market_maker.refresh_ms": 81.84733046105306,
+        "market_maker.tox_sensitivity": 0.001248948570866925,
+        "momentum.alpha": 0.6987170409051497,
+        "noise.cancel_rate": 18.89743280541306,
+        "noise.depth_p": 0.2510902271197076,
+        "noise.limit_rate": 0.18859050837269403
+      },
+      "value": 7.650544856386383
+    },
+    {
+      "number": 44,
+      "params": {
+        "fundamental.jump_rate": 0.45966065005921386,
+        "fundamental.jump_share": 0.7454146120863033,
+        "market_maker.gamma": 2.1154780588338566e-06,
+        "market_maker.horizon_s": 0.2554472967466011,
+        "market_maker.inventory_unit_lots": 151.17151302124807,
+        "market_maker.k": 1.5050882900806377,
+        "market_maker.quote_lots": 4522.871597143379,
+        "market_maker.refresh_ms": 26.355038308720715,
+        "market_maker.tox_sensitivity": 0.00042810171017595706,
+        "momentum.alpha": 0.47753610564638094,
+        "noise.cancel_rate": 16.5781773593365,
+        "noise.depth_p": 0.27780048194088064,
+        "noise.limit_rate": 0.053546861136579416
+      },
+      "value": 7.844043287058112
+    },
+    {
+      "number": 45,
+      "params": {
+        "fundamental.jump_rate": 0.061294023214475093,
+        "fundamental.jump_share": 0.8313934152433379,
+        "market_maker.gamma": 1.3812022411480177e-06,
+        "market_maker.horizon_s": 0.193548586322124,
+        "market_maker.inventory_unit_lots": 84.05319699817282,
+        "market_maker.k": 4.836641096241341,
+        "market_maker.quote_lots": 858.447079247775,
+        "market_maker.refresh_ms": 161.6723449335749,
+        "market_maker.tox_sensitivity": 0.0043733838030635104,
+        "momentum.alpha": 0.6176473288897755,
+        "noise.cancel_rate": 50.11251859826417,
+        "noise.depth_p": 0.0994505307275074,
+        "noise.limit_rate": 0.25785990907439776
+      },
+      "value": 7.752971541337074
+    },
+    {
+      "number": 46,
+      "params": {
+        "fundamental.jump_rate": 0.19898467657712246,
+        "fundamental.jump_share": 0.8295477438947718,
+        "market_maker.gamma": 2.500477155044747e-06,
+        "market_maker.horizon_s": 0.3171350373574098,
+        "market_maker.inventory_unit_lots": 51.71234144290361,
+        "market_maker.k": 3.399173862479324,
+        "market_maker.quote_lots": 2037.549454928602,
+        "market_maker.refresh_ms": 156.03693385899015,
+        "market_maker.tox_sensitivity": 0.0010871183900833426,
+        "momentum.alpha": 0.8359214945070395,
+        "noise.cancel_rate": 19.191221405166942,
+        "noise.depth_p": 0.26985608315129983,
+        "noise.limit_rate": 0.24724969316401904
+      },
+      "value": 8.254617358233002
+    },
+    {
+      "number": 47,
+      "params": {
+        "fundamental.jump_rate": 0.3947018526793245,
+        "fundamental.jump_share": 0.772449261146649,
+        "market_maker.gamma": 6.570286515252269e-07,
+        "market_maker.horizon_s": 0.18364969736259298,
+        "market_maker.inventory_unit_lots": 127.55101175240304,
+        "market_maker.k": 3.7197708524887014,
+        "market_maker.quote_lots": 1475.8263488143557,
+        "market_maker.refresh_ms": 44.78061695030468,
+        "market_maker.tox_sensitivity": 0.0001404009384358728,
+        "momentum.alpha": 0.4164050461835783,
+        "noise.cancel_rate": 6.597936600651496,
+        "noise.depth_p": 0.3568865575873139,
+        "noise.limit_rate": 0.2976889439261806
+      },
+      "value": 7.7505464443274965
+    },
+    {
+      "number": 48,
+      "params": {
+        "fundamental.jump_rate": 0.05606226315786363,
+        "fundamental.jump_share": 0.8950014527276972,
+        "market_maker.gamma": 2.497570868820691e-06,
+        "market_maker.horizon_s": 0.17583463464331556,
+        "market_maker.inventory_unit_lots": 344.55378408579907,
+        "market_maker.k": 5.639766078604269,
+        "market_maker.quote_lots": 800.6033505237926,
+        "market_maker.refresh_ms": 218.42085016242132,
+        "market_maker.tox_sensitivity": 0.00889447516028158,
+        "momentum.alpha": 0.7379654388480628,
+        "noise.cancel_rate": 47.60539056781108,
+        "noise.depth_p": 0.21024951679759218,
+        "noise.limit_rate": 0.5481766508102376
+      },
+      "value": 6.731483455796961
+    },
+    {
+      "number": 49,
+      "params": {
+        "fundamental.jump_rate": 0.02390253658972806,
+        "fundamental.jump_share": 0.850331143101511,
+        "market_maker.gamma": 4.084724781434901e-06,
+        "market_maker.horizon_s": 0.1496852488413805,
+        "market_maker.inventory_unit_lots": 305.70330754950976,
+        "market_maker.k": 8.460259848976749,
+        "market_maker.quote_lots": 719.3985322042354,
+        "market_maker.refresh_ms": 137.05662670554094,
+        "market_maker.tox_sensitivity": 0.0015272695223102746,
+        "momentum.alpha": 0.732323166524013,
+        "noise.cancel_rate": 32.372298714279104,
+        "noise.depth_p": 0.09527285556367146,
+        "noise.limit_rate": 0.9661594836443848
+      },
+      "value": 8.658065508560792
+    },
+    {
+      "number": 50,
+      "params": {
+        "fundamental.jump_rate": 0.19844176453201864,
+        "fundamental.jump_share": 0.7799999941809361,
+        "market_maker.gamma": 1.4764386387590012e-06,
+        "market_maker.horizon_s": 0.15142999357706902,
+        "market_maker.inventory_unit_lots": 124.6945697988264,
+        "market_maker.k": 6.300577683224463,
+        "market_maker.quote_lots": 1322.535383515608,
+        "market_maker.refresh_ms": 32.668171038532456,
+        "market_maker.tox_sensitivity": 0.0009212393597597886,
+        "momentum.alpha": 0.4667927473266641,
+        "noise.cancel_rate": 18.267291844638617,
+        "noise.depth_p": 0.33515854024451713,
+        "noise.limit_rate": 0.7385677740230658
+      },
+      "value": 8.832865964166002
+    },
+    {
+      "number": 51,
+      "params": {
+        "fundamental.jump_rate": 0.22642387662142938,
+        "fundamental.jump_share": 0.726151958803676,
+        "market_maker.gamma": 1.6808284738826718e-06,
+        "market_maker.horizon_s": 0.2661117386510287,
+        "market_maker.inventory_unit_lots": 101.53803728797047,
+        "market_maker.k": 4.434414428811712,
+        "market_maker.quote_lots": 723.9580023169975,
+        "market_maker.refresh_ms": 268.46675838053096,
+        "market_maker.tox_sensitivity": 0.042156851897869385,
+        "momentum.alpha": 0.8695795334055842,
+        "noise.cancel_rate": 30.1934404417287,
+        "noise.depth_p": 0.21737838675453372,
+        "noise.limit_rate": 0.14470549145972988
+      },
+      "value": 11.282407563256823
+    },
+    {
+      "number": 52,
+      "params": {
+        "fundamental.jump_rate": 0.12613302749291,
+        "fundamental.jump_share": 0.7567178551034277,
+        "market_maker.gamma": 1.4942353167569552e-06,
+        "market_maker.horizon_s": 0.3456787381692243,
+        "market_maker.inventory_unit_lots": 76.93081446708098,
+        "market_maker.k": 3.743858683437125,
+        "market_maker.quote_lots": 3308.340856370629,
+        "market_maker.refresh_ms": 192.25495794291302,
+        "market_maker.tox_sensitivity": 0.01990132905177667,
+        "momentum.alpha": 0.8551704934730784,
+        "noise.cancel_rate": 33.83891114885405,
+        "noise.depth_p": 0.19306700692284223,
+        "noise.limit_rate": 0.13200338962484973
+      },
+      "value": 8.487890310768213
+    },
+    {
+      "number": 53,
+      "params": {
+        "fundamental.jump_rate": 0.07755295604226513,
+        "fundamental.jump_share": 0.8637302452875455,
+        "market_maker.gamma": 1.889387525209523e-06,
+        "market_maker.horizon_s": 0.13016155158882386,
+        "market_maker.inventory_unit_lots": 133.82736114496473,
+        "market_maker.k": 4.219748250599564,
+        "market_maker.quote_lots": 714.4318444991357,
+        "market_maker.refresh_ms": 64.43127959815294,
+        "market_maker.tox_sensitivity": 0.038884404828477166,
+        "momentum.alpha": 0.7775675283904874,
+        "noise.cancel_rate": 39.13477872748968,
+        "noise.depth_p": 0.3201197226631864,
+        "noise.limit_rate": 0.19132249492240938
+      },
+      "value": 7.19451610547875
+    },
+    {
+      "number": 54,
+      "params": {
+        "fundamental.jump_rate": 0.02062163632107331,
+        "fundamental.jump_share": 0.847165197746676,
+        "market_maker.gamma": 6.851966083281052e-07,
+        "market_maker.horizon_s": 0.12407484378810635,
+        "market_maker.inventory_unit_lots": 809.687628594516,
+        "market_maker.k": 5.058141530117566,
+        "market_maker.quote_lots": 949.8921094851275,
+        "market_maker.refresh_ms": 247.75574767407716,
+        "market_maker.tox_sensitivity": 0.032301633150553885,
+        "momentum.alpha": 0.7360493074803546,
+        "noise.cancel_rate": 26.330546824914904,
+        "noise.depth_p": 0.30444510458263063,
+        "noise.limit_rate": 0.3403606242722791
+      },
+      "value": 10.094274894661748
+    },
+    {
+      "number": 55,
+      "params": {
+        "fundamental.jump_rate": 0.021791497794571565,
+        "fundamental.jump_share": 0.8460654463673952,
+        "market_maker.gamma": 1.414456253694888e-06,
+        "market_maker.horizon_s": 0.23854623031328157,
+        "market_maker.inventory_unit_lots": 399.3667412158201,
+        "market_maker.k": 9.536114385833391,
+        "market_maker.quote_lots": 692.6217776558216,
+        "market_maker.refresh_ms": 258.99078679246435,
+        "market_maker.tox_sensitivity": 0.006957221613162932,
+        "momentum.alpha": 0.546822273300183,
+        "noise.cancel_rate": 25.956998333642897,
+        "noise.depth_p": 0.11223206990758815,
+        "noise.limit_rate": 2.657476019622607
+      },
+      "value": 11.051679287896546
+    },
+    {
+      "number": 56,
+      "params": {
+        "fundamental.jump_rate": 0.025022925545936336,
+        "fundamental.jump_share": 0.8860409007390129,
+        "market_maker.gamma": 4.990425302712829e-05,
+        "market_maker.horizon_s": 0.11287252705388147,
+        "market_maker.inventory_unit_lots": 66.33640250127351,
+        "market_maker.k": 6.355075945088219,
+        "market_maker.quote_lots": 1275.2291274372333,
+        "market_maker.refresh_ms": 159.7252675967428,
+        "market_maker.tox_sensitivity": 0.020434890049209845,
+        "momentum.alpha": 0.6951219252775933,
+        "noise.cancel_rate": 44.966529270495464,
+        "noise.depth_p": 0.29761103850556603,
+        "noise.limit_rate": 0.2626591672478032
+      },
+      "value": 8.187783118208758
+    },
+    {
+      "number": 57,
+      "params": {
+        "fundamental.jump_rate": 0.040448295613534566,
+        "fundamental.jump_share": 0.8041108671523016,
+        "market_maker.gamma": 1.048416369711372e-05,
+        "market_maker.horizon_s": 0.10844463867741842,
+        "market_maker.inventory_unit_lots": 51.38911002403756,
+        "market_maker.k": 3.9786891317843973,
+        "market_maker.quote_lots": 786.1981810059126,
+        "market_maker.refresh_ms": 58.27810891862638,
+        "market_maker.tox_sensitivity": 0.007717180989677783,
+        "momentum.alpha": 0.6883948205581117,
+        "noise.cancel_rate": 42.18925508225427,
+        "noise.depth_p": 0.23269903225845037,
+        "noise.limit_rate": 0.3506863654862392
+      },
+      "value": 8.35612387305795
+    },
+    {
+      "number": 58,
+      "params": {
+        "fundamental.jump_rate": 0.07123419110805815,
+        "fundamental.jump_share": 0.8924463133521252,
+        "market_maker.gamma": 6.966391005217214e-07,
+        "market_maker.horizon_s": 0.19866768539861474,
+        "market_maker.inventory_unit_lots": 602.3956496428987,
+        "market_maker.k": 5.7427621428524995,
+        "market_maker.quote_lots": 1037.0936747482644,
+        "market_maker.refresh_ms": 87.63437897954095,
+        "market_maker.tox_sensitivity": 0.006017706710458212,
+        "momentum.alpha": 0.7938088509184754,
+        "noise.cancel_rate": 55.49503832019431,
+        "noise.depth_p": 0.20119357014066078,
+        "noise.limit_rate": 0.22126474009126432
+      },
+      "value": 6.200196366659821
+    },
+    {
+      "number": 59,
+      "params": {
+        "fundamental.jump_rate": 0.09758390947125548,
+        "fundamental.jump_share": 0.7256525873771936,
+        "market_maker.gamma": 3.7550861639951923e-06,
+        "market_maker.horizon_s": 0.16326844381303632,
+        "market_maker.inventory_unit_lots": 251.9206286260866,
+        "market_maker.k": 2.2801558915823326,
+        "market_maker.quote_lots": 874.137138538173,
+        "market_maker.refresh_ms": 85.83640436941761,
+        "market_maker.tox_sensitivity": 0.02401324520778151,
+        "momentum.alpha": 0.6943989595093345,
+        "noise.cancel_rate": 34.0149586315457,
+        "noise.depth_p": 0.2833819764330221,
+        "noise.limit_rate": 0.3034779018114411
+      },
+      "value": 8.711502001373924
+    },
+    {
+      "number": 60,
+      "params": {
+        "fundamental.jump_rate": 0.07321029965495794,
+        "fundamental.jump_share": 0.6425854114210154,
+        "market_maker.gamma": 2.841045475292276e-06,
+        "market_maker.horizon_s": 0.2492010531335656,
+        "market_maker.inventory_unit_lots": 379.9333049592717,
+        "market_maker.k": 5.066562239750665,
+        "market_maker.quote_lots": 594.3473748121675,
+        "market_maker.refresh_ms": 70.77972088616424,
+        "market_maker.tox_sensitivity": 0.04496584837651933,
+        "momentum.alpha": 0.7168949374639985,
+        "noise.cancel_rate": 40.419083228252326,
+        "noise.depth_p": 0.2931133458819087,
+        "noise.limit_rate": 0.14035474676735768
+      },
+      "value": 9.96348569148159
+    },
+    {
+      "number": 61,
+      "params": {
+        "fundamental.jump_rate": 0.11777113199556423,
+        "fundamental.jump_share": 0.7763919499482461,
+        "market_maker.gamma": 3.815589127347978e-06,
+        "market_maker.horizon_s": 0.30166094291603796,
+        "market_maker.inventory_unit_lots": 118.4312299910328,
+        "market_maker.k": 7.252540740958764,
+        "market_maker.quote_lots": 1603.111356812753,
+        "market_maker.refresh_ms": 118.52718665410815,
+        "market_maker.tox_sensitivity": 0.019653371908560154,
+        "momentum.alpha": 0.8883765582320263,
+        "noise.cancel_rate": 37.596357127600896,
+        "noise.depth_p": 0.2806717010874778,
+        "noise.limit_rate": 0.13610183943201667
+      },
+      "value": 7.764373802821256
+    },
+    {
+      "number": 62,
+      "params": {
+        "fundamental.jump_rate": 0.07361356368728926,
+        "fundamental.jump_share": 0.8552260411862748,
+        "market_maker.gamma": 7.579496768816035e-07,
+        "market_maker.horizon_s": 0.10667651001725784,
+        "market_maker.inventory_unit_lots": 288.549805013762,
+        "market_maker.k": 3.1272649749586163,
+        "market_maker.quote_lots": 575.7110325032954,
+        "market_maker.refresh_ms": 85.62254093990825,
+        "market_maker.tox_sensitivity": 0.09608371824211273,
+        "momentum.alpha": 0.7725426915429201,
+        "noise.cancel_rate": 29.29180053010311,
+        "noise.depth_p": 0.339503225931143,
+        "noise.limit_rate": 0.33736226925792595
+      },
+      "value": 9.339474704386197
+    },
+    {
+      "number": 63,
+      "params": {
+        "fundamental.jump_rate": 0.046394837712865664,
+        "fundamental.jump_share": 0.7807302522825098,
+        "market_maker.gamma": 1.5633314769798396e-06,
+        "market_maker.horizon_s": 0.13523666675452822,
+        "market_maker.inventory_unit_lots": 129.7330297599955,
+        "market_maker.k": 2.6920867786966727,
+        "market_maker.quote_lots": 699.2403439210059,
+        "market_maker.refresh_ms": 32.78334952893527,
+        "market_maker.tox_sensitivity": 0.023306942926332744,
+        "momentum.alpha": 0.711767416830581,
+        "noise.cancel_rate": 45.552661630504076,
+        "noise.depth_p": 0.44287041391722004,
+        "noise.limit_rate": 0.38742601849829483
+      },
+      "value": 7.464275608050658
+    },
+    {
+      "number": 64,
+      "params": {
+        "fundamental.jump_rate": 0.09375529424289951,
+        "fundamental.jump_share": 0.8234032349702939,
+        "market_maker.gamma": 3.0656794876624347e-07,
+        "market_maker.horizon_s": 0.19266169025928107,
+        "market_maker.inventory_unit_lots": 703.0590100112698,
+        "market_maker.k": 5.2860584332582885,
+        "market_maker.quote_lots": 657.8179246874838,
+        "market_maker.refresh_ms": 66.59785412751539,
+        "market_maker.tox_sensitivity": 0.006967692029658989,
+        "momentum.alpha": 0.7749036769964117,
+        "noise.cancel_rate": 22.225087426099087,
+        "noise.depth_p": 0.19667105656204645,
+        "noise.limit_rate": 0.25129867762773295
+      },
+      "value": 8.526401561585521
+    },
+    {
+      "number": 65,
+      "params": {
+        "fundamental.jump_rate": 0.10765743904369841,
+        "fundamental.jump_share": 0.800449353972561,
+        "market_maker.gamma": 1.8703073779120043e-06,
+        "market_maker.horizon_s": 0.40877520450991445,
+        "market_maker.inventory_unit_lots": 79.20210520670092,
+        "market_maker.k": 6.452036536985034,
+        "market_maker.quote_lots": 1204.7202609805527,
+        "market_maker.refresh_ms": 99.11872156709391,
+        "market_maker.tox_sensitivity": 0.014560870330792834,
+        "momentum.alpha": 0.7030002553280653,
+        "noise.cancel_rate": 56.4694818194302,
+        "noise.depth_p": 0.27103459205724073,
+        "noise.limit_rate": 0.5410606282047324
+      },
+      "value": 8.80529056399921
+    },
+    {
+      "number": 66,
+      "params": {
+        "fundamental.jump_rate": 0.06250213667658482,
+        "fundamental.jump_share": 0.7305754873686194,
+        "market_maker.gamma": 6.986602496857425e-07,
+        "market_maker.horizon_s": 0.2154960269817503,
+        "market_maker.inventory_unit_lots": 494.2058032965858,
+        "market_maker.k": 6.936203969251379,
+        "market_maker.quote_lots": 966.7085393695054,
+        "market_maker.refresh_ms": 88.38471003471354,
+        "market_maker.tox_sensitivity": 0.008833924570802563,
+        "momentum.alpha": 0.7814427491969896,
+        "noise.cancel_rate": 43.370725020000485,
+        "noise.depth_p": 0.1575842268605268,
+        "noise.limit_rate": 0.1256635607816585
+      },
+      "value": 8.282021213433916
+    },
+    {
+      "number": 67,
+      "params": {
+        "fundamental.jump_rate": 0.06782765468784732,
+        "fundamental.jump_share": 0.8801247488870205,
+        "market_maker.gamma": 6.032069601319311e-06,
+        "market_maker.horizon_s": 1.1031137587661888,
+        "market_maker.inventory_unit_lots": 86.6943380414395,
+        "market_maker.k": 4.196398637924248,
+        "market_maker.quote_lots": 1379.1862291749992,
+        "market_maker.refresh_ms": 145.04970896751482,
+        "market_maker.tox_sensitivity": 0.019779887547967424,
+        "momentum.alpha": 0.7337487156885437,
+        "noise.cancel_rate": 39.61927987726603,
+        "noise.depth_p": 0.22212060146855964,
+        "noise.limit_rate": 0.35387235806318584
+      },
+      "value": 6.828739359228413
+    },
+    {
+      "number": 68,
+      "params": {
+        "fundamental.jump_rate": 0.028808659528627,
+        "fundamental.jump_share": 0.8158924642303853,
+        "market_maker.gamma": 5.4369611203780285e-06,
+        "market_maker.horizon_s": 0.11093738315544324,
+        "market_maker.inventory_unit_lots": 577.8399065477172,
+        "market_maker.k": 4.021765990567375,
+        "market_maker.quote_lots": 534.1357722220396,
+        "market_maker.refresh_ms": 192.97888096467702,
+        "market_maker.tox_sensitivity": 0.008157392415138172,
+        "momentum.alpha": 0.8367337668543046,
+        "noise.cancel_rate": 33.5948809255156,
+        "noise.depth_p": 0.23510983814091704,
+        "noise.limit_rate": 0.29132574645652115
+      },
+      "value": 8.698765646269715
+    },
+    {
+      "number": 69,
+      "params": {
+        "fundamental.jump_rate": 0.11436821790294731,
+        "fundamental.jump_share": 0.8810081537391725,
+        "market_maker.gamma": 1.0589857979771615e-05,
+        "market_maker.horizon_s": 0.2362151802369902,
+        "market_maker.inventory_unit_lots": 83.5338832915272,
+        "market_maker.k": 6.871856000456037,
+        "market_maker.quote_lots": 943.3340664105748,
+        "market_maker.refresh_ms": 141.65395713483676,
+        "market_maker.tox_sensitivity": 0.04730118603912701,
+        "momentum.alpha": 0.8180622823089522,
+        "noise.cancel_rate": 42.4824313565458,
+        "noise.depth_p": 0.29037552771955094,
+        "noise.limit_rate": 0.23971643964180214
+      },
+      "value": 7.590970964049743
+    },
+    {
+      "number": 70,
+      "params": {
+        "fundamental.jump_rate": 0.0708777312373711,
+        "fundamental.jump_share": 0.8142235960653582,
+        "market_maker.gamma": 2.4885034585461245e-06,
+        "market_maker.horizon_s": 0.11327770403257427,
+        "market_maker.inventory_unit_lots": 183.11273782648664,
+        "market_maker.k": 5.365441581713946,
+        "market_maker.quote_lots": 540.2477526477664,
+        "market_maker.refresh_ms": 66.6195553901984,
+        "market_maker.tox_sensitivity": 0.010449423481013232,
+        "momentum.alpha": 0.7518319286813164,
+        "noise.cancel_rate": 42.77395379253849,
+        "noise.depth_p": 0.322758294954264,
+        "noise.limit_rate": 0.6632467803009399
+      },
+      "value": 9.091216833789055
+    },
+    {
+      "number": 71,
+      "params": {
+        "fundamental.jump_rate": 0.10805229770330148,
+        "fundamental.jump_share": 0.8588281285374635,
+        "market_maker.gamma": 3.731205888245745e-06,
+        "market_maker.horizon_s": 0.2543204859819484,
+        "market_maker.inventory_unit_lots": 229.93643130240207,
+        "market_maker.k": 4.565261510857745,
+        "market_maker.quote_lots": 393.0733353414438,
+        "market_maker.refresh_ms": 185.20790188274609,
+        "market_maker.tox_sensitivity": 0.013555799605798937,
+        "momentum.alpha": 0.7594154778805318,
+        "noise.cancel_rate": 34.37059466973918,
+        "noise.depth_p": 0.2175304344936267,
+        "noise.limit_rate": 0.44176644221370875
+      },
+      "value": 10.156988347272696
+    },
+    {
+      "number": 72,
+      "params": {
+        "fundamental.jump_rate": 0.05538443166770054,
+        "fundamental.jump_share": 0.8074767722974276,
+        "market_maker.gamma": 4.74440596666661e-06,
+        "market_maker.horizon_s": 0.30219795317189707,
+        "market_maker.inventory_unit_lots": 142.755916505462,
+        "market_maker.k": 5.409841591800108,
+        "market_maker.quote_lots": 1077.6758553984669,
+        "market_maker.refresh_ms": 172.13712792924287,
+        "market_maker.tox_sensitivity": 0.014182329654581589,
+        "momentum.alpha": 0.6992287804911194,
+        "noise.cancel_rate": 43.642658705392954,
+        "noise.depth_p": 0.30004753251413896,
+        "noise.limit_rate": 0.6901211730783791
+      },
+      "value": 8.066541841580143
+    },
+    {
+      "number": 73,
+      "params": {
+        "fundamental.jump_rate": 0.10725773944078078,
+        "fundamental.jump_share": 0.8760591033595364,
+        "market_maker.gamma": 7.20778930085835e-07,
+        "market_maker.horizon_s": 0.10383656394743299,
+        "market_maker.inventory_unit_lots": 117.19771132114282,
+        "market_maker.k": 4.592517651011248,
+        "market_maker.quote_lots": 1083.026164143048,
+        "market_maker.refresh_ms": 98.77528150454673,
+        "market_maker.tox_sensitivity": 0.07521082038960901,
+        "momentum.alpha": 0.8079385361116327,
+        "noise.cancel_rate": 26.922158663624202,
+        "noise.depth_p": 0.35981726065243214,
+        "noise.limit_rate": 0.19098399015351014
+      },
+      "value": 9.365077174572717
+    },
+    {
+      "number": 74,
+      "params": {
+        "fundamental.jump_rate": 0.06535971425308325,
+        "fundamental.jump_share": 0.8499477672851987,
+        "market_maker.gamma": 3.1266099913761608e-06,
+        "market_maker.horizon_s": 0.14642514738264573,
+        "market_maker.inventory_unit_lots": 50.623091365942216,
+        "market_maker.k": 3.335262926461538,
+        "market_maker.quote_lots": 542.9447786878012,
+        "market_maker.refresh_ms": 44.89032052324166,
+        "market_maker.tox_sensitivity": 0.03138067313203549,
+        "momentum.alpha": 0.7529306800762535,
+        "noise.cancel_rate": 30.421478108072073,
+        "noise.depth_p": 0.2802770053581785,
+        "noise.limit_rate": 0.36863523355555966
+      },
+      "value": 7.662143196915063
+    },
+    {
+      "number": 75,
+      "params": {
+        "fundamental.jump_rate": 0.1407874762779086,
+        "fundamental.jump_share": 0.761816517594363,
+        "market_maker.gamma": 2.1238827127012814e-07,
+        "market_maker.horizon_s": 0.2595533662782124,
+        "market_maker.inventory_unit_lots": 519.8769539988327,
+        "market_maker.k": 7.73963060917592,
+        "market_maker.quote_lots": 1651.6279234037424,
+        "market_maker.refresh_ms": 169.18762248609173,
+        "market_maker.tox_sensitivity": 0.002833980462675163,
+        "momentum.alpha": 0.8265454440212853,
+        "noise.cancel_rate": 54.10918248709803,
+        "noise.depth_p": 0.1947440468231614,
+        "noise.limit_rate": 0.2530756148944943
+      },
+      "value": 8.714898961675276
+    },
+    {
+      "number": 76,
+      "params": {
+        "fundamental.jump_rate": 0.04622915594298761,
+        "fundamental.jump_share": 0.7048147721771636,
+        "market_maker.gamma": 1.4038123311318364e-06,
+        "market_maker.horizon_s": 0.18223202392789298,
+        "market_maker.inventory_unit_lots": 113.70768528233562,
+        "market_maker.k": 4.16828917530024,
+        "market_maker.quote_lots": 1151.7473016420865,
+        "market_maker.refresh_ms": 130.1522069933962,
+        "market_maker.tox_sensitivity": 0.02726538226504824,
+        "momentum.alpha": 0.7934431673270534,
+        "noise.cancel_rate": 29.001404679175202,
+        "noise.depth_p": 0.3241564139395303,
+        "noise.limit_rate": 0.4166813500385543
+      },
+      "value": 9.128478868168784
+    },
+    {
+      "number": 77,
+      "params": {
+        "fundamental.jump_rate": 0.05095629359676927,
+        "fundamental.jump_share": 0.8293951640367123,
+        "market_maker.gamma": 3.8049370749680996e-07,
+        "market_maker.horizon_s": 0.2367432037474612,
+        "market_maker.inventory_unit_lots": 285.34553461981335,
+        "market_maker.k": 6.8231213701127045,
+        "market_maker.quote_lots": 1284.798459364626,
+        "market_maker.refresh_ms": 52.50806641870843,
+        "market_maker.tox_sensitivity": 0.004153646322386508,
+        "momentum.alpha": 0.7332768095400126,
+        "noise.cancel_rate": 49.98673189241608,
+        "noise.depth_p": 0.231974444895137,
+        "noise.limit_rate": 0.286417422280868
+      },
+      "value": 6.497234774128095
+    },
+    {
+      "number": 78,
+      "params": {
+        "fundamental.jump_rate": 0.17647082102344933,
+        "fundamental.jump_share": 0.8784359288915545,
+        "market_maker.gamma": 1.6595325059140195e-06,
+        "market_maker.horizon_s": 0.2413263089610181,
+        "market_maker.inventory_unit_lots": 497.2319122155413,
+        "market_maker.k": 4.208546955469408,
+        "market_maker.quote_lots": 844.4869026938087,
+        "market_maker.refresh_ms": 151.58550229774346,
+        "market_maker.tox_sensitivity": 0.04089758395436902,
+        "momentum.alpha": 0.7646420203727803,
+        "noise.cancel_rate": 51.90923093817192,
+        "noise.depth_p": 0.1884653443788921,
+        "noise.limit_rate": 0.5679163883347351
+      },
+      "value": 8.015956850538739
+    },
+    {
+      "number": 79,
+      "params": {
+        "fundamental.jump_rate": 0.08497155385453789,
+        "fundamental.jump_share": 0.8096252724131096,
+        "market_maker.gamma": 3.4256583616858067e-06,
+        "market_maker.horizon_s": 0.1140716935179387,
+        "market_maker.inventory_unit_lots": 72.42372315089118,
+        "market_maker.k": 4.350686953093937,
+        "market_maker.quote_lots": 767.7790459578779,
+        "market_maker.refresh_ms": 59.871626820216285,
+        "market_maker.tox_sensitivity": 0.10099561757341714,
+        "momentum.alpha": 0.8089171823166806,
+        "noise.cancel_rate": 46.22908743125983,
+        "noise.depth_p": 0.3548572046396975,
+        "noise.limit_rate": 0.1576655321782164
+      },
+      "value": 8.141942078812653
+    },
+    {
+      "number": 80,
+      "params": {
+        "fundamental.jump_rate": 0.07184325360252722,
+        "fundamental.jump_share": 0.8020316003372754,
+        "market_maker.gamma": 5.855628090226627e-07,
+        "market_maker.horizon_s": 0.44252664806202213,
+        "market_maker.inventory_unit_lots": 599.901619521842,
+        "market_maker.k": 7.528688203819883,
+        "market_maker.quote_lots": 1158.2806399128726,
+        "market_maker.refresh_ms": 86.93116802202843,
+        "market_maker.tox_sensitivity": 0.005864161979756447,
+        "momentum.alpha": 0.7835550647092121,
+        "noise.cancel_rate": 38.690791538033864,
+        "noise.depth_p": 0.20103420757034657,
+        "noise.limit_rate": 0.18478829450566306
+      },
+      "value": 7.688285029914481
+    },
+    {
+      "number": 81,
+      "params": {
+        "fundamental.jump_rate": 0.05871537204648283,
+        "fundamental.jump_share": 0.838289234823158,
+        "market_maker.gamma": 7.981205545470296e-07,
+        "market_maker.horizon_s": 0.10607876453779555,
+        "market_maker.inventory_unit_lots": 120.99714732549074,
+        "market_maker.k": 3.7321059655002675,
+        "market_maker.quote_lots": 809.0573517058897,
+        "market_maker.refresh_ms": 93.04149580621689,
+        "market_maker.tox_sensitivity": 0.031294412070329375,
+        "momentum.alpha": 0.87949515127316,
+        "noise.cancel_rate": 35.69105172265385,
+        "noise.depth_p": 0.28372429863386533,
+        "noise.limit_rate": 0.09631322091866736
+      },
+      "value": 7.6757922059026695
+    },
+    {
+      "number": 82,
+      "params": {
+        "fundamental.jump_rate": 0.04541866903339931,
+        "fundamental.jump_share": 0.8371983050160623,
+        "market_maker.gamma": 6.55433036574272e-07,
+        "market_maker.horizon_s": 0.15567724807793812,
+        "market_maker.inventory_unit_lots": 786.1765561589466,
+        "market_maker.k": 6.550228824206078,
+        "market_maker.quote_lots": 625.8783738459965,
+        "market_maker.refresh_ms": 175.57828557133104,
+        "market_maker.tox_sensitivity": 0.007920449879581537,
+        "momentum.alpha": 0.7086275516866826,
+        "noise.cancel_rate": 52.735934219060766,
+        "noise.depth_p": 0.18012741735121193,
+        "noise.limit_rate": 1.049999801824198
+      },
+      "value": 9.958773104375155
+    },
+    {
+      "number": 83,
+      "params": {
+        "fundamental.jump_rate": 0.12811377327346593,
+        "fundamental.jump_share": 0.8384251399149996,
+        "market_maker.gamma": 4.735190908459717e-06,
+        "market_maker.horizon_s": 0.18727117411255667,
+        "market_maker.inventory_unit_lots": 85.25384425171936,
+        "market_maker.k": 8.96269878858002,
+        "market_maker.quote_lots": 1842.3196003059638,
+        "market_maker.refresh_ms": 274.7967166754804,
+        "market_maker.tox_sensitivity": 0.019055992688940915,
+        "momentum.alpha": 0.7672547116679213,
+        "noise.cancel_rate": 29.19081021518074,
+        "noise.depth_p": 0.1639477419855197,
+        "noise.limit_rate": 0.2550488232914147
+      },
+      "value": 7.88201302912043
+    },
+    {
+      "number": 84,
+      "params": {
+        "fundamental.jump_rate": 0.08258008459629926,
+        "fundamental.jump_share": 0.8468840210487312,
+        "market_maker.gamma": 6.606484992102925e-06,
+        "market_maker.horizon_s": 0.2119244930859566,
+        "market_maker.inventory_unit_lots": 467.8045764275931,
+        "market_maker.k": 5.112804050751415,
+        "market_maker.quote_lots": 1027.6864647264642,
+        "market_maker.refresh_ms": 201.24154673204904,
+        "market_maker.tox_sensitivity": 0.011996059246326773,
+        "momentum.alpha": 0.7386470983013523,
+        "noise.cancel_rate": 37.271763278404116,
+        "noise.depth_p": 0.1633054462417287,
+        "noise.limit_rate": 1.2590097170227699
+      },
+      "value": 8.649624882629798
+    },
+    {
+      "number": 85,
+      "params": {
+        "fundamental.jump_rate": 0.16218045302715794,
+        "fundamental.jump_share": 0.7884750586558174,
+        "market_maker.gamma": 8.830546972997936e-06,
+        "market_maker.horizon_s": 0.2120156756677911,
+        "market_maker.inventory_unit_lots": 80.33350543613459,
+        "market_maker.k": 4.901769978701796,
+        "market_maker.quote_lots": 1878.4478662674642,
+        "market_maker.refresh_ms": 196.78194798889567,
+        "market_maker.tox_sensitivity": 0.026631224726699803,
+        "momentum.alpha": 0.787470692404044,
+        "noise.cancel_rate": 53.45806328875594,
+        "noise.depth_p": 0.15059038641799652,
+        "noise.limit_rate": 0.17392032505866836
+      },
+      "value": 8.515474896251506
+    },
+    {
+      "number": 86,
+      "params": {
+        "fundamental.jump_rate": 0.1975565051934988,
+        "fundamental.jump_share": 0.8175490361343489,
+        "market_maker.gamma": 9.410767432080293e-06,
+        "market_maker.horizon_s": 0.24651017298607256,
+        "market_maker.inventory_unit_lots": 65.34710677448884,
+        "market_maker.k": 5.640780730805994,
+        "market_maker.quote_lots": 1672.864008132423,
+        "market_maker.refresh_ms": 175.61475462713943,
+        "market_maker.tox_sensitivity": 0.01195467459688042,
+        "momentum.alpha": 0.7981252051422969,
+        "noise.cancel_rate": 27.13456826255865,
+        "noise.depth_p": 0.3290101063173689,
+        "noise.limit_rate": 0.40103872695239695
+      },
+      "value": 8.232476368227982
+    },
+    {
+      "number": 87,
+      "params": {
+        "fundamental.jump_rate": 0.1217022511100652,
+        "fundamental.jump_share": 0.87568018802792,
+        "market_maker.gamma": 8.635708958672173e-07,
+        "market_maker.horizon_s": 0.19947463353590691,
+        "market_maker.inventory_unit_lots": 135.59572099070425,
+        "market_maker.k": 7.467287121489073,
+        "market_maker.quote_lots": 842.0959280778463,
+        "market_maker.refresh_ms": 41.64887286542936,
+        "market_maker.tox_sensitivity": 0.08859319683616532,
+        "momentum.alpha": 0.7214655670206558,
+        "noise.cancel_rate": 30.47837226603425,
+        "noise.depth_p": 0.3161502218627557,
+        "noise.limit_rate": 0.19101542399582516
+      },
+      "value": 7.065196375917548
+    },
+    {
+      "number": 88,
+      "params": {
+        "fundamental.jump_rate": 0.09196550830437009,
+        "fundamental.jump_share": 0.6877090973739569,
+        "market_maker.gamma": 5.235023515724035e-06,
+        "market_maker.horizon_s": 0.13996783293536363,
+        "market_maker.inventory_unit_lots": 180.9621147636963,
+        "market_maker.k": 2.3999617186050712,
+        "market_maker.quote_lots": 835.2036945628937,
+        "market_maker.refresh_ms": 25.632836901814194,
+        "market_maker.tox_sensitivity": 0.00043148749326777654,
+        "momentum.alpha": 0.46639955129414273,
+        "noise.cancel_rate": 11.759794880796525,
+        "noise.depth_p": 0.2784591022732787,
+        "noise.limit_rate": 0.29986139327424377
+      },
+      "value": 7.098311471404991
+    },
+    {
+      "number": 89,
+      "params": {
+        "fundamental.jump_rate": 0.1329562562497175,
+        "fundamental.jump_share": 0.8500094534147337,
+        "market_maker.gamma": 1.7176864325133056e-06,
+        "market_maker.horizon_s": 0.17999589631719665,
+        "market_maker.inventory_unit_lots": 181.6728198397497,
+        "market_maker.k": 4.732569737509962,
+        "market_maker.quote_lots": 630.5183647553558,
+        "market_maker.refresh_ms": 53.04557337516309,
+        "market_maker.tox_sensitivity": 0.10945892085757632,
+        "momentum.alpha": 0.6514214133977323,
+        "noise.cancel_rate": 23.253537939408208,
+        "noise.depth_p": 0.39843599344609304,
+        "noise.limit_rate": 0.20347401069508356
+      },
+      "value": 8.749943899489637
+    },
+    {
+      "number": 90,
+      "params": {
+        "fundamental.jump_rate": 0.10242958753031951,
+        "fundamental.jump_share": 0.8775678728610683,
+        "market_maker.gamma": 3.2379928761284184e-06,
+        "market_maker.horizon_s": 0.24312695865333772,
+        "market_maker.inventory_unit_lots": 240.23969455457802,
+        "market_maker.k": 5.379607044653455,
+        "market_maker.quote_lots": 1445.7751027951056,
+        "market_maker.refresh_ms": 126.62800091655983,
+        "market_maker.tox_sensitivity": 0.0045165002485770675,
+        "momentum.alpha": 0.8167498780900956,
+        "noise.cancel_rate": 52.040770082069784,
+        "noise.depth_p": 0.23420078821043505,
+        "noise.limit_rate": 0.1593116381360035
+      },
+      "value": 7.207534326416094
+    },
+    {
+      "number": 91,
+      "params": {
+        "fundamental.jump_rate": 0.09274978333651294,
+        "fundamental.jump_share": 0.8499610419216331,
+        "market_maker.gamma": 2.461404054042925e-06,
+        "market_maker.horizon_s": 0.5422175334637366,
+        "market_maker.inventory_unit_lots": 195.88036036917538,
+        "market_maker.k": 6.738826424418964,
+        "market_maker.quote_lots": 1596.9174561010946,
+        "market_maker.refresh_ms": 132.6534466462973,
+        "market_maker.tox_sensitivity": 0.0031428608248284078,
+        "momentum.alpha": 0.8496014503121638,
+        "noise.cancel_rate": 29.99287497617707,
+        "noise.depth_p": 0.2128413293697463,
+        "noise.limit_rate": 0.14412121648144793
+      },
+      "value": 7.292339196443697
+    },
+    {
+      "number": 92,
+      "params": {
+        "fundamental.jump_rate": 0.07494829355734237,
+        "fundamental.jump_share": 0.8645863677606873,
+        "market_maker.gamma": 2.8742769543482057e-06,
+        "market_maker.horizon_s": 0.16683104856395758,
+        "market_maker.inventory_unit_lots": 504.66943652109984,
+        "market_maker.k": 5.927215833059925,
+        "market_maker.quote_lots": 842.9268293541245,
+        "market_maker.refresh_ms": 131.344724233628,
+        "market_maker.tox_sensitivity": 0.009569723751759534,
+        "momentum.alpha": 0.7413290789340067,
+        "noise.cancel_rate": 36.69886461799412,
+        "noise.depth_p": 0.22153392025794835,
+        "noise.limit_rate": 0.2927905264176423
+      },
+      "value": 7.68387671965839
+    },
+    {
+      "number": 93,
+      "params": {
+        "fundamental.jump_rate": 0.06717639142451154,
+        "fundamental.jump_share": 0.8520785041721788,
+        "market_maker.gamma": 3.0660933709358317e-06,
+        "market_maker.horizon_s": 0.14393124152863698,
+        "market_maker.inventory_unit_lots": 326.825857607381,
+        "market_maker.k": 5.51619981472561,
+        "market_maker.quote_lots": 706.4652419595119,
+        "market_maker.refresh_ms": 291.46550913557076,
+        "market_maker.tox_sensitivity": 0.008816326678845618,
+        "momentum.alpha": 0.6832300273246211,
+        "noise.cancel_rate": 27.09640946171778,
+        "noise.depth_p": 0.262375070966344,
+        "noise.limit_rate": 0.33028810216938836
+      },
+      "value": 8.513423074810122
+    },
+    {
+      "number": 94,
+      "params": {
+        "fundamental.jump_rate": 0.08076106239917089,
+        "fundamental.jump_share": 0.8116867269336303,
+        "market_maker.gamma": 1.036423927940191e-05,
+        "market_maker.horizon_s": 0.10417438991105923,
+        "market_maker.inventory_unit_lots": 56.844645377271206,
+        "market_maker.k": 3.4303187577934637,
+        "market_maker.quote_lots": 679.9980509685944,
+        "market_maker.refresh_ms": 132.36378225235796,
+        "market_maker.tox_sensitivity": 0.018308828698110836,
+        "momentum.alpha": 0.7164730428959957,
+        "noise.cancel_rate": 49.55885595971897,
+        "noise.depth_p": 0.3323845012481137,
+        "noise.limit_rate": 0.21323125036598514
+      },
+      "value": 9.14229930770056
+    },
+    {
+      "number": 95,
+      "params": {
+        "fundamental.jump_rate": 0.13225668955801012,
+        "fundamental.jump_share": 0.8095987338320706,
+        "market_maker.gamma": 6.437135839914451e-07,
+        "market_maker.horizon_s": 0.1265980004721636,
+        "market_maker.inventory_unit_lots": 88.19118995040199,
+        "market_maker.k": 3.386128907982739,
+        "market_maker.quote_lots": 547.9374763491185,
+        "market_maker.refresh_ms": 64.23368651790777,
+        "market_maker.tox_sensitivity": 0.03036405400412624,
+        "momentum.alpha": 0.7595878447844105,
+        "noise.cancel_rate": 35.37015313864249,
+        "noise.depth_p": 0.2745628444607371,
+        "noise.limit_rate": 0.27007772866589885
+      },
+      "value": 8.49647079989155
+    },
+    {
+      "number": 96,
+      "params": {
+        "fundamental.jump_rate": 0.09113078301531709,
+        "fundamental.jump_share": 0.8730538695483508,
+        "market_maker.gamma": 3.6446180271576473e-06,
+        "market_maker.horizon_s": 0.1199670548403585,
+        "market_maker.inventory_unit_lots": 125.78969669872328,
+        "market_maker.k": 6.288322622409094,
+        "market_maker.quote_lots": 857.0814330952808,
+        "market_maker.refresh_ms": 116.17952607824145,
+        "market_maker.tox_sensitivity": 0.03531778107076318,
+        "momentum.alpha": 0.8149572894466806,
+        "noise.cancel_rate": 38.527424475236764,
+        "noise.depth_p": 0.2644379349896909,
+        "noise.limit_rate": 0.17580847213564246
+      },
+      "value": 7.223048356085288
+    },
+    {
+      "number": 97,
+      "params": {
+        "fundamental.jump_rate": 0.09710296589668226,
+        "fundamental.jump_share": 0.8709177952965178,
+        "market_maker.gamma": 2.0183600276571226e-06,
+        "market_maker.horizon_s": 0.2517955492864758,
+        "market_maker.inventory_unit_lots": 118.67138738100547,
+        "market_maker.k": 4.572255804805137,
+        "market_maker.quote_lots": 921.38923991382,
+        "market_maker.refresh_ms": 131.57810094706974,
+        "market_maker.tox_sensitivity": 0.014437308623676646,
+        "momentum.alpha": 0.725056705379608,
+        "noise.cancel_rate": 30.98424412196138,
+        "noise.depth_p": 0.1385184380355561,
+        "noise.limit_rate": 0.4709412733989124
+      },
+      "value": 7.758223722283511
+    },
+    {
+      "number": 98,
+      "params": {
+        "fundamental.jump_rate": 0.046884768948797735,
+        "fundamental.jump_share": 0.8745055400150695,
+        "market_maker.gamma": 7.367780944451348e-07,
+        "market_maker.horizon_s": 0.18712269280478908,
+        "market_maker.inventory_unit_lots": 291.8986346218023,
+        "market_maker.k": 5.897939662671357,
+        "market_maker.quote_lots": 907.8022664611491,
+        "market_maker.refresh_ms": 276.87014691177984,
+        "market_maker.tox_sensitivity": 0.006138272032674351,
+        "momentum.alpha": 0.7169408277346556,
+        "noise.cancel_rate": 27.38213484984191,
+        "noise.depth_p": 0.2289006962169792,
+        "noise.limit_rate": 0.973188058507501
+      },
+      "value": 8.809367646980808
+    },
+    {
+      "number": 99,
+      "params": {
+        "fundamental.jump_rate": 0.10480519673246161,
+        "fundamental.jump_share": 0.8669867199380702,
+        "market_maker.gamma": 1.0765226868356148e-06,
+        "market_maker.horizon_s": 0.20684456089812128,
+        "market_maker.inventory_unit_lots": 182.6798936035743,
+        "market_maker.k": 8.5467867187208,
+        "market_maker.quote_lots": 930.4688169646626,
+        "market_maker.refresh_ms": 25.15159329210568,
+        "market_maker.tox_sensitivity": 0.08778828162552875,
+        "momentum.alpha": 0.8989595791703007,
+        "noise.cancel_rate": 19.234930807156754,
+        "noise.depth_p": 0.2824756173187768,
+        "noise.limit_rate": 0.17191462941562433
+      },
+      "value": 7.501283814624004
+    },
+    {
+      "number": 100,
+      "params": {
+        "fundamental.jump_rate": 0.11748155105832452,
+        "fundamental.jump_share": 0.8111780183739822,
+        "market_maker.gamma": 2.4604048820293996e-06,
+        "market_maker.horizon_s": 0.2008191011714112,
+        "market_maker.inventory_unit_lots": 63.118787683974894,
+        "market_maker.k": 3.8669950133442184,
+        "market_maker.quote_lots": 2646.3655117270273,
+        "market_maker.refresh_ms": 204.66767458250308,
+        "market_maker.tox_sensitivity": 0.021262181087435567,
+        "momentum.alpha": 0.7880344871144715,
+        "noise.cancel_rate": 44.279675412104154,
+        "noise.depth_p": 0.22901369532687396,
+        "noise.limit_rate": 0.6300425712726786
+      },
+      "value": 8.53247553475864
+    },
+    {
+      "number": 101,
+      "params": {
+        "fundamental.jump_rate": 0.07007894452907479,
+        "fundamental.jump_share": 0.8968475790858864,
+        "market_maker.gamma": 2.4963535206844165e-06,
+        "market_maker.horizon_s": 0.12901221582038896,
+        "market_maker.inventory_unit_lots": 485.32336657982137,
+        "market_maker.k": 6.865815223140377,
+        "market_maker.quote_lots": 962.203386498591,
+        "market_maker.refresh_ms": 181.0170057727221,
+        "market_maker.tox_sensitivity": 0.007740063930417907,
+        "momentum.alpha": 0.7684262661644388,
+        "noise.cancel_rate": 50.588077105817504,
+        "noise.depth_p": 0.13704111822323206,
+        "noise.limit_rate": 0.31608151099684656
+      },
+      "value": 7.000522618069978
+    },
+    {
+      "number": 102,
+      "params": {
+        "fundamental.jump_rate": 0.07191870440071231,
+        "fundamental.jump_share": 0.777686368093999,
+        "market_maker.gamma": 2.188109640876685e-06,
+        "market_maker.horizon_s": 0.2106697176976354,
+        "market_maker.inventory_unit_lots": 532.415045561097,
+        "market_maker.k": 4.789914543359252,
+        "market_maker.quote_lots": 1236.171747768176,
+        "market_maker.refresh_ms": 117.21308394301983,
+        "market_maker.tox_sensitivity": 0.011757175702099523,
+        "momentum.alpha": 0.8100624672569611,
+        "noise.cancel_rate": 41.62614377776338,
+        "noise.depth_p": 0.1973475667915931,
+        "noise.limit_rate": 0.40256459054907257
+      },
+      "value": 7.590694613692719
+    },
+    {
+      "number": 103,
+      "params": {
+        "fundamental.jump_rate": 0.10298326692987742,
+        "fundamental.jump_share": 0.8848375664578819,
+        "market_maker.gamma": 4.1227875815174485e-06,
+        "market_maker.horizon_s": 0.10397111345367065,
+        "market_maker.inventory_unit_lots": 77.04625299116897,
+        "market_maker.k": 2.6762071549897577,
+        "market_maker.quote_lots": 1004.0950929411157,
+        "market_maker.refresh_ms": 57.043926683377556,
+        "market_maker.tox_sensitivity": 0.06733530030450065,
+        "momentum.alpha": 0.7418602255143271,
+        "noise.cancel_rate": 39.818323889424406,
+        "noise.depth_p": 0.3895364314346625,
+        "noise.limit_rate": 0.24917725236386398
+      },
+      "value": 6.855667261529956
+    },
+    {
+      "number": 104,
+      "params": {
+        "fundamental.jump_rate": 0.08069202249392601,
+        "fundamental.jump_share": 0.8434854523113056,
+        "market_maker.gamma": 6.868226035271779e-06,
+        "market_maker.horizon_s": 0.10309549440358065,
+        "market_maker.inventory_unit_lots": 359.6115617680899,
+        "market_maker.k": 6.805325238909379,
+        "market_maker.quote_lots": 1410.405284840209,
+        "market_maker.refresh_ms": 161.63958033261994,
+        "market_maker.tox_sensitivity": 0.007030227123369132,
+        "momentum.alpha": 0.6344007500961004,
+        "noise.cancel_rate": 52.5590417859609,
+        "noise.depth_p": 0.187680378593041,
+        "noise.limit_rate": 0.323931216287312
+      },
+      "value": 7.8400232575795465
+    },
+    {
+      "number": 105,
+      "params": {
+        "fundamental.jump_rate": 0.07054420591811421,
+        "fundamental.jump_share": 0.8164684644991775,
+        "market_maker.gamma": 7.646162472434758e-07,
+        "market_maker.horizon_s": 0.1688830169134441,
+        "market_maker.inventory_unit_lots": 838.7173803715073,
+        "market_maker.k": 3.710541978886899,
+        "market_maker.quote_lots": 1332.383162892668,
+        "market_maker.refresh_ms": 128.4329363635844,
+        "market_maker.tox_sensitivity": 0.008491845681493913,
+        "momentum.alpha": 0.8010163295463101,
+        "noise.cancel_rate": 28.14347951207846,
+        "noise.depth_p": 0.20499776536755865,
+        "noise.limit_rate": 0.2551288020021849
+      },
+      "value": 7.4500390797402956
+    },
+    {
+      "number": 106,
+      "params": {
+        "fundamental.jump_rate": 0.0630234126114155,
+        "fundamental.jump_share": 0.651705136599316,
+        "market_maker.gamma": 2.7508640694522404e-06,
+        "market_maker.horizon_s": 0.14038318770179845,
+        "market_maker.inventory_unit_lots": 191.80726708923544,
+        "market_maker.k": 2.6947276277749164,
+        "market_maker.quote_lots": 1032.4483626073288,
+        "market_maker.refresh_ms": 15.862198557317427,
+        "market_maker.tox_sensitivity": 0.00036606840885868594,
+        "momentum.alpha": 0.4472345319899122,
+        "noise.cancel_rate": 11.228740362487121,
+        "noise.depth_p": 0.3174873421168551,
+        "noise.limit_rate": 0.37919071383070274
+      },
+      "value": 7.096844484286237
+    },
+    {
+      "number": 107,
+      "params": {
+        "fundamental.jump_rate": 0.09730527407602035,
+        "fundamental.jump_share": 0.8515248466688835,
+        "market_maker.gamma": 8.653570159396289e-07,
+        "market_maker.horizon_s": 0.11943102985132249,
+        "market_maker.inventory_unit_lots": 519.1702517718927,
+        "market_maker.k": 5.86307482622877,
+        "market_maker.quote_lots": 1159.7371253644747,
+        "market_maker.refresh_ms": 138.90645821652083,
+        "market_maker.tox_sensitivity": 0.00557178842889834,
+        "momentum.alpha": 0.7020684557415022,
+        "noise.cancel_rate": 46.28822476640355,
+        "noise.depth_p": 0.09116431920753967,
+        "noise.limit_rate": 0.5845744944749828
+      },
+      "value": 7.932540869739479
+    },
+    {
+      "number": 108,
+      "params": {
+        "fundamental.jump_rate": 0.10756990940659003,
+        "fundamental.jump_share": 0.8837280938312152,
+        "market_maker.gamma": 5.006841858211235e-06,
+        "market_maker.horizon_s": 0.10161515038718527,
+        "market_maker.inventory_unit_lots": 126.80280815094736,
+        "market_maker.k": 3.1581117387142554,
+        "market_maker.quote_lots": 650.7820060111488,
+        "market_maker.refresh_ms": 71.7577887714477,
+        "market_maker.tox_sensitivity": 0.029536924294944148,
+        "momentum.alpha": 0.7429461490010418,
+        "noise.cancel_rate": 47.6547103674482,
+        "noise.depth_p": 0.42163846938227617,
+        "noise.limit_rate": 0.17451356628655737
+      },
+      "value": 7.759173757284875
+    },
+    {
+      "number": 109,
+      "params": {
+        "fundamental.jump_rate": 0.1485745042565917,
+        "fundamental.jump_share": 0.8757577624465769,
+        "market_maker.gamma": 9.48754072484496e-07,
+        "market_maker.horizon_s": 0.1356618523687614,
+        "market_maker.inventory_unit_lots": 352.88182039126394,
+        "market_maker.k": 6.728731482084996,
+        "market_maker.quote_lots": 633.454663658734,
+        "market_maker.refresh_ms": 85.75677122214536,
+        "market_maker.tox_sensitivity": 0.004589059034266102,
+        "momentum.alpha": 0.7510572606344457,
+        "noise.cancel_rate": 41.799804979585566,
+        "noise.depth_p": 0.23261042770352885,
+        "noise.limit_rate": 0.5610184298140493
+      },
+      "value": 8.00868578226129
+    },
+    {
+      "number": 110,
+      "params": {
+        "fundamental.jump_rate": 0.07149151013233522,
+        "fundamental.jump_share": 0.8461154631074806,
+        "market_maker.gamma": 3.2526011092042024e-06,
+        "market_maker.horizon_s": 0.21975727979158236,
+        "market_maker.inventory_unit_lots": 67.97139289830119,
+        "market_maker.k": 7.9480354091358105,
+        "market_maker.quote_lots": 1143.5996201034725,
+        "market_maker.refresh_ms": 202.19812412307115,
+        "market_maker.tox_sensitivity": 0.01659650808389717,
+        "momentum.alpha": 0.7489778226881446,
+        "noise.cancel_rate": 25.82386183693359,
+        "noise.depth_p": 0.19656476006431978,
+        "noise.limit_rate": 0.2798905481485057
+      },
+      "value": 7.280148425505845
+    },
+    {
+      "number": 111,
+      "params": {
+        "fundamental.jump_rate": 0.05670893235558373,
+        "fundamental.jump_share": 0.8457111525900955,
+        "market_maker.gamma": 4.23825656382682e-06,
+        "market_maker.horizon_s": 0.1381655794247811,
+        "market_maker.inventory_unit_lots": 219.55060284706795,
+        "market_maker.k": 3.6264631136953773,
+        "market_maker.quote_lots": 750.7521410405004,
+        "market_maker.refresh_ms": 118.93749184337932,
+        "market_maker.tox_sensitivity": 0.010540312059049078,
+        "momentum.alpha": 0.8014939847924694,
+        "noise.cancel_rate": 36.825841212882615,
+        "noise.depth_p": 0.18572498094528664,
+        "noise.limit_rate": 0.27801361222314036
+      },
+      "value": 8.428796500925289
+    },
+    {
+      "number": 112,
+      "params": {
+        "fundamental.jump_rate": 0.09248317311143239,
+        "fundamental.jump_share": 0.8940157923206777,
+        "market_maker.gamma": 6.871429112757746e-07,
+        "market_maker.horizon_s": 0.24782532224281026,
+        "market_maker.inventory_unit_lots": 571.6893185334034,
+        "market_maker.k": 5.111592021578696,
+        "market_maker.quote_lots": 882.6223834760818,
+        "market_maker.refresh_ms": 80.41713519046002,
+        "market_maker.tox_sensitivity": 0.01012777981159573,
+        "momentum.alpha": 0.7720209821061849,
+        "noise.cancel_rate": 45.49023528188763,
+        "noise.depth_p": 0.2859404423758987,
+        "noise.limit_rate": 0.2556634764218611
+      },
+      "value": 7.418528874452133
+    },
+    {
+      "number": 113,
+      "params": {
+        "fundamental.jump_rate": 0.05863495185514024,
+        "fundamental.jump_share": 0.8883561031555228,
+        "market_maker.gamma": 1.930135422472594e-06,
+        "market_maker.horizon_s": 0.2113280154877488,
+        "market_maker.inventory_unit_lots": 562.153841636931,
+        "market_maker.k": 7.62042763416128,
+        "market_maker.quote_lots": 1060.1342867875314,
+        "market_maker.refresh_ms": 54.19824116938227,
+        "market_maker.tox_sensitivity": 0.008394591941791657,
+        "momentum.alpha": 0.8514762739874417,
+        "noise.cancel_rate": 53.1430222545571,
+        "noise.depth_p": 0.23901008020272815,
+        "noise.limit_rate": 0.19302617379684253
+      },
+      "value": 6.536628940203509
+    },
+    {
+      "number": 114,
+      "params": {
+        "fundamental.jump_rate": 0.10416098070929475,
+        "fundamental.jump_share": 0.864325275383005,
+        "market_maker.gamma": 5.943476835618742e-06,
+        "market_maker.horizon_s": 0.22520305807047009,
+        "market_maker.inventory_unit_lots": 50.9438360597331,
+        "market_maker.k": 5.509394110782289,
+        "market_maker.quote_lots": 2117.650601463813,
+        "market_maker.refresh_ms": 281.3269951332675,
+        "market_maker.tox_sensitivity": 0.013233044929555902,
+        "momentum.alpha": 0.7797701393818174,
+        "noise.cancel_rate": 10.804909928012757,
+        "noise.depth_p": 0.24594479378594072,
+        "noise.limit_rate": 0.2977257231200684
+      },
+      "value": 7.352271988544377
+    },
+    {
+      "number": 115,
+      "params": {
+        "fundamental.jump_rate": 0.03700200827107923,
+        "fundamental.jump_share": 0.8293900397333621,
+        "market_maker.gamma": 3.376722656925227e-06,
+        "market_maker.horizon_s": 0.21354899412831593,
+        "market_maker.inventory_unit_lots": 370.95859950021156,
+        "market_maker.k": 6.234898728307268,
+        "market_maker.quote_lots": 1350.7171669243194,
+        "market_maker.refresh_ms": 58.31765992085678,
+        "market_maker.tox_sensitivity": 0.011443476556546579,
+        "momentum.alpha": 0.7681747569932827,
+        "noise.cancel_rate": 41.143014279293624,
+        "noise.depth_p": 0.2509442849215863,
+        "noise.limit_rate": 0.14240496910977693
+      },
+      "value": 7.98465518872476
+    },
+    {
+      "number": 116,
+      "params": {
+        "fundamental.jump_rate": 0.031894408821675636,
+        "fundamental.jump_share": 0.8457758523323871,
+        "market_maker.gamma": 5.180508940892196e-06,
+        "market_maker.horizon_s": 0.11395475266359405,
+        "market_maker.inventory_unit_lots": 405.7418149067968,
+        "market_maker.k": 3.880340000952869,
+        "market_maker.quote_lots": 876.1825791908287,
+        "market_maker.refresh_ms": 224.4163603344349,
+        "market_maker.tox_sensitivity": 0.02302850438274416,
+        "momentum.alpha": 0.7491130617444024,
+        "noise.cancel_rate": 42.77548528175983,
+        "noise.depth_p": 0.24242463869698946,
+        "noise.limit_rate": 0.3563125907217819
+      },
+      "value": 7.796800512762358
+    },
+    {
+      "number": 117,
+      "params": {
+        "fundamental.jump_rate": 0.10069520100514577,
+        "fundamental.jump_share": 0.8869069025646484,
+        "market_maker.gamma": 1.164702323736007e-06,
+        "market_maker.horizon_s": 0.20350478516598297,
+        "market_maker.inventory_unit_lots": 488.7685080913797,
+        "market_maker.k": 9.314369955733143,
+        "market_maker.quote_lots": 1114.8744242254627,
+        "market_maker.refresh_ms": 59.3605492788921,
+        "market_maker.tox_sensitivity": 0.008978275384505987,
+        "momentum.alpha": 0.7784756597604483,
+        "noise.cancel_rate": 35.2978857760873,
+        "noise.depth_p": 0.2667837648298382,
+        "noise.limit_rate": 0.36581275813192526
+      },
+      "value": 6.498595043757593
+    },
+    {
+      "number": 118,
+      "params": {
+        "fundamental.jump_rate": 0.07391165144572533,
+        "fundamental.jump_share": 0.8800717579512424,
+        "market_maker.gamma": 4.159708453495609e-06,
+        "market_maker.horizon_s": 0.211609433150517,
+        "market_maker.inventory_unit_lots": 398.988710279658,
+        "market_maker.k": 6.709956136977226,
+        "market_maker.quote_lots": 1170.3770516166958,
+        "market_maker.refresh_ms": 38.43636713751312,
+        "market_maker.tox_sensitivity": 0.01114423783159406,
+        "momentum.alpha": 0.8520368510917549,
+        "noise.cancel_rate": 28.37090789472993,
+        "noise.depth_p": 0.2108796466476308,
+        "noise.limit_rate": 0.07990005764650834
+      },
+      "value": 8.065437629398597
+    },
+    {
+      "number": 119,
+      "params": {
+        "fundamental.jump_rate": 0.10781121000675238,
+        "fundamental.jump_share": 0.8098853538132378,
+        "market_maker.gamma": 1.4778293857116032e-06,
+        "market_maker.horizon_s": 0.156491570780731,
+        "market_maker.inventory_unit_lots": 349.2723167000624,
+        "market_maker.k": 6.596507719940562,
+        "market_maker.quote_lots": 639.575325571773,
+        "market_maker.refresh_ms": 189.2926978621123,
+        "market_maker.tox_sensitivity": 0.0094248208620432,
+        "momentum.alpha": 0.7135231677163251,
+        "noise.cancel_rate": 59.38616530631781,
+        "noise.depth_p": 0.15648012806750441,
+        "noise.limit_rate": 0.21035854183108132
+      },
+      "value": 9.502730859880966
+    }
+  ],
+  "real_moments": {
+    "absacf_10s_lag1": 0.11778961066351423,
+    "kurt_10s": 4.7582397860315515,
+    "log_depth_mean": 7.88549859045654,
+    "log_taker_size": 3.655387070632437,
+    "spread_mean": 1.015,
+    "taker_rate": 6.825833333333334,
+    "vol_1s_bps": 0.6829607836250595,
+    "vol_60s_bps": 7.445367771290652
+  },
+  "seeds_per_trial": 1,
+  "space": {
+    "fundamental.jump_rate": [
+      0.001,
+      1.0,
+      true
+    ],
+    "fundamental.jump_share": [
+      0.0,
+      0.9,
+      false
+    ],
+    "market_maker.gamma": [
+      1e-07,
+      0.1,
+      true
+    ],
+    "market_maker.horizon_s": [
+      0.1,
+      30.0,
+      true
+    ],
+    "market_maker.inventory_unit_lots": [
+      50.0,
+      50000.0,
+      true
+    ],
+    "market_maker.k": [
+      0.2,
+      20.0,
+      true
+    ],
+    "market_maker.quote_lots": [
+      100.0,
+      20000.0,
+      true
+    ],
+    "market_maker.refresh_ms": [
+      1.0,
+      300.0,
+      true
+    ],
+    "market_maker.tox_sensitivity": [
+      0.0001,
+      1.0,
+      true
+    ],
+    "momentum.alpha": [
+      0.0,
+      0.9,
+      false
+    ],
+    "noise.cancel_rate": [
+      0.05,
+      60.0,
+      true
+    ],
+    "noise.depth_p": [
+      0.05,
+      0.9,
+      false
+    ],
+    "noise.limit_rate": [
+      0.05,
+      60.0,
+      true
+    ]
+  },
+  "trials": 120,
+  "weights": {
+    "absacf_10s_lag1": 0.5,
+    "kurt_10s": 0.5,
+    "log_depth_mean": 1.0,
+    "log_taker_size": 0.5,
+    "spread_mean": 2.0,
+    "taker_rate": 0.5,
+    "vol_1s_bps": 1.0,
+    "vol_60s_bps": 1.0
+  },
+  "window_seconds": 1200.0,
+  "windows": [
+    {
+      "date": "2024-03-27",
+      "t0": 1711515955022602985,
+      "t1": 1711517155022602985
+    },
+    {
+      "date": "2024-03-27",
+      "t0": 1711521427706455104,
+      "t1": 1711522627706455104
+    },
+    {
+      "date": "2024-03-27",
+      "t0": 1711580569009382770,
+      "t1": 1711581769009382770
+    },
+    {
+      "date": "2024-03-28",
+      "t0": 1711631111457478558,
+      "t1": 1711632311457478558
+    }
+  ]
+}

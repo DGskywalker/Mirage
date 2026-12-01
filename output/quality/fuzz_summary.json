@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "seconds": 600,
+  "started_utc": "2026-11-30T18:42:42Z",
+  "runs": 837442,
+  "execs_per_sec": 1393,
+  "peak_rss_mb": 418,
+  "crashed": false,
+  "engine": "libFuzzer + ASan/UBSan (clang, Linux container)"
+}

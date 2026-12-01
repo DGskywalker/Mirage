@@ -5,7 +5,8 @@ complete by decision step ``k``. The shared executor turns that schedule into ch
 
 * the next slice is posted passively at our own touch (joining the queue),
 * if we fall behind the schedule by more than ``catchup`` slices, the deficit is crossed
-  with a marketable IOC limited ``slip_ticks`` through the opposite touch,
+  with a marketable IOC limited ``catchup_bps`` (at least ``slip_ticks``) through the
+  opposite touch, so large schedules keep up instead of piling residual into the end,
 * on the final step everything left is swept up to 100 bps through the opposite touch
   (``force_complete``), except for POV, whose
   residual is left unexecuted and charged as opportunity cost.
@@ -31,6 +32,7 @@ class ExecAlgo:
         self.params = params or {}
         self.slip_ticks = int(self.params.get("slip_ticks", 3))
         self.catchup = float(self.params.get("catchup", 1.0))
+        self.catchup_bps = float(self.params.get("catchup_bps", 5.0))
 
     # ---- interface used by mirage.engine.run_execution
     def reset(self, ctx: ExecContext) -> None:
@@ -65,7 +67,8 @@ class ExecAlgo:
         crossed = 0
         if deficit > self.catchup * slice_q:
             crossed = int(min(deficit, st.remaining))
-            gw.ioc(opp_touch + sgn * self.slip_ticks, crossed)
+            depth = max(self.slip_ticks, int(round(opp_touch * self.catchup_bps / 1e4)))
+            gw.ioc(opp_touch + sgn * depth, crossed)
         want_post = int(max(0.0, sched_next - max(st.filled + crossed, sched_now)))
         want_post = min(want_post, max(0, st.remaining - crossed))
         resting = 0

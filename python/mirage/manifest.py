@@ -15,10 +15,13 @@ from mirage.util import artifacts_dir, git_sha, hash_files, hash_obj, read_json,
 
 @lru_cache(maxsize=1)
 def code_hash() -> str:
-    """BLAKE3 of the Python package sources and the compiled core, so a cache key changes
-    with uncommitted code changes too (the git SHA alone does not)."""
+    """BLAKE3 of the Python sources that can affect a run's result, plus the compiled core,
+    so a cache key changes with uncommitted code changes too (the git SHA alone does not).
+    Presentation-only modules (dashboard export, figures, README, CLI, bench) are excluded."""
     pkg = Path(__file__).parent
-    files = sorted(pkg.rglob("*.py")) + sorted(pkg.rglob("*.j2"))
+    skip = {"export", "figures", "report"}
+    files = sorted(f for f in pkg.rglob("*.py")
+                   if not (set(f.relative_to(pkg).parts) & skip) and f.name not in ("cli.py", "bench.py"))
     files.append(Path(C.__file__))
     return hash_files(files)
 
@@ -68,7 +71,10 @@ def verify_sample(n: int = 10, seed: int = 0) -> dict[str, Any]:
     import numpy as np
 
     d = artifacts_dir() / "manifests"
-    ids = sorted(p.stem for p in d.glob("*.json"))
+    # only runs produced by the current code: older manifests describe superseded code and
+    # are expected to differ (their warnings say so when replayed individually)
+    ch = code_hash()
+    ids = sorted(p.stem for p in d.glob("*.json") if read_json(p).get("code_hash") == ch)
     rng = np.random.default_rng(seed)
     pick = [ids[i] for i in sorted(rng.choice(len(ids), size=min(n, len(ids)), replace=False))] if ids else []
     rows = [replay(i) for i in pick]

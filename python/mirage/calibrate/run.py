@@ -52,11 +52,18 @@ def agent_sections(prof: dict[str, Any], rates: dict[str, float], sizes: dict[st
 
 
 def hybrid_agents(full: dict[str, Any], share: float) -> dict[str, Any]:
-    """In hybrid mode agents act on top of the replayed flow, so their activity is a fixed
-    share of the synthetic ecosystem (then scaled by rho inside the simulator)."""
+    """Agents for hybrid mode, which act on top of the replayed historical flow.
+
+    The historical flow already contains all exogenous order flow, so exogenous noise
+    traders are switched off (they would add volume the real market never had: with them
+    the hybrid market traded ~1.55x the real volume). Only the endogenous, reactive agents
+    remain (market makers and momentum traders), at a fixed share of the synthetic
+    ecosystem, then scaled by rho inside the simulator."""
     out = deep_merge(full, {})
-    for k in ("market_rate", "limit_rate", "cancel_rate"):
-        out["noise"][k] = full["noise"][k] * share
+    out["noise"]["count"] = 0
+    # momentum: both the baseline rate and the excitation per mid move scale with the share
+    # (the replayed mid moves already carry the real market's own momentum response)
+    out["momentum"]["alpha"] = full["momentum"]["alpha"] * share
     out["momentum"]["mu"] = full["momentum"]["mu"] * share
     if "quote_lots" in out["market_maker"]:
         out["market_maker"]["quote_lots"] = max(1, int(round(full["market_maker"]["quote_lots"] * share)))

@@ -37,7 +37,8 @@ int main(int argc, char** argv) {
     for (auto& b : buf) b = static_cast<std::uint8_t>(rng.next());
     // bias toward the interesting region: small price offsets and sizes
     for (std::size_t k = 1; k + 8 <= len; k += 8) {
-      if (rng.bernoulli(0.7)) buf[k + 3] = static_cast<std::uint8_t>(static_cast<std::int8_t>(rng.below(9)) - 4);
+      if (rng.bernoulli(0.7))
+        buf[k + 3] = static_cast<std::uint8_t>(static_cast<std::int8_t>(rng.below(9)) - 4);
       if (rng.bernoulli(0.7)) buf[k + 5] = 0;
     }
     LLVMFuzzerTestOneInput(buf.data(), buf.size());

@@ -52,7 +52,8 @@ static void BM_BookAddCancel(benchmark::State& st) {
   for (auto _ : st) {
     b.cancel(ids[k]);
     const Side s = (k & 1) ? Side::Sell : Side::Buy;
-    const Px px = s == Side::Buy ? 699900 + static_cast<Px>(r.below(100)) : 700001 + static_cast<Px>(r.below(100));
+    const Px px =
+        s == Side::Buy ? 699900 + static_cast<Px>(r.below(100)) : 700001 + static_cast<Px>(r.below(100));
     ids[k] = next++;
     b.add(ids[k], s, px, 10, 1, OwnerClass::Hist, 0);
     k = (k + 1) & 4095;
@@ -73,11 +74,14 @@ static void BM_MatchAggressive(benchmark::State& st) {
   bool buy = true;
   for (auto _ : st) {
     const Side side = buy ? Side::Buy : Side::Sell;
-    m.submit(OrderRequest{next++, 7, OwnerClass::Agent, side, OrdType::IOC, buy ? 700010 : 699990, 150, 0}, s);
+    m.submit(OrderRequest{next++, 7, OwnerClass::Agent, side, OrdType::IOC, buy ? 700010 : 699990, 150, 0},
+             s);
     // replenish what was taken at the touch
     const Side ms = opposite(side);
-    while (b.level_qty(ms, buy ? 700001 : 700000) < 100) b.add(next++, ms, buy ? 700001 : 700000, 100, 0, OwnerClass::Hist, 0);
-    if (b.level_qty(ms, buy ? 700002 : 699999) < 100) b.add(next++, ms, buy ? 700002 : 699999, 100, 0, OwnerClass::Hist, 0);
+    while (b.level_qty(ms, buy ? 700001 : 700000) < 100)
+      b.add(next++, ms, buy ? 700001 : 700000, 100, 0, OwnerClass::Hist, 0);
+    if (b.level_qty(ms, buy ? 700002 : 699999) < 100)
+      b.add(next++, ms, buy ? 700002 : 699999, 100, 0, OwnerClass::Hist, 0);
     buy = !buy;
   }
   st.SetItemsProcessed(st.iterations());
@@ -99,7 +103,8 @@ static void BM_ReplayPure(benchmark::State& st) {
     sim.run_until(h.ts.back() + 1);
     events += sim.events_processed();
   }
-  st.counters["events_per_sec"] = benchmark::Counter(static_cast<double>(events), benchmark::Counter::kIsRate);
+  st.counters["events_per_sec"] =
+      benchmark::Counter(static_cast<double>(events), benchmark::Counter::kIsRate);
 }
 BENCHMARK(BM_ReplayPure)->Arg(200000)->Unit(benchmark::kMillisecond);
 
@@ -116,7 +121,8 @@ static void BM_ReplayReactive(benchmark::State& st) {
     sim.run_until(h.ts.back() + 1);
     events += sim.events_processed();
   }
-  st.counters["events_per_sec"] = benchmark::Counter(static_cast<double>(events), benchmark::Counter::kIsRate);
+  st.counters["events_per_sec"] =
+      benchmark::Counter(static_cast<double>(events), benchmark::Counter::kIsRate);
 }
 BENCHMARK(BM_ReplayReactive)->Arg(200000)->Unit(benchmark::kMillisecond);
 

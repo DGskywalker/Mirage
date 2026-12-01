@@ -34,7 +34,9 @@ py::array_t<T> to_np(const std::vector<T>& v) {
 
 py::object px_or_none(Px p) { return p == kNoPx ? py::none() : py::object(py::int_(p)); }
 
-py::tuple l1_tuple(const L1& l) { return py::make_tuple(px_or_none(l.bid), l.bid_qty, px_or_none(l.ask), l.ask_qty); }
+py::tuple l1_tuple(const L1& l) {
+  return py::make_tuple(px_or_none(l.bid), l.bid_qty, px_or_none(l.ask), l.ask_qty);
+}
 
 py::dict order_dict(const OwnOrderState& o, Qty ahead) {
   py::dict d;
@@ -68,7 +70,10 @@ PYBIND11_MODULE(_core, m) {
       .value("IOC", OrdType::IOC)
       .value("FOK", OrdType::FOK)
       .value("PostOnly", OrdType::PostOnly);
-  py::enum_<Stp>(m, "Stp").value("None_", Stp::None).value("CancelTaker", Stp::CancelTaker).value("CancelMaker", Stp::CancelMaker);
+  py::enum_<Stp>(m, "Stp")
+      .value("None_", Stp::None)
+      .value("CancelTaker", Stp::CancelTaker)
+      .value("CancelMaker", Stp::CancelMaker);
   py::enum_<OwnStatus>(m, "OwnStatus")
       .value("InFlight", OwnStatus::InFlight)
       .value("Working", OwnStatus::Working)
@@ -78,15 +83,14 @@ PYBIND11_MODULE(_core, m) {
 
 #define RW(cls, f) .def_readwrite(#f, &cls::f)
   py::class_<InstrumentSpec>(m, "InstrumentSpec")
-      .def(py::init<>()) RW(InstrumentSpec, tick_size) RW(InstrumentSpec, lot_size) RW(InstrumentSpec, tick_multiple)
-          RW(InstrumentSpec, lot_multiple);
+      .def(py::init<>()) RW(InstrumentSpec, tick_size) RW(InstrumentSpec, lot_size)
+          RW(InstrumentSpec, tick_multiple) RW(InstrumentSpec, lot_multiple);
   py::class_<LatencyConfig>(m, "LatencyConfig")
       .def(py::init<>()) RW(LatencyConfig, model) RW(LatencyConfig, submit_us) RW(LatencyConfig, cancel_us)
           RW(LatencyConfig, md_us) RW(LatencyConfig, sigma);
-  py::class_<FeeTier>(m, "FeeTier")
-      .def(py::init<>())
-      .def(py::init([](double v, double mk, double tk) { return FeeTier{v, mk, tk}; }))
-          RW(FeeTier, min_volume) RW(FeeTier, maker_bps) RW(FeeTier, taker_bps);
+  py::class_<FeeTier>(m, "FeeTier").def(py::init<>()).def(py::init([](double v, double mk, double tk) {
+    return FeeTier{v, mk, tk};
+  })) RW(FeeTier, min_volume) RW(FeeTier, maker_bps) RW(FeeTier, taker_bps);
   py::class_<FeeConfig>(m, "FeeConfig").def(py::init<>()) RW(FeeConfig, tiers) RW(FeeConfig, volume_30d);
   py::class_<ImpactConfig>(m, "ImpactConfig")
       .def(py::init<>()) RW(ImpactConfig, enabled) RW(ImpactConfig, g0_ticks) RW(ImpactConfig, tau0_s)
@@ -97,29 +101,33 @@ PYBIND11_MODULE(_core, m) {
       .def(py::init<>()) RW(ReactConfig, resilience_s) RW(ReactConfig, p_reroute) RW(ReactConfig, p_delay)
           RW(ReactConfig, p_cancel) RW(ReactConfig, reroute_ticks) RW(ReactConfig, delay_mean_ms);
   py::class_<RiskConfig>(m, "RiskConfig")
-      .def(py::init<>()) RW(RiskConfig, max_order_qty) RW(RiskConfig, max_notional) RW(RiskConfig, max_position)
-          RW(RiskConfig, price_band_bps) RW(RiskConfig, max_msgs) RW(RiskConfig, msg_window_s)
-              RW(RiskConfig, kill_switch);
+      .def(py::init<>()) RW(RiskConfig, max_order_qty) RW(RiskConfig, max_notional)
+          RW(RiskConfig, max_position) RW(RiskConfig, price_band_bps) RW(RiskConfig, max_msgs)
+              RW(RiskConfig, msg_window_s) RW(RiskConfig, kill_switch);
   py::class_<MarketMakerConfig>(m, "MarketMakerConfig")
-      .def(py::init<>()) RW(MarketMakerConfig, count) RW(MarketMakerConfig, gamma) RW(MarketMakerConfig, sigma_ticks)
-          RW(MarketMakerConfig, horizon_s) RW(MarketMakerConfig, k) RW(MarketMakerConfig, quote_lots)
-              RW(MarketMakerConfig, refresh_ms) RW(MarketMakerConfig, max_inventory_lots)
-                  RW(MarketMakerConfig, inventory_unit_lots) RW(MarketMakerConfig, tox_horizon_ms)
-                      RW(MarketMakerConfig, tox_sensitivity) RW(MarketMakerConfig, tox_decay)
-                          RW(MarketMakerConfig, min_half_spread_ticks);
+      .def(py::init<>()) RW(MarketMakerConfig, count) RW(MarketMakerConfig, gamma)
+          RW(MarketMakerConfig, sigma_ticks) RW(MarketMakerConfig, horizon_s) RW(MarketMakerConfig, k)
+              RW(MarketMakerConfig, quote_lots) RW(MarketMakerConfig, refresh_ms)
+                  RW(MarketMakerConfig, max_inventory_lots) RW(MarketMakerConfig, inventory_unit_lots)
+                      RW(MarketMakerConfig, tox_horizon_ms) RW(MarketMakerConfig, tox_sensitivity)
+                          RW(MarketMakerConfig, tox_decay) RW(MarketMakerConfig, min_half_spread_ticks);
   py::class_<MomentumConfig>(m, "MomentumConfig")
       .def(py::init<>()) RW(MomentumConfig, count) RW(MomentumConfig, mu) RW(MomentumConfig, alpha)
           RW(MomentumConfig, beta) RW(MomentumConfig, lookback_s) RW(MomentumConfig, size_mu)
-              RW(MomentumConfig, size_sigma) RW(MomentumConfig, max_slip_ticks) RW(MomentumConfig, move_threshold_ticks);
+              RW(MomentumConfig, size_sigma) RW(MomentumConfig, max_slip_ticks)
+                  RW(MomentumConfig, move_threshold_ticks);
   py::class_<NoiseConfig>(m, "NoiseConfig")
       .def(py::init<>()) RW(NoiseConfig, count) RW(NoiseConfig, market_rate) RW(NoiseConfig, limit_rate)
-          RW(NoiseConfig, cancel_rate) RW(NoiseConfig, size_mu) RW(NoiseConfig, size_sigma) RW(NoiseConfig, depth_p)
-              RW(NoiseConfig, max_resting) RW(NoiseConfig, max_slip_ticks);
+          RW(NoiseConfig, cancel_rate) RW(NoiseConfig, size_mu) RW(NoiseConfig, size_sigma)
+              RW(NoiseConfig, depth_p) RW(NoiseConfig, max_resting) RW(NoiseConfig, max_slip_ticks);
   py::class_<SimConfig>(m, "SimConfig")
-      .def(py::init<>()) RW(SimConfig, seed) RW(SimConfig, rho) RW(SimConfig, mode) RW(SimConfig, inst) RW(SimConfig, stp)
-          RW(SimConfig, latency) RW(SimConfig, fees) RW(SimConfig, impact) RW(SimConfig, queue) RW(SimConfig, react)
-              RW(SimConfig, risk) RW(SimConfig, mm) RW(SimConfig, mom) RW(SimConfig, noise) RW(SimConfig, synthetic_mid) RW(SimConfig, fundamental_sigma_ticks) RW(SimConfig, fundamental_jump_share) RW(SimConfig, fundamental_jump_rate)
-                  RW(SimConfig, record_mids) RW(SimConfig, record_prints) RW(SimConfig, book_log2);
+      .def(py::init<>()) RW(SimConfig, seed) RW(SimConfig, rho) RW(SimConfig, mode) RW(SimConfig, inst)
+          RW(SimConfig, stp) RW(SimConfig, latency) RW(SimConfig, fees) RW(SimConfig, impact)
+              RW(SimConfig, queue) RW(SimConfig, react) RW(SimConfig, risk) RW(SimConfig, mm)
+                  RW(SimConfig, mom) RW(SimConfig, noise) RW(SimConfig, synthetic_mid)
+                      RW(SimConfig, fundamental_sigma_ticks) RW(SimConfig, fundamental_jump_share)
+                          RW(SimConfig, fundamental_jump_rate) RW(SimConfig, record_mids)
+                              RW(SimConfig, record_prints) RW(SimConfig, book_log2);
 #undef RW
 
   py::class_<Simulation>(m, "Simulation")
@@ -146,10 +154,12 @@ PYBIND11_MODULE(_core, m) {
             h.snap_px = to_vec(snap_px);
             h.snap_qty = to_vec(snap_qty);
             const auto n = h.ts.size();
-            if (h.kind.size() != n || h.side.size() != n || h.px.size() != n || h.qty.size() != n || h.aux.size() != n)
+            if (h.kind.size() != n || h.side.size() != n || h.px.size() != n || h.qty.size() != n ||
+                h.aux.size() != n)
               throw std::invalid_argument("history columns must have equal length");
             for (std::size_t i = 1; i < n; ++i)
-              if (h.ts[i] < h.ts[i - 1]) throw std::invalid_argument("history timestamps must be non-decreasing");
+              if (h.ts[i] < h.ts[i - 1])
+                throw std::invalid_argument("history timestamps must be non-decreasing");
             s.load_history(std::move(h));
           },
           py::arg("ts"), py::arg("kind"), py::arg("side"), py::arg("px"), py::arg("qty"), py::arg("aux"),
@@ -309,29 +319,29 @@ PYBIND11_MODULE(_core, m) {
          py::array_t<double, py::array::c_style | py::array::forcecast> alpha,
          py::array_t<double, py::array::c_style | py::array::forcecast> beta, bool grad) {
         if (t.size() != k.size()) throw std::invalid_argument("times/types length mismatch");
-        if (mu.size() != D || beta.size() != D || alpha.size() != D * D) throw std::invalid_argument("bad parameter shapes");
+        if (mu.size() != D || beta.size() != D || alpha.size() != D * D)
+          throw std::invalid_argument("bad parameter shapes");
         HawkesEval e;
         {
           py::gil_scoped_release rel;
-          e = hawkes_loglik(t.data(), k.data(), static_cast<std::size_t>(t.size()), D, T, mu.data(), alpha.data(),
-                            beta.data(), grad);
+          e = hawkes_loglik(t.data(), k.data(), static_cast<std::size_t>(t.size()), D, T, mu.data(),
+                            alpha.data(), beta.data(), grad);
         }
         return py::make_tuple(e.loglik, to_np(e.g_mu), to_np(e.g_alpha), to_np(e.g_beta));
       },
-      py::arg("times"), py::arg("types"), py::arg("D"), py::arg("T"), py::arg("mu"), py::arg("alpha"), py::arg("beta"),
-      py::arg("grad") = true);
-  m.def("hawkes_residuals",
-        [](py::array_t<double, py::array::c_style | py::array::forcecast> t,
-           py::array_t<std::int32_t, py::array::c_style | py::array::forcecast> k, int D,
-           py::array_t<double, py::array::c_style | py::array::forcecast> mu,
-           py::array_t<double, py::array::c_style | py::array::forcecast> alpha,
-           py::array_t<double, py::array::c_style | py::array::forcecast> beta) {
-          const auto r = hawkes_residuals(t.data(), k.data(), static_cast<std::size_t>(t.size()), D, mu.data(),
-                                          alpha.data(), beta.data());
-          py::list out;
-          for (const auto& v : r) out.append(to_np(v));
-          return out;
-        });
+      py::arg("times"), py::arg("types"), py::arg("D"), py::arg("T"), py::arg("mu"), py::arg("alpha"),
+      py::arg("beta"), py::arg("grad") = true);
+  m.def("hawkes_residuals", [](py::array_t<double, py::array::c_style | py::array::forcecast> t,
+                               py::array_t<std::int32_t, py::array::c_style | py::array::forcecast> k, int D,
+                               py::array_t<double, py::array::c_style | py::array::forcecast> mu,
+                               py::array_t<double, py::array::c_style | py::array::forcecast> alpha,
+                               py::array_t<double, py::array::c_style | py::array::forcecast> beta) {
+    const auto r = hawkes_residuals(t.data(), k.data(), static_cast<std::size_t>(t.size()), D, mu.data(),
+                                    alpha.data(), beta.data());
+    py::list out;
+    for (const auto& v : r) out.append(to_np(v));
+    return out;
+  });
   m.def("blake3_hex", [](py::bytes b) {
     const std::string s = b;
     return blake3_hex(s.data(), s.size());

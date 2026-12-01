@@ -170,7 +170,8 @@ class Matcher {
   // Read-only walk: what would a taker get? Calls f(px, qty) per level. Liquidity of
   // `owner` is skipped (it would be STP-blocked); only classes in `mask` count.
   template <class F>
-  Qty peek_take(Side taker, Px limit, bool has_limit, Qty qty, OwnerId owner, std::uint32_t mask, F&& f) const {
+  Qty peek_take(Side taker, Px limit, bool has_limit, Qty qty, OwnerId owner, std::uint32_t mask,
+                F&& f) const {
     const Side ms = opposite(taker);
     Qty remaining = qty;
     Px p = book_.best(ms);

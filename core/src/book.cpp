@@ -7,22 +7,38 @@ namespace mirage {
 
 const char* reject_name(Reject r) {
   switch (r) {
-    case Reject::None: return "None";
-    case Reject::BadQty: return "BadQty";
-    case Reject::BadTick: return "BadTick";
-    case Reject::BadPrice: return "BadPrice";
-    case Reject::WouldCross: return "WouldCross";
-    case Reject::FokUnfillable: return "FokUnfillable";
-    case Reject::DuplicateId: return "DuplicateId";
-    case Reject::UnknownId: return "UnknownId";
-    case Reject::RiskMaxQty: return "RiskMaxQty";
-    case Reject::RiskMaxNotional: return "RiskMaxNotional";
-    case Reject::RiskPosition: return "RiskPosition";
-    case Reject::RiskPriceBand: return "RiskPriceBand";
-    case Reject::RiskThrottle: return "RiskThrottle";
-    case Reject::RiskKillSwitch: return "RiskKillSwitch";
-    case Reject::NoLiquidity: return "NoLiquidity";
-    case Reject::StpCancel: return "StpCancel";
+    case Reject::None:
+      return "None";
+    case Reject::BadQty:
+      return "BadQty";
+    case Reject::BadTick:
+      return "BadTick";
+    case Reject::BadPrice:
+      return "BadPrice";
+    case Reject::WouldCross:
+      return "WouldCross";
+    case Reject::FokUnfillable:
+      return "FokUnfillable";
+    case Reject::DuplicateId:
+      return "DuplicateId";
+    case Reject::UnknownId:
+      return "UnknownId";
+    case Reject::RiskMaxQty:
+      return "RiskMaxQty";
+    case Reject::RiskMaxNotional:
+      return "RiskMaxNotional";
+    case Reject::RiskPosition:
+      return "RiskPosition";
+    case Reject::RiskPriceBand:
+      return "RiskPriceBand";
+    case Reject::RiskThrottle:
+      return "RiskThrottle";
+    case Reject::RiskKillSwitch:
+      return "RiskKillSwitch";
+    case Reject::NoLiquidity:
+      return "NoLiquidity";
+    case Reject::StpCancel:
+      return "StpCancel";
   }
   return "Unknown";
 }

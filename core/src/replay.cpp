@@ -26,7 +26,8 @@ void HistoricalFeed::on_event(const Event& ev) {
     const auto i = static_cast<std::size_t>(ev.a);
     cursor_ = i;
     apply(i);
-    if (i + 1 < h.ts.size()) sim_.kernel().schedule(h.ts[i + 1], sim_.feed_comp(), kNext, static_cast<std::int64_t>(i + 1));
+    if (i + 1 < h.ts.size())
+      sim_.kernel().schedule(h.ts[i + 1], sim_.feed_comp(), kNext, static_cast<std::int64_t>(i + 1));
   } else if (ev.kind == kDelayed) {
     const Delayed d = delayed_q_[static_cast<std::size_t>(ev.a)];
     on_trade(sim_.now(), d.side, d.px, d.qty, true);
@@ -42,12 +43,17 @@ void HistoricalFeed::apply(std::size_t i) {
   const auto kind = static_cast<HistKind>(h.kind[i]);
   const auto side = static_cast<Side>(h.side[i]);
   switch (kind) {
-    case HistKind::Top: on_top(ts, side, h.px[i], h.qty[i]); break;
-    case HistKind::Trade: on_trade(ts, side, h.px[i], h.qty[i], false); break;
+    case HistKind::Top:
+      on_top(ts, side, h.px[i], h.qty[i]);
+      break;
+    case HistKind::Trade:
+      on_trade(ts, side, h.px[i], h.qty[i], false);
+      break;
     case HistKind::Snapshot:
       on_snapshot(ts, static_cast<std::size_t>(h.aux[i]), static_cast<std::size_t>(h.qty[i]));
       break;
-    default: break;
+    default:
+      break;
   }
   HistMsg m{ts, kind, side, kind == HistKind::Snapshot ? 0 : h.px[i] + shift_, h.qty[i], sim_.market_l1()};
   sim_.bus().hist.publish(m);
@@ -163,8 +169,8 @@ void HistoricalFeed::reduce_hist(Side s, Px px, Qty d) {
   for (auto i = L->head; i != own && i != kNil; i = b.node(i).next)
     if (b.node(i).cls == OwnerClass::Hist) ahead += b.node(i).qty;
   const Qty behind = before - ahead;
-  const double sh =
-      cancel_share_ahead(sim_.config().queue, static_cast<double>(ahead), static_cast<double>(behind), sim_.queue_rng());
+  const double sh = cancel_share_ahead(sim_.config().queue, static_cast<double>(ahead),
+                                       static_cast<double>(behind), sim_.queue_rng());
   Qty da = static_cast<Qty>(std::llround(static_cast<double>(d) * sh));
   da = std::max(da, d - behind);
   da = std::min(da, std::min(ahead, d));
@@ -213,7 +219,8 @@ void HistoricalFeed::on_trade(Ts ts, Side a, Px p, Qty q, bool retry) {
       ++delayed_;
       delayed_q_.push_back(Delayed{a, p, leftover});
       const Ts dt = static_cast<Ts>(rng_.exponential(1.0 / (rc.delay_mean_ms * 1e6)));
-      sim_.kernel().schedule(ts + dt, sim_.feed_comp(), kDelayed, static_cast<std::int64_t>(delayed_q_.size() - 1));
+      sim_.kernel().schedule(ts + dt, sim_.feed_comp(), kDelayed,
+                             static_cast<std::int64_t>(delayed_q_.size() - 1));
       leftover = 0;
     } else {
       ++cancelled_;

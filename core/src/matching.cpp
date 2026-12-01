@@ -12,7 +12,8 @@ Reject Matcher::validate(const OrderRequest& o) const {
   return Reject::None;
 }
 
-Qty Matcher::fillable(Side taker, Px limit, bool has_limit, OwnerId owner, std::uint32_t mask, Qty cap) const {
+Qty Matcher::fillable(Side taker, Px limit, bool has_limit, OwnerId owner, std::uint32_t mask,
+                      Qty cap) const {
   const Side ms = opposite(taker);
   Qty got = 0;
   for (Px p = book_.best(ms); p != kNoPx && got < cap; p = book_.next_worse(ms, p)) {

@@ -54,9 +54,9 @@ struct OrderMsg {  // lifecycle of own orders
 };
 struct OwnFillMsg {
   Fill fill;
-  bool maker;  // our order was the passive side
+  bool maker;      // our order was the passive side
   bool invisible;  // naive (rho = 0) fill that did not consume book liquidity
-  double fee;  // quote currency
+  double fee;      // quote currency
 };
 enum class HistKind : std::uint8_t { Top = 0, Trade = 1, Snapshot = 2, DelayedTrade = 3 };
 struct HistMsg {  // a historical event as applied (after impact shift)

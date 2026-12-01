@@ -58,7 +58,7 @@ export function CostVsRho({ table, metric = "cost_mean" }: { table: J[]; metric?
     const algos = [...new Set(table.map((r) => r.algo))] as string[];
     const rhos = [...new Set(table.map((r) => r.rho))].sort() as number[];
     return {
-      grid: { left: 48, right: 16, top: 34, bottom: 36 },
+      grid: { left: 48, right: 16, top: 56, bottom: 36 },
       legend: { top: 0, data: algos.map(algoLabel) },
       tooltip: { trigger: "axis", valueFormatter: (v: number) => num(v) + " bps" },
       xAxis: { type: "category", data: rhos.map((r) => `ρ=${r}`), boundaryGap: false },

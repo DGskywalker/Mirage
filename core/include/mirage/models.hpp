@@ -64,13 +64,13 @@ class FeeModel {
 // ---------------------------------------------------------------- propagator impact
 struct ImpactConfig {
   bool enabled = true;
-  double g0_ticks = 0.5;     // G(0) in ticks per unit of (v/vbar)^delta
-  double tau0_s = 1.0;       // kernel time scale
-  double beta = 0.3;         // power-law decay exponent
-  double delta = 0.5;        // volume exponent
-  double vbar_lots = 180.0;  // mean historical trade size (lots)
-  double tick_ms = 100.0;    // re-evaluation period
-  double horizon_s = 1800.0; // fills older than this are dropped from the sum
+  double g0_ticks = 0.5;      // G(0) in ticks per unit of (v/vbar)^delta
+  double tau0_s = 1.0;        // kernel time scale
+  double beta = 0.3;          // power-law decay exponent
+  double delta = 0.5;         // volume exponent
+  double vbar_lots = 180.0;   // mean historical trade size (lots)
+  double tick_ms = 100.0;     // re-evaluation period
+  double horizon_s = 1800.0;  // fills older than this are dropped from the sum
 };
 
 class PropagatorImpact {
@@ -177,9 +177,12 @@ inline double cancel_share_ahead(const QueueConfig& c, double ahead, double behi
   if (tot <= 0.0) return 0.0;
   const double s = ahead / tot;
   switch (c.model) {
-    case 1: return s + c.bias * (1.0 - s) * rng.uniform();
-    case 2: return s * (1.0 - c.bias * rng.uniform());
-    default: return s;
+    case 1:
+      return s + c.bias * (1.0 - s) * rng.uniform();
+    case 2:
+      return s * (1.0 - c.bias * rng.uniform());
+    default:
+      return s;
   }
 }
 

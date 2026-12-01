@@ -26,11 +26,11 @@ struct ReactConfig {
 
 struct MarketMakerConfig {
   int count = 0;
-  double gamma = 0.1;           // risk aversion (per lot-normalised inventory)
-  double sigma_ticks = 3.0;     // volatility, ticks per sqrt(second)
-  double horizon_s = 10.0;      // A-S horizon tau
-  double k = 1.5;               // order-arrival decay per tick
-  Qty quote_lots = 2000;        // base quote size (scaled by rho in hybrid mode)
+  double gamma = 0.1;        // risk aversion (per lot-normalised inventory)
+  double sigma_ticks = 3.0;  // volatility, ticks per sqrt(second)
+  double horizon_s = 10.0;   // A-S horizon tau
+  double k = 1.5;            // order-arrival decay per tick
+  Qty quote_lots = 2000;     // base quote size (scaled by rho in hybrid mode)
   double refresh_ms = 250.0;
   Qty max_inventory_lots = 50000;
   double inventory_unit_lots = 2000;  // inventory normalisation for the skew
@@ -42,11 +42,11 @@ struct MarketMakerConfig {
 
 struct MomentumConfig {
   int count = 0;
-  double mu = 0.02;       // baseline intensity (1/s)
-  double alpha = 0.3;     // excitation per qualifying mid move (branching contribution)
-  double beta = 1.0;      // decay (1/s)
+  double mu = 0.02;    // baseline intensity (1/s)
+  double alpha = 0.3;  // excitation per qualifying mid move (branching contribution)
+  double beta = 1.0;   // decay (1/s)
   double lookback_s = 5.0;
-  double size_mu = 4.5;   // lognormal size (lots)
+  double size_mu = 4.5;  // lognormal size (lots)
   double size_sigma = 1.2;
   int max_slip_ticks = 5;
   double move_threshold_ticks = 1.0;
@@ -59,7 +59,7 @@ struct NoiseConfig {
   double cancel_rate = 2.5;
   double size_mu = 3.5;
   double size_sigma = 1.5;
-  double depth_p = 0.35;     // geometric distance-from-touch parameter
+  double depth_p = 0.35;  // geometric distance-from-touch parameter
   int max_resting = 400;
   int max_slip_ticks = 3;
 };
@@ -146,7 +146,7 @@ struct HistData {
   std::vector<std::uint8_t> kind;  // HistKind: 0 top (BookDelta at touch), 1 trade, 2 snapshot
   std::vector<std::uint8_t> side;  // top: book side; trade: aggressor side
   std::vector<Px> px;
-  std::vector<Qty> qty;  // snapshot: number of level rows
+  std::vector<Qty> qty;           // snapshot: number of level rows
   std::vector<std::int64_t> aux;  // snapshot: offset into snap_* arrays
   std::vector<std::uint8_t> snap_side;
   std::vector<Px> snap_px;

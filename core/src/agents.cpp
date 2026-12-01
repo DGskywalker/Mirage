@@ -95,7 +95,8 @@ class MarketMaker final : public Agent {
     if (!informed && oa != kNoPx && nb >= oa) nb = oa - 1;
     if (!informed && ob != kNoPx && na <= ob) na = ob + 1;
     if (na <= nb) na = nb + 1;
-    const Qty size = std::max<Qty>(1, static_cast<Qty>(std::llround(static_cast<double>(c_.quote_lots) * sim_.agent_scale())));
+    const Qty size = std::max<Qty>(
+        1, static_cast<Qty>(std::llround(static_cast<double>(c_.quote_lots) * sim_.agent_scale())));
     const bool want_bid = inv_ < c_.max_inventory_lots;
     const bool want_ask = inv_ > -c_.max_inventory_lots;
     const OrdType t = informed ? OrdType::Limit : OrdType::PostOnly;
@@ -134,7 +135,8 @@ class MarketMaker final : public Agent {
 class Momentum final : public Agent {
  public:
   enum : std::uint32_t { kCandidate = 1 };
-  Momentum(Simulation& sim, OwnerId owner, const MomentumConfig& c, Pcg64 rng) : Agent(sim, owner), c_(c), rng_(rng) {}
+  Momentum(Simulation& sim, OwnerId owner, const MomentumConfig& c, Pcg64 rng)
+      : Agent(sim, owner), c_(c), rng_(rng) {}
   const char* kind() const override { return "momentum"; }
   Qty inventory() const override { return inv_; }
 
@@ -190,14 +192,16 @@ class Momentum final : public Agent {
     const double dt = rng_.exponential(ls);
     std::int64_t bits;
     std::memcpy(&bits, &ls, sizeof bits);
-    sim_.kernel().schedule(sim_.now() + static_cast<Ts>(dt * 1e9), comp_, kCandidate, static_cast<std::int64_t>(gen_), bits);
+    sim_.kernel().schedule(sim_.now() + static_cast<Ts>(dt * 1e9), comp_, kCandidate,
+                           static_cast<std::int64_t>(gen_), bits);
   }
   void fire() {
     if (!init_) return;
     const double dir = prev_ - ewma_;
     if (std::abs(dir) < 0.25) return;
     const Side s = dir > 0 ? Side::Buy : Side::Sell;
-    const Qty size = std::max<Qty>(1, static_cast<Qty>(std::llround(rng_.lognormal(c_.size_mu, c_.size_sigma))));
+    const Qty size =
+        std::max<Qty>(1, static_cast<Qty>(std::llround(rng_.lognormal(c_.size_mu, c_.size_sigma))));
     const Px lim = opp_best_or(sim_, s) + sgn(s) * c_.max_slip_ticks;
     sim_.agent_submit(owner_, s, OrdType::IOC, lim, size);
   }
@@ -217,7 +221,8 @@ class Momentum final : public Agent {
 class Noise final : public Agent {
  public:
   enum : std::uint32_t { kMarket = 1, kLimit = 2, kCancel = 3 };
-  Noise(Simulation& sim, OwnerId owner, const NoiseConfig& c, Pcg64 rng) : Agent(sim, owner), c_(c), rng_(rng) {
+  Noise(Simulation& sim, OwnerId owner, const NoiseConfig& c, Pcg64 rng)
+      : Agent(sim, owner), c_(c), rng_(rng) {
     resting_.reserve(static_cast<std::size_t>(c.max_resting) + 8);
   }
   const char* kind() const override { return "noise"; }
@@ -270,7 +275,8 @@ class Noise final : public Agent {
         sched(kCancel, c_.cancel_rate, sim_.now());
         break;
       }
-      default: break;
+      default:
+        break;
     }
   }
 
@@ -291,7 +297,9 @@ class Noise final : public Agent {
       }
     }
   }
-  Qty size() { return std::max<Qty>(1, static_cast<Qty>(std::llround(rng_.lognormal(c_.size_mu, c_.size_sigma)))); }
+  Qty size() {
+    return std::max<Qty>(1, static_cast<Qty>(std::llround(rng_.lognormal(c_.size_mu, c_.size_sigma))));
+  }
   void sched(std::uint32_t k, double rate, Ts from) {
     const double r = rate * sim_.agent_scale();
     if (r <= 1e-12) return;
@@ -306,7 +314,8 @@ class Noise final : public Agent {
 
 }  // namespace
 
-std::unique_ptr<Agent> make_market_maker(Simulation& sim, OwnerId owner, const MarketMakerConfig& c, Pcg64 rng) {
+std::unique_ptr<Agent> make_market_maker(Simulation& sim, OwnerId owner, const MarketMakerConfig& c,
+                                         Pcg64 rng) {
   return std::make_unique<MarketMaker>(sim, owner, c, rng);
 }
 std::unique_ptr<Agent> make_momentum(Simulation& sim, OwnerId owner, const MomentumConfig& c, Pcg64 rng) {

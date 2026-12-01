@@ -119,7 +119,8 @@ TEST_CASE("peek_take is read-only and skips STP-blocked liquidity", "[matching]"
   b.add(200, Side::Sell, 1001, 100, 7, OwnerClass::Own, 0);
   Matcher m(b, InstrumentSpec{}, Stp::CancelTaker);
   std::vector<std::pair<Px, Qty>> got;
-  const Qty q = m.peek_take(Side::Buy, 1002, true, 14, 7, kMaskAll, [&](Px p, Qty x) { got.emplace_back(p, x); });
+  const Qty q =
+      m.peek_take(Side::Buy, 1002, true, 14, 7, kMaskAll, [&](Px p, Qty x) { got.emplace_back(p, x); });
   REQUIRE(q == 14);
   REQUIRE(got == std::vector<std::pair<Px, Qty>>{{1001, 10}, {1002, 4}});
   REQUIRE(b.level_qty(Side::Sell, 1001) == 110);  // unchanged

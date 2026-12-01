@@ -74,7 +74,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
         t.taker += r.filled;
         t.rested += r.rested;
         t.cancel_submit += r.cancelled;
-        if (r.filled + r.rested + r.cancelled != qty) fail("taker conservation", r.filled + r.rested + r.cancelled, qty);
+        if (r.filled + r.rested + r.cancelled != qty)
+          fail("taker conservation", r.filled + r.rested + r.cancelled, qty);
         if (r.rested) {
           ids.push_back(id);
           tr[id].arrival = book.find(id)->arrival;
@@ -93,8 +94,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
         if (last_px != kNoPx) {
           if (side == Side::Buy && f.px < last_px) fail("price priority (buy)");
           if (side == Side::Sell && f.px > last_px) fail("price priority (sell)");
-          if (f.px == last_px && mk.arrival <= last_arr) fail("FIFO priority", static_cast<long long>(mk.arrival),
-                                                               static_cast<long long>(last_arr));
+          if (f.px == last_px && mk.arrival <= last_arr)
+            fail("FIFO priority", static_cast<long long>(mk.arrival), static_cast<long long>(last_arr));
         }
         last_px = f.px;
         last_arr = mk.arrival;
@@ -139,7 +140,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
     const Qty resting = n ? n->qty : 0;
     if (t.rested != t.maker + t.reduced + t.cancel_rest + resting)
       fail("resting conservation", t.rested, t.maker + t.reduced + t.cancel_rest + resting);
-    if (t.submitted != t.taker + t.rested + t.cancel_submit) fail("submit conservation", t.submitted, t.taker);
+    if (t.submitted != t.taker + t.rested + t.cancel_submit)
+      fail("submit conservation", t.submitted, t.taker);
   }
   return 0;
 }

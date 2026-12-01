@@ -40,7 +40,8 @@ void drive(Simulation& sim, int steps, Ts dt) {
   sim.run_until(t + 60'000'000'000);
 }
 
-std::pair<std::string, std::string> run(double rho, std::uint64_t seed, bool strategy, std::uint64_t data_seed = 5) {
+std::pair<std::string, std::string> run(double rho, std::uint64_t seed, bool strategy,
+                                        std::uint64_t data_seed = 5) {
   SimConfig c = base_config(rho, seed);
   Simulation sim(c);
   sim.load_history(synthetic_history(data_seed, 3000));

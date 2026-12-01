@@ -122,7 +122,8 @@ void Simulation::touch() {
   md_ring_[md_head_] = {kernel_.now(), t};
   md_head_ = (md_head_ + 1) % md_ring_.size();
   if (md_count_ < md_ring_.size()) ++md_count_;
-  if (cfg_.record_mids && t.valid()) mids_.push_back(MidRec{kernel_.now(), t.mid2(), t.bid, t.ask, t.bid_qty, t.ask_qty});
+  if (cfg_.record_mids && t.valid())
+    mids_.push_back(MidRec{kernel_.now(), t.mid2(), t.bid, t.ask, t.bid_qty, t.ask_qty});
   const TopMsg m{kernel_.now(), t};
   bus_.top.publish(m);
   for (auto& a : agents_) a->on_top(m);
@@ -130,7 +131,8 @@ void Simulation::touch() {
 
 L1 Simulation::strategy_l1() const {
   const Ts cutoff = kernel_.now() - latency_.md();
-  L1 best = md_count_ ? md_ring_[(md_head_ + md_ring_.size() - md_count_) % md_ring_.size()].second : market_l1();
+  L1 best =
+      md_count_ ? md_ring_[(md_head_ + md_ring_.size() - md_count_) % md_ring_.size()].second : market_l1();
   for (std::size_t k = 1; k <= md_count_; ++k) {
     const auto& e = md_ring_[(md_head_ + md_ring_.size() - k) % md_ring_.size()];
     if (e.first <= cutoff) {
@@ -163,7 +165,8 @@ const OwnOrderState* Simulation::order(OrderId id) const {
 Qty Simulation::open_qty(Side s) const {
   Qty q = 0;
   for (const auto& o : own_)
-    if (o.side == s && (o.status == OwnStatus::InFlight || o.status == OwnStatus::Working)) q += o.qty - o.filled;
+    if (o.side == s && (o.status == OwnStatus::InFlight || o.status == OwnStatus::Working))
+      q += o.qty - o.filled;
   return q;
 }
 
@@ -174,7 +177,9 @@ Qty Simulation::queue_ahead(OrderId id) const {
   return book_.queue_ahead(id);
 }
 
-Qty Simulation::agent_inventory(std::size_t i) const { return i < agents_.size() ? agents_[i]->inventory() : 0; }
+Qty Simulation::agent_inventory(std::size_t i) const {
+  return i < agents_.size() ? agents_[i]->inventory() : 0;
+}
 
 void Simulation::publish_order(const OwnOrderState& o, OrderEv ev, Reject why) {
   OrderMsg m{kernel_.now(), o.id, ev, why, o.side, o.type, o.px, o.qty};
@@ -191,8 +196,8 @@ OrderId Simulation::submit(Side side, OrdType type, Px px, Qty qty) {
   o.submit_ts = kernel_.now();
   const L1 m = market_l1();
   const std::int64_t mid2 = m.valid() ? m.mid2() : ref_mid2();
-  const Reject r = risk_.check(side, type, o.px, qty, mid2, cfg_.inst.tick_size, cfg_.inst.lot_size, position_,
-                               open_qty(Side::Buy), open_qty(Side::Sell), kernel_.now());
+  const Reject r = risk_.check(side, type, o.px, qty, mid2, cfg_.inst.tick_size, cfg_.inst.lot_size,
+                               position_, open_qty(Side::Buy), open_qty(Side::Sell), kernel_.now());
   own_.push_back(o);
   OwnOrderState& ref = own_.back();
   publish_order(ref, OrderEv::Submitted, Reject::None);
@@ -226,10 +231,17 @@ std::vector<OwnFillRec> Simulation::drain_fills() {
 
 void Simulation::on_event(const Event& ev) {
   switch (ev.kind) {
-    case kOwnArrive: own_arrive(static_cast<std::size_t>(ev.a)); break;
-    case kOwnCancel: own_cancel_arrive(static_cast<std::size_t>(ev.a)); break;
-    case kImpactTick: impact_tick(); break;
-    default: break;
+    case kOwnArrive:
+      own_arrive(static_cast<std::size_t>(ev.a));
+      break;
+    case kOwnCancel:
+      own_cancel_arrive(static_cast<std::size_t>(ev.a));
+      break;
+    case kImpactTick:
+      impact_tick();
+      break;
+    default:
+      break;
   }
   touch();
 }
@@ -248,7 +260,8 @@ void Simulation::own_fill(OwnOrderState& o, Ts ts, Px px, Qty q, bool maker, boo
   if (q <= 0) return;
   o.filled += q;
   o.notional += static_cast<double>(px) * static_cast<double>(q);
-  const double notional = static_cast<double>(px) * cfg_.inst.tick_size * static_cast<double>(q) * cfg_.inst.lot_size;
+  const double notional =
+      static_cast<double>(px) * cfg_.inst.tick_size * static_cast<double>(q) * cfg_.inst.lot_size;
   const double fee = fees_model_.fee(notional, maker);
   fees_ += fee;
   position_ += sgn(o.side) * q;
@@ -310,7 +323,8 @@ void Simulation::own_arrive(std::size_t idx) {
       shadow_working_.push_back(idx);
       publish_order(o, OrderEv::Accepted, Reject::None);
     } else {
-      own_done(o, OwnStatus::Cancelled, o.filled == 0 && o.type == OrdType::Market ? Reject::NoLiquidity : Reject::None);
+      own_done(o, OwnStatus::Cancelled,
+               o.filled == 0 && o.type == OrdType::Market ? Reject::NoLiquidity : Reject::None);
     }
     return;
   }
@@ -324,7 +338,8 @@ void Simulation::own_arrive(std::size_t idx) {
     o.status = OwnStatus::Working;
     publish_order(o, OrderEv::Accepted, Reject::None);
   } else {
-    own_done(o, OwnStatus::Cancelled, o.filled == 0 && o.type == OrdType::Market ? Reject::NoLiquidity : Reject::None);
+    own_done(o, OwnStatus::Cancelled,
+             o.filled == 0 && o.type == OrdType::Market ? Reject::NoLiquidity : Reject::None);
   }
 }
 
@@ -356,7 +371,8 @@ void Simulation::on_fill(const Fill& f) {
   if (cfg_.record_prints && !(naive_ && f.taker_cls == OwnerClass::Hist))
     prints_.push_back(PrintRec{f.ts, f.px, f.qty, f.taker_side, f.taker_cls, f.maker_cls});
   bus_.trades.publish(TradeMsg{f});
-  if (!(naive_ && f.taker_cls == OwnerClass::Hist) && f.taker_cls != OwnerClass::Own && f.maker_cls != OwnerClass::Own) {
+  if (!(naive_ && f.taker_cls == OwnerClass::Hist) && f.taker_cls != OwnerClass::Own &&
+      f.maker_cls != OwnerClass::Own) {
     public_volume_ += f.qty;
     public_notional_ += static_cast<double>(f.px) * static_cast<double>(f.qty);
   }
@@ -394,7 +410,8 @@ void Simulation::on_maker_removed(const OrderNode& n, Reject why) {
 void Simulation::note_hist_print(Ts ts, Px px, Qty qty, Side aggressor) {
   public_volume_ += qty;
   public_notional_ += static_cast<double>(px) * static_cast<double>(qty);
-  if (cfg_.record_prints) prints_.push_back(PrintRec{ts, px, qty, aggressor, OwnerClass::Hist, OwnerClass::Hist});
+  if (cfg_.record_prints)
+    prints_.push_back(PrintRec{ts, px, qty, aggressor, OwnerClass::Hist, OwnerClass::Hist});
 }
 
 // ---------------------------------------------------------------- agents
@@ -410,7 +427,8 @@ OrderId Simulation::agent_submit(OwnerId owner, Side side, OrdType type, Px px, 
 bool Simulation::agent_cancel(OwnerId owner, OrderId id) {
   const OrderNode* n = book_.find(id);
   if (!n || n->owner != owner) return false;
-  bus_.agent_orders.publish(AgentOrderMsg{kernel_.now(), owner, id, n->side, OrdType::Limit, n->px, n->qty, true});
+  bus_.agent_orders.publish(
+      AgentOrderMsg{kernel_.now(), owner, id, n->side, OrdType::Limit, n->px, n->qty, true});
   book_.cancel(id);
   touch();
   return true;
@@ -470,7 +488,8 @@ void Simulation::shadow_on_decrease(Side s, Px px, Qty before, Qty delta) {
     if (o.status != OwnStatus::Working || o.side != s || o.px != px) continue;
     const Qty a = std::min(o.ahead, before);
     const Qty b = before - a;
-    const double sh = cancel_share_ahead(cfg_.queue, static_cast<double>(a), static_cast<double>(b), queue_rng_);
+    const double sh =
+        cancel_share_ahead(cfg_.queue, static_cast<double>(a), static_cast<double>(b), queue_rng_);
     Qty da = static_cast<Qty>(std::llround(static_cast<double>(delta) * sh));
     da = std::max(da, delta - b);
     da = std::min(da, std::min(a, delta));

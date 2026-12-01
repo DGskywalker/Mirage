@@ -4,8 +4,8 @@
 
 namespace mirage {
 
-HawkesEval hawkes_loglik(const double* t, const std::int32_t* k, std::size_t n, int D, double T, const double* mu,
-                         const double* alpha, const double* beta, bool with_grad) {
+HawkesEval hawkes_loglik(const double* t, const std::int32_t* k, std::size_t n, int D, double T,
+                         const double* mu, const double* alpha, const double* beta, bool with_grad) {
   const auto DD = static_cast<std::size_t>(D) * static_cast<std::size_t>(D);
   HawkesEval out;
   out.g_mu.assign(static_cast<std::size_t>(D), 0.0);
@@ -68,12 +68,13 @@ HawkesEval hawkes_loglik(const double* t, const std::int32_t* k, std::size_t n, 
   return out;
 }
 
-std::vector<std::vector<double>> hawkes_residuals(const double* t, const std::int32_t* k, std::size_t n, int D,
-                                                  const double* mu, const double* alpha, const double* beta) {
+std::vector<std::vector<double>> hawkes_residuals(const double* t, const std::int32_t* k, std::size_t n,
+                                                  int D, const double* mu, const double* alpha,
+                                                  const double* beta) {
   const auto DD = static_cast<std::size_t>(D) * static_cast<std::size_t>(D);
   std::vector<std::vector<double>> res(static_cast<std::size_t>(D));
   std::vector<double> R(DD, 0.0);
-  std::vector<double> N(static_cast<std::size_t>(D), 0.0);  // events strictly before current time
+  std::vector<double> N(static_cast<std::size_t>(D), 0.0);      // events strictly before current time
   std::vector<double> last(static_cast<std::size_t>(D), -1.0);  // compensator at last event of type i
   double prev_t = n ? t[0] : 0.0;
   const double t0 = prev_t;

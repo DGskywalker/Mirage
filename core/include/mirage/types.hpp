@@ -6,9 +6,9 @@
 
 namespace mirage {
 
-using Ts = std::int64_t;       // nanoseconds since epoch (simulated)
-using Px = std::int64_t;       // price in ticks
-using Qty = std::int64_t;      // quantity in lots
+using Ts = std::int64_t;   // nanoseconds since epoch (simulated)
+using Px = std::int64_t;   // price in ticks
+using Qty = std::int64_t;  // quantity in lots
 using OrderId = std::uint64_t;
 using OwnerId = std::uint32_t;
 
@@ -59,8 +59,8 @@ enum class Reject : std::uint8_t {
 const char* reject_name(Reject r);
 
 struct InstrumentSpec {
-  double tick_size = 0.1;    // quote currency per tick
-  double lot_size = 0.001;   // base currency per lot
+  double tick_size = 0.1;          // quote currency per tick
+  double lot_size = 0.001;         // base currency per lot
   std::int64_t tick_multiple = 1;  // valid prices are multiples of this many ticks
   std::int64_t lot_multiple = 1;   // valid sizes are multiples of this many lots
 };

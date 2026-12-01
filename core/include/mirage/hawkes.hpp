@@ -20,7 +20,8 @@ HawkesEval hawkes_loglik(const double* times, const std::int32_t* types, std::si
                          const double* mu, const double* alpha, const double* beta, bool with_grad);
 
 // Compensator increments between consecutive events of each type (should be Exp(1)).
-std::vector<std::vector<double>> hawkes_residuals(const double* times, const std::int32_t* types, std::size_t n, int D,
-                                                  const double* mu, const double* alpha, const double* beta);
+std::vector<std::vector<double>> hawkes_residuals(const double* times, const std::int32_t* types,
+                                                  std::size_t n, int D, const double* mu, const double* alpha,
+                                                  const double* beta);
 
 }  // namespace mirage

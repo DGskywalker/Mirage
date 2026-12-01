@@ -28,7 +28,7 @@ export default function Overview() {
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Fidelity" value={k.fidelity_total ? `${k.fidelity_pass}/${k.fidelity_total}` : "—"} sub={k.certified ? "critical facts pass · certified" : "not certified"} tone={k.certified ? "up" : "down"} />
         <Kpi label="TWAP mirage gap" value={twap ? `${signed(twap.gap_bps, 1)} bps` : "—"} sub={twap ? `95% CI [${num(twap.lo, 1)}, ${num(twap.hi, 1)}]` : undefined} tone="accent" />
-        <Kpi label={`Best algo at ρ=${k.best_algo_rho ?? 1}`} value={k.best_algo ? algoLabel(k.best_algo) : "—"} sub="lowest mean cost" />
+        <Kpi label={`Best algo at ρ=${k.best_algo_rho ?? 1}`} value={k.best_algo ? algoLabel(k.best_algo) : "—"} sub="lowest mean cost · mostly passive (see caveats)" />
         <Kpi label="Tournament runs" value={k.n_runs ? compact(k.n_runs, 0) : "—"} sub={tour ? `${tour.held_out_days?.length} held-out day(s)` : undefined} />
         <Kpi label="Replay speed" value={k.events_per_s ? `${compact(k.events_per_s, 2)}/s` : "—"} sub="events, ρ=1, single core" />
         <Kpi label="Determinism" value={det.checked ? `${det.matched}/${det.checked}` : "—"} sub="runs replayed bit-for-bit" tone={det.checked && det.matched === det.checked ? "up" : undefined} />

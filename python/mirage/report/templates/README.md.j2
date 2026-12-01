@@ -4,7 +4,7 @@
 <p align="center">
 <a href="https://github.com/{{ repo }}/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/{{ repo }}/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="sanitizers" src="https://img.shields.io/badge/sanitizers-ASan%20%7C%20UBSan%20%7C%20TSan-22d3ee">
-{% if cov %}<img alt="coverage" src="https://img.shields.io/badge/coverage-py%20{{ cov.python|f(0) }}%25%20%7C%20C%2B%2B%20{{ cov.cpp|f(0) }}%25-22d3ee">{% endif %}
+{% if cov %}<img alt="coverage" src="https://img.shields.io/badge/coverage-py%20{{ cov.python_percent|f(0) }}%25%20%7C%20C%2B%2B%20{{ cov.cpp_line_percent|f(0) }}%25-22d3ee">{% endif %}
 
 <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-22d3ee">
 <img alt="Python" src="https://img.shields.io/badge/python-3.11-22d3ee">
@@ -33,9 +33,14 @@ implementation shortfall is **the mirage gap**.
 {% if tour %}
 <p align="center"><img src="docs/images/mirage_gap.png" alt="mirage gap" width="85%"></p>
 
-Mean mirage gap across algorithms: **{{ gap_mean|f(2, True) }} bps**
-(paired over identical market scenarios, {{ tour.n_runs }} runs, held-out days {{ tour.held_out_days|join(", ") }},
-results stamped **{{ tour.stamp }}**).
+Mirage gap (cost at ρ = {{ rho_hi }} minus ρ = {{ tour.rhos|min }}, paired over identical market scenarios,
+{{ tour.n_runs }} runs, held-out day(s) {{ tour.held_out_days|join(", ") }}, results stamped **{{ tour.stamp }}**):
+{% for g in gap_sorted %}{{ g.algo|label }} **{{ g.gap_bps|f(2, True) }} bps** [{{ g.lo|f }}, {{ g.hi|f }}]{% if not loop.last %} · {% endif %}{% endfor %}.
+
+POV is the odd one out by construction: at a {{ (tour.grid.pov_rate * 100)|f(0) }}% participation rate it cannot finish the
+larger parents within the horizon, so its cost is dominated by the completion charge on the residual, and the
+reactive market (more volume to participate in) shrinks that residual. Read its gap as "POV finishes more
+of the order when the market reacts", not as a cheaper market.
 {% else %}
 _No tournament artifacts yet: run `make all PROFILE=small`._
 {% endif %}
@@ -268,6 +273,15 @@ tests/           pytest suite (runs on a generated SYNTHETIC market)
 * **Calibration assumptions:** exponential Hawkes kernels, a power-law propagator fitted after
   its peak, lognormal sizes, Gaussian-plus-jump fundamental in synthetic mode, and an agent
   activity share in hybrid mode (docs/design/06 addendum).
+* **Hybrid volume.** Reactive agents run on top of the replayed tape. Exogenous noise traders are
+  off in hybrid mode and momentum excitation is scaled by the agent share (docs/design/06,
+  session-3 addendum); the hybrid/real traded-volume ratio is shown on the dashboard as an
+  *ungraded* diagnostic because it was not pre-registered.
+* **Square-root impact fails** (non-critical): the simulated metaorder impact exponent is
+  steeper than ½; impact here is closer to linear in size at these participation rates.
+* **Completion cost is a model charge.** Residuals left at the horizon are charged half-spread
+  plus the calibrated temporary-impact slope, not simulated. It closes the loophole of not
+  trading, but it is an assumption.
 * **Synthetic mode is not realistic on its own** (see its card): stale-quote pick-offs inflate
   the taker rate and spreads.
 

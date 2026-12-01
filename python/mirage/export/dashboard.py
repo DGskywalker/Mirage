@@ -20,8 +20,15 @@ OUT = REPO_ROOT / "dashboard" / "public" / "data"
 
 
 def _r(x: Any, nd: int = 4) -> Any:
+    """Round floats to ``nd`` decimals, keeping ``nd`` significant digits for small values."""
     if isinstance(x, float):
-        return None if not np.isfinite(x) else round(x, nd)
+        if not np.isfinite(x):
+            return None
+        if x != 0.0 and abs(x) < 1.0:
+            return float(f"{x:.{nd}g}")
+        return round(x, nd)
+    if isinstance(x, str):
+        return _scrub(x)
     if isinstance(x, dict):
         return {k: _r(v, nd) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
@@ -31,6 +38,19 @@ def _r(x: Any, nd: int = 4) -> Any:
     if isinstance(x, (np.integer,)):
         return int(x)
     return x
+
+
+_ROOT = str(REPO_ROOT)
+_HOME = str(Path.home())
+
+
+def _scrub(s: str) -> str:
+    """Published data never carries local absolute paths (they contain the user's name)."""
+    if _ROOT in s:
+        s = s.replace(_ROOT + "/", "").replace(_ROOT, ".")
+    if _HOME in s:
+        s = s.replace(_HOME, "~")
+    return s
 
 
 def _maybe(p: Path) -> Any:
@@ -62,7 +82,10 @@ def theatre(prof: dict[str, Any], minutes: float = 10.0, levels: int = 40, step_
         n_dec = ses.n_steps
         steps = int(horizon * 1000 / step_ms)
         per_dec = max(1, int(spec.decision_s * 1000 / step_ms))
-        mids, bids, asks, heat_px0 = [], [], [], None
+        mids: list[float | None] = []
+        bids: list[int | None] = []
+        asks: list[int | None] = []
+        heat_px0 = None
         frames: list[dict[str, Any] | None] = []
         for i in range(steps):
             t = t0 + i * step_ms * 1_000_000
@@ -75,6 +98,9 @@ def theatre(prof: dict[str, Any], minutes: float = 10.0, levels: int = 40, step_
             b, _, a, _ = ses.sim.market_l1()
             if b is None or a is None:
                 frames.append(None)
+                mids.append(None)
+                bids.append(None)
+                asks.append(None)
                 continue
             if heat_px0 is None:
                 heat_px0 = (b + a) // 2
@@ -174,7 +200,8 @@ def export(prof: dict[str, Any], out_dir: Path | None = None, with_theatre: bool
     if tour:
         runs = pl.read_parquet(A / "tournament" / "runs.parquet")
         w("tournament", {k: tour[k] for k in ("table", "ranking", "mirage_gap", "by_size", "pairwise_rho_hi", "rhos",
-                                                "algos", "stamp", "n_runs", "grid", "held_out_days")})
+                                                "algos", "stamp", "n_runs", "grid", "held_out_days", "events_per_s_per_core",
+                                                "workers", "wall_s", "sim_events")})
         w("runs_sample", runs.select("algo", "rho", "size_pct_adv", "side", "start_hour", "seed", "cost_bps", "completion_bps", "is_bps",
                                      "spread_bps", "impact_bps", "timing_bps", "opportunity_bps", "fees_bps").to_dicts())
     # fidelity
@@ -193,11 +220,17 @@ def export(prof: dict[str, Any], out_dir: Path | None = None, with_theatre: bool
         rl_out["tournament_rows"] = tour_ac
         w("rl", rl_out)
     if bench:
-        w("bench", bench)
+        b = dict(bench)
+        b["cpp"] = {**b["cpp"], "context": {k: v for k, v in b["cpp"].get("context", {}).items()
+                                            if k not in ("host_name", "executable")}}
+        w("bench", b)
     if dq:
         w("data_quality", dq)
     if with_theatre and cal:
         w("theatre", theatre(prof))
+    cov, fuzz = _maybe(A / "coverage.json"), _maybe(A / "fuzz" / "summary.json")
+    if cov or fuzz:
+        w("quality", {"coverage": cov, "fuzz": fuzz})
     write_json(out_dir / "index.json", {"files": written, "git_sha": git_sha()})
     return {"written": written, "dir": str(out_dir)}
 

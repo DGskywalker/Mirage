@@ -1,0 +1,13 @@
+.git
+.venv
+build
+data
+artifacts
+dashboard/node_modules
+dashboard/.next
+dashboard/out
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.env

@@ -6,7 +6,7 @@ JOBS    ?= $(shell (nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4
 FORCE   ?=
 
 .PHONY: all build pyinstall cpp test test-cpp test-py sanitize fuzz data calibrate fidelity train-rl \
-        tournament determinism bench figures dashboard-data readme dashboard lint clean help
+        tournament determinism bench figures dashboard-data readme dashboard lint clean help coverage fuzz-docker screenshots
 
 all: build data calibrate fidelity train-rl tournament determinism bench dashboard-data figures readme  ## full pipeline
 
@@ -37,6 +37,17 @@ sanitize:  ## ASan+UBSan and TSan builds + tests
 fuzz:  ## libFuzzer run (Linux/clang; FUZZ_SECONDS=600)
 	cmake --preset fuzz && cmake --build build/fuzz -j $(JOBS)
 	./build/fuzz/mirage_fuzz_matching -max_total_time=$${FUZZ_SECONDS:-600}
+
+fuzz-docker:  ## libFuzzer in a Linux container (works on macOS); writes artifacts/fuzz
+	./scripts/fuzz_docker.sh
+
+coverage:  ## Python (>=85%) and C++ (>=80%) coverage -> artifacts/coverage.json
+	$(PY) -m pytest -q --cov=mirage --cov-report=json:artifacts/coverage_py.json --cov-fail-under=85
+	./scripts/cpp_coverage.sh
+	$(PY) -c "import json;p=json.load(open('artifacts/coverage_py.json'))['totals']['percent_covered'];c=json.load(open('artifacts/coverage_cpp.json'))['line_percent'];json.dump({'python_percent':p,'cpp_line_percent':c},open('artifacts/coverage.json','w'),indent=2)"
+
+screenshots:  ## dashboard screenshots + Theatre GIF (Playwright + ffmpeg)
+	$(PY) scripts/screenshots.py
 
 data:  ## download + normalise + integrity checks
 	$(MIRAGE) data fetch --profile $(PROFILE)
